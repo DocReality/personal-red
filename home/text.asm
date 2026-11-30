@@ -5,10 +5,9 @@ TextBoxBorder::
 	push hl
 	ld a, "┌"
 	ld [hli], a
-	inc a ; ─
+	ld a, TEXT_BOX_TOP_EDGE
 	call NPlaceChar
-	inc a ; ┐
-	ld [hl], a
+	ld [hl], "┐"
 	pop hl
 
 	ld de, SCREEN_WIDTH
@@ -17,11 +16,11 @@ TextBoxBorder::
 	; middle rows
 .next
 	push hl
-	ld a, "│"
+	ld a, TEXT_BOX_LEFT_EDGE
 	ld [hli], a
 	ld a, " "
 	call NPlaceChar
-	ld [hl], "│"
+	ld [hl], TEXT_BOX_RIGHT_EDGE
 	pop hl
 
 	ld de, SCREEN_WIDTH
@@ -32,7 +31,7 @@ TextBoxBorder::
 	; bottom row
 	ld a, "└"
 	ld [hli], a
-	ld a, "─"
+	ld a, TEXT_BOX_BOTTOM_EDGE
 	call NPlaceChar
 	ld [hl], "┘"
 	ret
