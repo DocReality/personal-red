@@ -78,9 +78,10 @@ DisplayTextIDInit:
 	;That way the window is ready when it gets slid onto the screen by writing to hWY
 	callba MakeAndTransferOverworldBGMapAttributes_OpenText
 	
+	; The straight border edges are loaded with the font.
+	call LoadFontTilePatterns
 	xor a
 	ld [hWY], a ; put the window on the screen
-	call LoadFontTilePatterns
 	ld a, $01
 	ld [H_AUTOBGTRANSFERENABLED], a ; enable continuous WRAM to VRAM transfer each V-blank
 	ret
