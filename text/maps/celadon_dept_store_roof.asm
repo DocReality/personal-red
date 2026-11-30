@@ -15,9 +15,7 @@ _CeladonMartRoofText_484f3::
 
 _CeladonMartRoofText_484f9::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM13!@@"
 
 _CeladonMartRoofText_484fe::
 	db $0
@@ -42,9 +40,7 @@ _CeladonMartRoofText_48504::
 
 _CeladonMartRoofText_4850a::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM48!@@"
 
 _CeladonMartRoofText_4850f::
 	db $0
