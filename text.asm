@@ -1071,14 +1071,12 @@ _EnemyRanText::
 
 _HurtByPoisonText::
 	text "<USER>"
-	line "is hurt by"
-	cont "poison!"
+	line "is hurt by poison!"
 	prompt
 
 _HurtByBurnText::
 	text "<USER>"
-	line "is hurt by"
-	cont "the burn!"
+	line "takes burn damage!"
 	prompt
 
 _HurtByLeechSeedText::
@@ -1239,8 +1237,7 @@ _IsFrozenText::
 
 _FullyParalyzedText::
 	text "<USER>"
-	line "is fully"
-	cont "paralyzed!"
+	line "fully paralyzed!"
 	prompt
 
 _FlinchedText::
@@ -1255,8 +1252,7 @@ _MustRechargeText::
 
 _DisabledNoMoreText::
 	text "<USER>"
-	line "is no longer"
-	cont "disabled!"
+	line "can move again!"
 	prompt
 
 _IsConfusedText::
@@ -1271,8 +1267,7 @@ _HurtItselfText::
 
 _ConfusedNoMoreText::
 	text "<USER>"
-	line "is no longer"
-	cont "confused!"
+	line "is clearheaded!"
 	prompt
 
 _SavingEnergyText::
@@ -1287,8 +1282,7 @@ _UnleashedEnergyText::
 
 _ThrashingAboutText::
 	text "<USER>"
-	line "is thrashing"
-	cont "about!"
+	line "thrashes about!"
 	done
 
 _AttackContinuesText::
@@ -2081,8 +2075,7 @@ _FellAsleepText::
 
 _AlreadyAsleepText::
 	text "<TARGET>"
-	line "is already"
-	cont "asleep!"
+	line "is already asleep!"
 	prompt
 
 _PoisonedText::
@@ -2092,8 +2085,7 @@ _PoisonedText::
 
 _BadlyPoisonedText::
 	text "<TARGET>"
-	line "is badly"
-	cont "poisoned!"
+	line "is badly poisoned!"
 	prompt
 
 _BurnedText::
@@ -2233,8 +2225,7 @@ _IsUnaffectedText::
 _ParalyzedMayNotAttackText::
 	text "<TARGET>"
 	line "is paralyzed!"
-	cont "It may not"
-	cont "attack!"
+	cont "It may not attack!"
 	prompt
 
 _SubstituteText::
@@ -2259,8 +2250,7 @@ _CoinsScatteredText::
 
 _GettingPumpedText::
 	text "<USER>"
-	line "is getting"
-	cont "pumped!"
+	line "is getting pumped!"
 	prompt
 
 _WasSeededText::
@@ -2275,8 +2265,7 @@ _EvadedAttackText::
 
 _HitWithRecoilText::
 	text "<USER>"
-	line "is hit with"
-	cont "recoil!"
+	line "is hit by recoil!"
 	prompt
 
 _ConvertedTypeText::
@@ -2315,9 +2304,8 @@ _TransformedText::
 
 _LightScreenProtectedText::
 	text "<USER>"
-	line "is protected"
-	cont "against special"
-	cont "attacks!"
+	line "is shielded from"
+	cont "special attacks!"
 	prompt
 
 _ReflectGainedArmorText::
@@ -2327,8 +2315,7 @@ _ReflectGainedArmorText::
 
 _ShroudedInMistText::
 	text "<USER>"
-	line "is shrouded"
-	cont "in mist!"
+	line "is veiled in mist!"
 	prompt
 
 _SuckedHealthText::
@@ -2699,8 +2686,8 @@ _CurrentTooFastText::
 	prompt
 
 _CyclingIsFunText::
-	text "I can't get off my"
-	line "bicycle here!"
+	text "I can't get off"
+	line "my bicycle here!"
 	prompt
 
 _FlashLightsAreaText::
