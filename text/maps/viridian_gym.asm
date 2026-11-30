@@ -222,7 +222,7 @@ _ViridianGymText_74bd4::
 
 	para "I heard that the"
 	line "trainers here"
-	cont "like ground-type"
+	cont "like Ground-type"
 	cont "#mon!"
 	done
 

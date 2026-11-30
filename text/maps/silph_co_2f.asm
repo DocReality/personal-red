@@ -11,9 +11,7 @@ _SilphCo2Text_59ded::
 
 _ReceivedTM36Text::
 	text "<PLAYER> got"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM36!@@"
 
 _TM36ExplanationText::
 	text "TM36 is"

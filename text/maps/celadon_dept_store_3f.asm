@@ -9,9 +9,7 @@ _TM18PreReceiveText::
 
 _ReceivedTM18Text::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM18!@@"
 
 _TM18ExplanationText::
 	text "TM18 is Counter!"
@@ -19,8 +17,8 @@ _TM18ExplanationText::
 	cont "I'm leaning on,"
 	cont "mind you!"
 	
-	para "It meets normal"
-	line "or fighting moves"
+	para "It meets Normal"
+	line "or Fighting moves"
 	cont "with 2x damage!"
 	done
 
@@ -78,11 +76,9 @@ _CeladonMart3Text4::
 	para "I love Graveler!"
 	line "I collect them!"
 
-	para "Huh?"
-
-	para "Graveler turned"
-	line "into a different"
-	cont "#mon!"
+	para "Huh? Graveler is"
+	line "evolving into"
+	cont "something else!"
 	done
 ENDC
 

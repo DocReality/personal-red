@@ -75,7 +75,7 @@ _RockTunnel2EndBattleText6::
 _RockTunnel2AfterBattleText6::
 	text "In mountains,"
 	line "you'll often find"
-	cont "rock-type #mon."
+	cont "Rock-type #mon."
 	done
 
 _RockTunnel2BattleText7::

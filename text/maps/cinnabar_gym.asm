@@ -21,11 +21,11 @@ _BlaineEndBattleText::
 
 _BlaineFireBlastText::
 	text "Fire Blast is the"
-	line "ultimate fire"
+	line "ultimate Fire"
 	cont "technique!"
 
 	para "Don't waste it on"
-	line "water #mon!"
+	line "Water #mon!"
 	done
 
 _BlaineBadgeText::
@@ -42,16 +42,14 @@ _BlaineBadgeText::
 
 _ReceivedTM38Text::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM38!@@"
 
 _TM38ExplanationText::
 	db $0
 	para "TM38 contains"
 	line "Fire Blast!"
 
-	para "Teach it to fire-"
+	para "Teach it to Fire-"
 	line "type #mon!"
 
 	para "Charmeleon or"
@@ -120,7 +118,7 @@ _CinnabarGymText_759d3::
 
 _CinnabarGymText_759fe::
 	text "I just like using"
-	line "fire #mon!"
+	line "Fire #mon!"
 	done
 
 _CinnabarGymText_75a03::
@@ -166,7 +164,7 @@ _CinnabarGymText_75a6d::
 	prompt
 
 _CinnabarGymText_75a72::
-	text "Us fire #mon"
+	text "Us Fire #mon"
 	line "fans like Ponyta"
 	cont "and Ninetales!"
 	done
@@ -182,9 +180,9 @@ _CinnabarGymText_75aa2::
 	prompt
 
 _CinnabarGymText_75aa7::
-	text "Water beats fire!"
+	text "Water beats Fire!"
 	line "But, fire melts"
-	cont "ice #mon!"
+	cont "Ice #mon!"
 	done
 
 _CinnabarGymText_75ac2::
@@ -192,7 +190,7 @@ _CinnabarGymText_75ac2::
 	line "Making!"
 
 	para "The hot-headed"
-	line "Blaine is a fire"
+	line "Blaine is a Fire"
 	cont "#mon pro!"
 
 	para "Douse his spirits"

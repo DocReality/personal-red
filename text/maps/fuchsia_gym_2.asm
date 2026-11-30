@@ -26,9 +26,7 @@ _FuchsiaGymText9::
 
 _ReceivedTM06Text::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM06!@@"
 
 _TM06ExplanationText::
 	db $0
@@ -149,7 +147,7 @@ _FuchsiaGymBattleText6::
 	cont "gym leader here."
 
 	para "He's training me"
-	line "in poison #mon!"
+	line "in Poison #mon!"
 	done
 
 _FuchsiaGymEndBattleText6::

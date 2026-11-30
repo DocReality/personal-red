@@ -27,13 +27,13 @@ _OaksLabText39::
 
 _OaksLabCharmanderText::
 	text "So! You want the"
-	line "fire #mon,"
+	line "Fire #mon,"
 	cont "Charmander?"
 	done
 
 _OaksLabSquirtleText::
 	text "So! You want the"
-	line "water #mon,"
+	line "Water #mon,"
 	cont "Squirtle?"
 	done
 
@@ -522,7 +522,7 @@ _OakVictorySpeech::
 	line "fun battling is."
 	cont "A splendid match!"
 
-	para "You know Mr. Fuji?"
+	para "You know Mr.Fuji?"
 	line "He used to study"
 	cont "powerful #mon."
 

@@ -146,10 +146,7 @@ InGameTrade_DoTrade:
 	call ClearScreen
 	call InGameTrade_RestoreScreen
 
-;	callba RedrawMapView
-;gbcnote - it is useful to have a version of RedrawMapView that does not mess with H_AUTOBGTRANSFERENABLED
-;used particularly for clean enhanced GBC colors during in-game trades
-	callba RedrawMapView_NoChangeAutoBGTransfer
+	callba RedrawMapView
 
 	and a	;this is so the carry flag gets reset
 	ld a, $3

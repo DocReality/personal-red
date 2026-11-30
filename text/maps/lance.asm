@@ -5,7 +5,7 @@ _LanceBeforeBattleText::
 	para "I lead the Elite"
 	line "Four! You can"
 	cont "call me Lance the"
-	cont "dragon trainer!"
+	cont "Dragon trainer!"
 
 	para "You know that"
 	line "dragons are"

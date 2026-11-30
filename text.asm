@@ -584,9 +584,9 @@ _CinnabarQuizQuestionsText4::	;joenote - re-worded to be less contrived
 ;	line "effective against"
 ;	cont "ground element-"
 ;	cont "type #MON?"
-	text "Are electric-type"
+	text "Are Electric-type"
 	line "moves effective"
-	cont "against ground-"
+	cont "against Ground-"
 	cont "type #mon?"
 	done
 
@@ -1292,8 +1292,8 @@ _ThrashingAboutText::
 	done
 
 _AttackContinuesText::
-	text "<USER>'s"
-	line "attack continues!"
+	text "<USER>"
+	line "kept attacking!"
 	done
 
 _CantMoveText::
@@ -1302,11 +1302,11 @@ _CantMoveText::
 	prompt
 
 _MoveIsDisabledText::
-	text "<USER>'s"
-	line "@"
+	text "<USER>"
+	line "cannot use"
+	autocont "@"
 	TX_RAM wcd6d
-	text " is"
-	cont "disabled!"
+	text "!"
 	prompt
 
 _MonName1Text::
@@ -1349,8 +1349,8 @@ _ExclamationPoint5Text::
 	done
 
 _AttackMissedText::
-	text "<USER>'s"
-	line "attack missed!"
+	text "<USER>"
+	line "missed!"
 	prompt
 
 _KeptGoingAndCrashedText::
@@ -1415,13 +1415,14 @@ _SubstituteTookDamageText::
 	prompt
 
 _SubstituteBrokeText::
-	text "<TARGET>'s"
-	line "substitute broke!"
+	text "<TARGET>"
+	line "lost its"
+	cont "substitute!"
 	prompt
 
 _BuildingRageText::
-	text "<USER>'s"
-	line "Rage is building!"
+	text "<USER>"
+	line "grew angrier!"
 	prompt
 
 _MirrorMoveFailedText::
@@ -1621,14 +1622,14 @@ _AntidoteText::
 
 _ParlyzHealText::
 	TX_RAM wcd6d
-	text "'s"
-	line "rid of paralysis!"
+	text " is"
+	line "free of paralysis!"
 	done
 
 _BurnHealText::
 	TX_RAM wcd6d
-	text "'s"
-	line "burn was healed!"
+	text " is"
+	line "free of its burn!"
 	done
 
 _IceHealText::
@@ -1645,8 +1646,8 @@ _AwakeningText::
 
 _FullHealText::
 	TX_RAM wcd6d
-	text "'s"
-	line "health returned!"
+	text " is"
+	line "healthy again!"
 	done
 
 _ReviveText::
@@ -1766,10 +1767,6 @@ _AccessedHoFPCText::
 _SwitchOnText::
 	text "Switch on!"
 	prompt
-
-_WhatText::
-	text "What?"
-	done
 
 _DepositWhichMonText::
 	text "Deposit which"
@@ -2115,26 +2112,28 @@ _FireDefrostedText::
 	prompt
 
 _MonsStatsRoseText::
-	text "<USER>'s"
+	text "<USER>"
 	line "@"
 	TX_RAM wcf4b
 	text "@@"
 
 _GreatlyRoseText::
-	text $4c, "greatly@@"
+	text " soared!"
+	prompt
 
 _RoseText::
 	text " rose!"
 	prompt
 
 _MonsStatsFellText::
-	text "<TARGET>'s"
+	text "<TARGET>"
 	line "@"
 	TX_RAM wcf4b
 	text "@@"
 
 _GreatlyFellText::
-	text $4c, "greatly@@"
+	text " plunged!"
+	prompt
 
 _FellText::
 	text " fell!"
@@ -2202,11 +2201,11 @@ _MimicLearnedMoveText::
 	prompt
 
 _MoveWasDisabledText::
-	text "<TARGET>'s"
-	line "@"
+	text "<TARGET>"
+	line "can no longer use"
+	autocont "@"
 	TX_RAM wcd6d
-	text " was"
-	cont "disabled!"
+	text "!"
 	prompt
 
 _NothingHappenedText::
@@ -2254,7 +2253,7 @@ _TooWeakSubstituteText::
 	prompt
 
 _CoinsScatteredText::
-	text "coins scattered"
+	text "Coins scattered"
 	line "everywhere!"
 	prompt
 
@@ -2338,8 +2337,9 @@ _SuckedHealthText::
 	prompt
 
 _DreamWasEatenText::
-	text "<TARGET>'s"
-	line "dream was eaten!"
+	text "<TARGET>"
+	line "had its dream"
+	cont "eaten!"
 	prompt
 
 _TradeCenterText1::
@@ -2699,8 +2699,8 @@ _CurrentTooFastText::
 	prompt
 
 _CyclingIsFunText::
-	text "Cycling is fun!"
-	line "Forget surfing!"
+	text "I can't get off my"
+	line "bicycle here!"
 	prompt
 
 _FlashLightsAreaText::

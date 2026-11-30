@@ -91,7 +91,7 @@ _CeladonGameCornerText_48dca::
 
 	para "Celadon Gym's"
 	line "leader is Erika!"
-	cont "She uses grass-"
+	cont "She uses Grass-"
 	cont "type #mon!"
 
 	para "She might appear"
