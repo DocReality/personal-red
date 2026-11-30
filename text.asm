@@ -1695,11 +1695,6 @@ _TurnedOnPC2Text::
 	line "the PC."
 	prompt
 
-_WhatDoYouWantText::
-	text "What do you want"
-	line "to do?"
-	done
-
 _WhatToDepositText::
 	text "What do you want"
 	line "to deposit?"
