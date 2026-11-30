@@ -81,7 +81,7 @@ _SaffronGymText_5d1e6::
 
 	para "Fighting #mon"
 	line "are weak against"
-	cont "psychic #mon!"
+	cont "Psychic #mon!"
 
 	para "They get creamed"
 	line "before they can"

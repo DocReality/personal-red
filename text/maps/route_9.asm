@@ -131,7 +131,7 @@ _Route9AfterBattleText8::
 	done
 
 _Route9BattleText9::
-	text "Go, my super bug"
+	text "Go, my super Bug"
 	line "#mon!"
 	done
 
@@ -141,7 +141,7 @@ _Route9EndBattleText9::
 
 _Route9AfterBattleText9::
 	text "If you don't like"
-	line "bug #mon, you"
+	line "Bug #mon, you"
 	cont "bug me!"
 	done
 

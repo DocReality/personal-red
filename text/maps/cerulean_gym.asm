@@ -13,7 +13,7 @@ _CeruleanGymText_5c7be::
 
 	para "My policy is an"
 	line "all-out offensive"
-	cont "with water-type"
+	cont "with Water-type"
 	cont "#mon!"
 	done
 
@@ -110,7 +110,7 @@ _CeruleanGymText_5c82a::
 
 	para "The leader, Misty,"
 	line "is a pro who uses"
-	cont "water #mon!"
+	cont "Water #mon!"
 
 	para "You can drain all"
 	line "their water with"

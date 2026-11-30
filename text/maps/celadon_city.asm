@@ -41,9 +41,7 @@ _TM41PreText::
 
 _ReceivedTM41Text::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM41!@@"
 
 _TM41ExplanationText::
 	text "TM41 teaches"

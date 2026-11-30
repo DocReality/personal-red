@@ -14,7 +14,7 @@ _CeladonGymText_48a5e::
 	para "I teach the art of"
 	line "flower arranging."
 	cont "My #mon are of"
-	cont "the grass-type."
+	cont "the Grass-type."
 
 	para "Oh, I'm sorry, I"
 	line "had no idea that"
@@ -63,9 +63,7 @@ _CeladonGymText9::
 
 _ReceivedTM21Text::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM21!@@"
 
 _TM21ExplanationText::
 	db $0
@@ -112,11 +110,11 @@ _CeladonGymEndBattleText3::
 _CeladonGymAfterBattleText3::
 	text "Grass-type #mon"
 	line "are tough against"
-	cont "the water-type!"
+	cont "the Water-type!"
 
 	para "They also have an"
-	line "edge on rock and"
-	cont "ground #mon!"
+	line "edge on Rock and"
+	cont "Ground #mon!"
 	done
 
 _CeladonGymBattleText4::
@@ -135,7 +133,7 @@ _CeladonGymAfterBattleText4::
 	done
 
 _CeladonGymBattleText5::
-	text "Look at my grass"
+	text "Look at my Grass"
 	line "#mon!"
 
 	para "They're so easy"
@@ -147,7 +145,7 @@ _CeladonGymEndBattleText5::
 	prompt
 
 _CeladonGymAfterBattleText5::
-	text "We only use grass-"
+	text "We only use Grass-"
 	line "type #mon at"
 	cont "our gym!"
 
@@ -158,7 +156,7 @@ _CeladonGymAfterBattleText5::
 
 _CeladonGymBattleText6::
 	text "Don't bring any"
-	line "bugs or fire"
+	line "bugs or Fire"
 	cont "#mon in here!"
 	done
 

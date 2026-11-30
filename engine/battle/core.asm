@@ -3362,7 +3362,7 @@ PrintMenuItem:
 	jp Delay3
 
 DisabledText:
-	db "disabled!@"
+	db "DISABLED@"
 
 TypeText:
 	db "Type@"
@@ -8850,9 +8850,9 @@ MonsStatsRoseText:
 	ret
 
 GreatlyRoseText:
-	TX_DELAY
 	TX_FAR _GreatlyRoseText
-; fallthrough
+	db "@"
+
 RoseText:
 	TX_FAR _RoseText
 	db "@"
@@ -9088,9 +9088,9 @@ MonsStatsFellText:
 	ret
 
 GreatlyFellText:
-	TX_DELAY
 	TX_FAR _GreatlyFellText
-; fallthrough
+	db "@"
+
 FellText:
 	TX_FAR _FellText
 	db "@"

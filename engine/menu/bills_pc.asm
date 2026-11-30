@@ -198,8 +198,6 @@ BillsPCMenu:
 	ld [hli], a ; wListScrollOffset
 	ld [hl], a ; wMenuWatchMovingOutOfBounds
 	ld [wPlayerMonNumber], a
-	ld hl, WhatText
-	call PrintText
 	coord hl, 9, 14
 	ld b, 2
 	ld c, 9
@@ -221,6 +219,7 @@ BillsPCMenu:
 	coord hl, 10, 16
 	ld de, BoxNoPCText
 	call PlaceString
+	call UpdateSprites
 	ld a, 1
 	ld [H_AUTOBGTRANSFERENABLED], a
 	call Delay3
@@ -520,10 +519,6 @@ StatsCancelPCText:
 
 SwitchOnText:
 	TX_FAR _SwitchOnText
-	db "@"
-
-WhatText:
-	TX_FAR _WhatText
 	db "@"
 
 DepositWhichMonText:

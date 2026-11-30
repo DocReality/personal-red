@@ -28,7 +28,7 @@ _FightingDojoText_5ce98::
 
 	para "In return, I will"
 	line "give you a prized"
-	cont "fighting #mon!"
+	cont "Fighting #mon!"
 
 	para "Choose whichever"
 	line "one you like!"

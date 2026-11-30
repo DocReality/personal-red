@@ -28,9 +28,7 @@ _TM31PreReceiveText::
 
 _ReceivedTM31Text::
 	text "<PLAYER> received"
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	line "TM31!@@"
 
 _TM31ExplanationText1::
 	db $0

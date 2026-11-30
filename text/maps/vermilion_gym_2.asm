@@ -6,7 +6,7 @@ _VermilionGymText_5cb72::
 	line "sure powerful!"
 
 	para "But, it's useless"
-	line "against ground-"
+	line "against Ground-"
 	cont "type #mon!"
 	done
 
@@ -24,10 +24,8 @@ _VermilionGymText_5cb77::
 	done
 
 _ReceivedTM24Text::
-	text "<PLAYER> received "
-	line "@"
-	TX_RAM wcf4b
-	text "!@@"
+	text "<PLAYER> received"
+	line "TM24!@@"
 
 _TM24ExplanationText::
 	db $0
@@ -35,7 +33,7 @@ _TM24ExplanationText::
 	line "Thunderbolt!"
 
 	para "Teach it to an"
-	line "electric #mon!"
+	line "Electric #mon!"
 	done
 
 _TM24NoRoomText::
@@ -55,7 +53,7 @@ _ReceivedThunderbadgeText::
 
 _VermilionGymBattleText1::
 	text "When I was in the"
-	line "Army, Lt. Surge"
+	line "Army, Lt.Surge"
 	cont "was my strict CO!"
 	done
 
@@ -68,7 +66,7 @@ _VermilionGymAfterBattleText1::
 	text "The door won't"
 	line "open?"
 
-	para "Lt. Surge always"
+	para "Lt.Surge always"
 	line "was cautious!"
 	done
 
@@ -85,7 +83,7 @@ _VermilionGymEndBattleText2::
 _VermilionGymAfterBattleText2::
 	text "Okay, I'll talk!"
 
-	para "Lt. Surge said he"
+	para "Lt.Surge said he"
 	line "hid door switches"
 	cont "inside something!"
 	done
@@ -100,7 +98,7 @@ _VermilionGymEndBattleText3::
 	prompt
 
 _VermilionGymAfterBattleText3::
-	text "Lt. Surge set up"
+	text "Lt.Surge set up"
 	line "double locks!"
 	cont "Here's a hint!"
 
@@ -114,22 +112,22 @@ _VermilionGymText_5cbf4::
 	text "Yo! Champ in"
 	line "Making!"
 
-	para "Lt. Surge has a"
+	para "Lt.Surge has a"
 	line "nickname. People"
 	cont "refer to him as"
 	cont "the Lightning"
 	cont "Unovan!"
 
 	para "He's an expert on"
-	line "electric #mon!"
+	line "Electric #mon!"
 
 ;	para "Birds and water"	;joenote - This is a text error that was translated. Supposed to be flying not bird.
-	para "Flying and water"
+	para "Flying and Water"
 	line "#mon are at"
 	cont "risk! Beware of"
 	cont "paralysis too!"
 
-	para "Lt. Surge is very"
+	para "Lt.Surge is very"
 	line "cautious!"
 
 	para "You'll have to"
