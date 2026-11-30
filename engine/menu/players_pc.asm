@@ -48,8 +48,7 @@ PlayerPCMenu:
 	ld [hli], a ; wListScrollOffset
 	ld [hl], a ; wMenuWatchMovingOutOfBounds
 	ld [wPlayerMonNumber], a
-	ld hl, WhatDoYouWantText
-	call PrintText
+	call Delay3
 	call HandleMenuInput
 	bit 1, a
 	jp nz, ExitPlayerPC
@@ -274,10 +273,6 @@ PlayersPCMenuEntries:
 
 TurnedOnPC2Text:
 	TX_FAR _TurnedOnPC2Text
-	db "@"
-
-WhatDoYouWantText:
-	TX_FAR _WhatDoYouWantText
 	db "@"
 
 WhatToDepositText:
