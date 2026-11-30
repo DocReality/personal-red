@@ -10,7 +10,7 @@ _SilphCo2Text_59ded::
 	prompt
 
 _ReceivedTM36Text::
-	text "<PLAYER> got"
+	text "<PLAYER> received "
 	line "TM36!@@"
 
 _TM36ExplanationText::
