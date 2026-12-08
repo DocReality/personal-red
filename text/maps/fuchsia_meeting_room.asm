@@ -1,13 +1,14 @@
 _FuchsiaMeetingRoomText1::
-	text "We nicknamed the"
-	line "warden Slowpoke."
+	text "We call the"
+	line "warden Dawdle."
 
-	para "He and Slowpoke"
-	line "both look vacant!"
+	para "He is always slow"
+	line "moving and"
+	cont "vacant-looking."
 	done
 
 _FuchsiaMeetingRoomText2::
-	text "Slowpoke is very"
+	text "Dawdle is very"
 	line "knowledgeable"
 	cont "about #mon!"
 
@@ -17,7 +18,7 @@ _FuchsiaMeetingRoomText2::
 	done
 
 _FuchsiaMeetingRoomText3::
-	text "Slowpoke came in,"
+	text "Dawdle came in,"
 	line "but I couldn't"
 	cont "understand him."
 
