@@ -56,7 +56,7 @@ _VermilionDockSeigaVictory::
 	cont "hidden under the"
 	cont "truck."
 	
-	para "It cried Mew!"
+	para "It cried mew!"
 	line "and flew towards"
 	cont "Cerulean City."
 	
