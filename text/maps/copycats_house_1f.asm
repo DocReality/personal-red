@@ -9,10 +9,10 @@ _CopycatsHouse1FText2::
 	text "My daughter likes"
 	line "to mimic people."
 
-	para "Her mimicry has"
-	line "earned her the"
-	cont "nickname Copycat"
-	cont "around here!"
+	para "Her habit has made"
+	line "it difficult for"
+	cont "people to spend"
+	cont "time with her."
 	done
 
 _CopycatsHouse1FText3::

@@ -8,7 +8,7 @@ _CopycatsHouse2FText_5ccd4::
 	para "<PLAYER>: Huh?"
 	line "You're strange!"
 
-	para "Copycat: Hmm?"
+	para "Duplica: Hmm?"
 	line "Quit mimicking?"
 
 	para "But, that's my"
@@ -48,8 +48,8 @@ _TM31ExplanationText2::
 	line "that fun to mimic"
 	cont "my every move?"
 
-	para "Copycat: You bet!"
-	line "It's a scream!"
+	para "Duplica: You bet!"
+	line "It's a blast!"
 	done
 
 _TM31NoRoomText::
@@ -86,7 +86,7 @@ _CopycatsHouse2FText_5cd17::
 	line "Hobby: Collecting"
 	cont "dolls!"
 	cont "Favorite #mon:"
-	cont "Clefairy!"
+	cont "Ditto!"
 	done
 
 _CopycatsHouse2FText_5cd1c::

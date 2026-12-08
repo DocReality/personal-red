@@ -11,7 +11,7 @@ _SaffronHouse1Text2::
 	text "Pidgey: Kurukkoo!@@"
 
 _SaffronHouse1Text3::
-	text "The copycat is"
+	text "Duplica is"
 	line "cute! I'm getting"
 	cont "her a # Doll!"
 	done

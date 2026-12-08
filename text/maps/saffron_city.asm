@@ -138,7 +138,7 @@ _SaffronCityText22::
 	done
 
 _SaffronCityText24::
-	text "Mr.Psychic's"
+	text "Mr.Medium's"
 	line "House"
 	done
 
