@@ -41,6 +41,14 @@
 ; entry = trainerclass, trainerid, moveset+, 0
 ; moveset = partymon location, partymon's move, moveid
 SpecialTrainerMoves:
+	; Route 11 Youngster
+	db YOUNGSTER,10
+	db 1,1,EARTHQUAKE
+	db 1,2,SLASH
+	db 1,3,ROCK_SLIDE
+	db 1,4,POISON_STING
+	db 0
+
 	db BROCK,$1
 	;geodude - tackle, defense curl
 	;onix - tackle, screech, bind, bide
