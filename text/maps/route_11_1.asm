@@ -59,19 +59,22 @@ _Route11AfterBattleText4::
 	done
 
 _Route11BattleText5::
-	text "I just became a"
-	line "trainer! But, I"
-	cont "think I can win!"
+	text "Sandshrew and I"
+	line "are going for"
+	cont "100 wins in a row."
+	cont "Ready to battle?"
 	done
 
 _Route11EndBattleText5::
-	text "My"
-	line "#mon couldn't!"
+	text "There goes"
+	line "our streak!"
 	prompt
 
 _Route11AfterBattleText5::
-	text "What do you want?"
-	line "Leave me alone!"
+	text "Back to zero,"
+	line "Sandshrew. Let's"
+	cont "give it another"
+	cont "go!"
 	done
 
 _Route11BattleText6::
