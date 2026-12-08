@@ -3362,7 +3362,7 @@ PrintMenuItem:
 	jp Delay3
 
 DisabledText:
-	db "DISABLED@"
+	db "DISABLED!@"
 
 TypeText:
 	db "Type@"
