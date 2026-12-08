@@ -3,13 +3,9 @@ _VermilionDockText1::
 	done
 
 _VermilionDockSeigaIntro::
-	text "My name is Seiga."
+	text "My name is Mahri."
 	line "Though my friends"
-IF (DEF(_GREEN) || DEF(_REDJP) || DEF(_BLUEJP))
-	cont "call me Blue."
-ELSE
-	cont "call me Green."
-ENDC
+	cont "call me Marie."
 	
 	para "I'm champ of the"
 	line "Orange Islands"
@@ -21,7 +17,7 @@ ENDC
 	
 	para "Oh...This truck?"
 	line "I think it's just"
-	cont "a silly in-joke."
+	cont "a silly prank."
 	done
 
 _VermilionDockSeigaChallenge::
