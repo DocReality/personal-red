@@ -3153,7 +3153,11 @@ wWalkBikeSurfState:: ; d700
 ; $02 = surfing
 	ds 1
 
-	ds 10
+wEscapeEntranceMap::
+	ds 1
+wEscapeEntranceWarp:: ; one-based, zero until the first entrance is recorded
+	ds 1
+	ds 8
 
 wTownVisitedFlag:: ; d70b
 	flag_array 13
@@ -3182,6 +3186,7 @@ wPlayerJumpingYScreenCoordsIndex:: ; d714
 wRivalStarter:: ; d715
 	ds 1
 
+wTownBlackoutCheckpoint:: ; d716, map ID with bit 7 set when valid
 	ds 1
 
 wPlayerStarter:: ; d717
@@ -3319,6 +3324,7 @@ wd732:: ; d732
 ; bit 3: used warp pad, escape rope, dig, teleport, or fly, so the target warp is a "fly warp"
 ; bit 4: jumped into hole (Pokemon Mansion, Seafoam Islands, Victory Road) or went down waterfall (Seafoam Islands), so the target warp is a "dungeon warp"
 ; bit 5: currently being forced to ride bike (cycling road)
+; bit 7: Dig or Escape Rope is returning to the recorded entrance
 ; bit 6: map destination is [wLastBlackoutMap] (usually the last used pokemon center, but could be the player's house)
 	ds 1
 

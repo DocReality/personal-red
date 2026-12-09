@@ -18,6 +18,8 @@ SetLastBlackoutMap:
 .notresthouse
 	ld a, [wLastMap]
 	ld [wLastBlackoutMap], a
+	xor a
+	ld [wTownBlackoutCheckpoint], a ; healing sets a newer checkpoint
 .done
 	pop hl
 	ret

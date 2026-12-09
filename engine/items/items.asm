@@ -1746,6 +1746,11 @@ ItemUseEscapeRope:
 	ld hl, wd732
 	set 3, [hl]
 	set 6, [hl]
+	ld a, [wEscapeEntranceWarp]
+	and a
+	jr z, .destinationReady ; older saves made indoors use the last Center
+	set 7, [hl] ; return to the recorded entrance
+.destinationReady
 	ld hl, wd72e
 	res 4, [hl]
 	ResetEvent EVENT_IN_SAFARI_ZONE
