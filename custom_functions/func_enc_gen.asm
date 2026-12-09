@@ -1,3 +1,65 @@
+ScaleEarthBadgeWildLevel:
+	ld a, [wObtainedBadges]
+	bit 7, a ; Earth Badge
+	ret z
+	ld a, [wCurMap]
+	ld hl, .maps
+	ld de, 1
+	call IsInArray
+	ret nc
+
+	; Find the minimum and maximum among the ten loaded grass slots.
+	ld hl, wGrassMons
+	ld b, 10
+	ld d, [hl] ; minimum
+	ld e, d    ; maximum
+.scan
+	ld a, [hli]
+	inc hl ; skip the species
+	cp d
+	jr nc, .checkMaximum
+	ld d, a
+.checkMaximum
+	cp e
+	jr c, .nextSlot
+	ld e, a
+.nextSlot
+	dec b
+	jr nz, .scan
+
+	; new level = 20 + floor(10 * (level - minimum) / (maximum - minimum)).
+	ld a, e
+	sub d
+	ld e, a ; span
+	ld c, 20
+	jr z, .store
+	ld a, [wCurEnemyLVL]
+	sub d
+	ld d, a ; offset within the original range
+	xor a   ; remainder
+	ld b, 10
+.scale
+	add d
+	cp e
+	jr c, .nextStep
+	sub e
+	inc c
+.nextStep
+	dec b
+	jr nz, .scale
+.store
+	ld a, c
+	ld [wCurEnemyLVL], a
+	ret
+
+.maps
+	db ROUTE_1, ROUTE_2, ROUTE_3, ROUTE_4, ROUTE_5, ROUTE_6
+	db ROUTE_7, ROUTE_8, ROUTE_9, ROUTE_10, ROUTE_11
+	db ROUTE_16, ROUTE_22, ROUTE_24, ROUTE_25
+	db VIRIDIAN_FOREST, MT_MOON_1, MT_MOON_2, MT_MOON_3, DIGLETTS_CAVE
+	db POKEMONTOWER_3, POKEMONTOWER_4, POKEMONTOWER_5, POKEMONTOWER_6
+	db $ff
+
 ;replace random mew encounters with ditto if dex diploma not attained
 DisallowWildMew:
 	ld a, [wcf91]	;get the current pokemon in question

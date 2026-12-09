@@ -80,6 +80,10 @@ TryDoWildEncounter:
 	ld a, [hl]
 	ld [wcf91], a
 	ld [wEnemyMonSpecies2], a
+	; Z still indicates a water encounter from the tile check above.
+	jr z, .skipEarthBadgeScaling
+	callba ScaleEarthBadgeWildLevel
+.skipEarthBadgeScaling
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;joenote - expand the safari zone random encounters
 	callba GetRandMonSafari

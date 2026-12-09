@@ -2211,7 +2211,11 @@ ItemUseSuperRod:
 	ld d, 0	;joenote - specify super rod function since ReadSuperRodData has been enhanced a bit
 	predef ReadSuperRodData
 	ld a, e
+	ld d, 1 ; Super Rod
+	jr HandleRodResponse
 RodResponse:
+	ld d, 0 ; Old Rod or Good Rod
+HandleRodResponse:
 	ld [wRodResponse], a
 
 	dec a ; is there a bite?
@@ -2221,19 +2225,38 @@ RodResponse:
 ;joenote - check for shiny DV attract conditions
 	push af
 	push bc
+	push de
 	callba ShinyAttractFunction
+	pop de
 	pop bc
 	pop af
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 	ld a, 1
 	ld [wMoveMissed], a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;joenote - increase level by 0 to 7
-;	ld a, b ; level
+	ld a, d
+	and a
+	jr z, .normalLevel
+	ld a, [wObtainedBadges]
+	bit 7, a ; Earth Badge
+	jr z, .normalLevel
+	ld a, [wCurMap]
+	; The three Cerulean Cave maps occupy consecutive IDs.
+	cp UNKNOWN_DUNGEON_2
+	jr c, .scaledLevel
+	cp UNKNOWN_DUNGEON_1 + 1
+	jr c, .normalLevel
+.scaledLevel
+	call Random
+	and %1111
+	cp 11
+	jr nc, .scaledLevel
+	add 20
+	jr .storeLevel
+.normalLevel
 	call Random
 	and %111
 	add b
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+.storeLevel
 	ld [wCurEnemyLVL], a
 	ld a, c ; species
 ;	ld [wCurOpponent], a
