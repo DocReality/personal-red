@@ -46,6 +46,7 @@ HallofFameRoomScript2:
 	SetEvent EVENT_908	;joenote - unused event. set it for signaling the e4's defeat
 	xor a
 	ld [wHallOfFameRoomCurScript], a
+	ld [wTownBlackoutCheckpoint], a
 	ld a, PALLET_TOWN
 	ld [wLastBlackoutMap], a
 	callba SaveSAVtoSRAM

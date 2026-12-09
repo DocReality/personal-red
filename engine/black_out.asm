@@ -41,6 +41,15 @@ ResetStatusAndHalveMoneyOnBlackout::
 	set 2, [hl]
 	res 3, [hl]
 	set 6, [hl]
+	ld a, [wTownBlackoutCheckpoint]
+	sub $80
+	cp VIRIDIAN_CITY
+	jr c, .useLastCenter
+	cp SAFFRON_CITY + 1
+	jr nc, .useLastCenter
+	ld [wDestinationMap], a
+	res 6, [hl] ; use the town's existing outdoor Fly arrival point
+.useLastCenter
 	ld a, %11111111
 	ld [wJoyIgnore], a
 	predef_jump HealParty

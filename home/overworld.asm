@@ -72,6 +72,7 @@ OverworldLoopLessDelay::
 	jr z, .continueWithWarp
 	ld hl, wd732
 	res 3, [hl]
+	res 7, [hl] ; cancel a pending entrance return as well
 .continueWithWarp
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld a, [wd732]
@@ -494,15 +495,8 @@ WarpFound2::
 	ld a, [wNumberOfWarps]
 	sub c
 	ld [wWarpedFromWhichWarp], a ; save ID of used warp
-	ld a, [wCurMap]
-	ld [wWarpedFromWhichMap], a
-	call CheckIfInOutsideMap
+	callba RecordWarpOrigin
 	jr nz, .indoorMaps
-; this is for handling "outside" maps that can't have the 0xFF destination map
-	ld a, [wCurMap]
-	ld [wLastMap], a
-	;ld a, [wCurMapWidth]
-	;ld [wUnusedD366], a ; not read
 
 ;joenote - this order is kinda wonky and makes the map sound play after the fade-out when entering rock tunnel
 	; ld a, [hWarpDestinationMap]
@@ -2108,6 +2102,14 @@ ENDC
 
 ; function to load data from the map header
 LoadMapHeader::
+	ld a, [wCurMap]
+	cp VIRIDIAN_CITY
+	jr c, .skipBlackoutCheckpoint ; Pallet Town has no Pokémon Center
+	cp SAFFRON_CITY + 1
+	jr nc, .skipBlackoutCheckpoint
+	or $80
+	ld [wTownBlackoutCheckpoint], a
+.skipBlackoutCheckpoint
 	callba MarkTownVisitedAndLoadMissableObjects
 	;ld a, [wCurMapTileset]
 	;ld [wUnusedD119], a

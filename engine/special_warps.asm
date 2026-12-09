@@ -1,4 +1,36 @@
+RecordWarpOrigin:
+	ld a, [wCurMap]
+	ld [wWarpedFromWhichMap], a
+	call CheckIfInOutsideMap
+	ret nz
+; this is for handling "outside" maps that can't have the 0xFF destination map
+	ld a, [wCurMap]
+	ld [wLastMap], a
+	ld [wEscapeEntranceMap], a
+	ld a, [wWarpedFromWhichWarp]
+	inc a
+	ld [wEscapeEntranceWarp], a
+	xor a ; report an outdoor warp
+	ret
+
 SpecialWarpIn:
+	ld hl, wd732
+	bit 7, [hl]
+	jr z, .specialWarp
+; Let EnterMap load the outdoor warp-to entry just as it would on a door exit.
+	res 7, [hl]
+	res 6, [hl]
+	res 2, [hl]
+	ld a, [wEscapeEntranceMap]
+	ld [wCurMap], a
+	ld [wLastMap], a
+	ld a, [wEscapeEntranceWarp]
+	dec a
+	ld [wDestinationWarpID], a
+	ld hl, wd736
+	set 0, [hl]
+	ret
+.specialWarp
 	call LoadSpecialWarpData
 	predef LoadTilesetHeader
 	ld hl, wd732
