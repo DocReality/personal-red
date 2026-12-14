@@ -7937,12 +7937,29 @@ _LoadTrainerPic:
 	and a
 	jr nz, .linkSprite
 	ld a, [wTrainerClass]
-	cp ROOKIE
-	jr z, .restoredSprite
 	cp CHIEF
+	jr nz, .checkRestoredSprite
+	; Only the two Route 20 MissingNo. teams use the Tower ghost.
+	ld a, [wCurMap]
+	cp ROUTE_20
+	jr nz, .normalSprite
+	ld a, [wTrainerNo]
+	sub 2
+	cp 2
+	jr nc, .normalSprite
+	ld de, GhostPic
+	ld a, BANK(GhostPic)
+	call UncompressSpriteFromDE
+	ld de, vFrontPic
+	ld a, $66
+	ld c, a
+	jp LoadUncompressedSpriteData
+.checkRestoredSprite
+	cp ROOKIE
 	jr z, .restoredSprite
 	cp COOL_KID
 	jr nc, .restoredSprite
+.normalSprite
 	ld a, BANK(TrainerPics)
 	jr .loadSprite
 .restoredSprite

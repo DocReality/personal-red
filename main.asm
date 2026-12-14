@@ -1019,6 +1019,7 @@ BirdKeeperPic::    INCBIN "pic/trainer/birdkeeper.pic"
 BlackbeltPic::     INCBIN "pic/trainer/blackbelt.pic"
 Rival1Pic::        INCBIN "pic/trainer/rival1.pic"
 ProfOakPic::       INCBIN "pic/trainer/prof.oak.pic"
+ChiefPic::          ; original Chief fights share the Scientist portrait
 ScientistPic::     INCBIN "pic/trainer/scientist.pic"
 GiovanniPic::      INCBIN "pic/trainer/giovanni.pic"
 RocketPic::        INCBIN "pic/trainer/rocket.pic"
@@ -2014,7 +2015,6 @@ Volcano_Block: INCBIN "gfx/blocksets/volcano.bst"
 Volcano_GFX: INCBIN "gfx/tilesets/volcano.2bpp"
 
 SECTION "Restored trainer portraits", ROMX, BANK[$36]
-ChiefPic::         INCBIN "pic/trainer/beta_chief.pic"
 CoolKidPic:: INCBIN "pic/trainer/beta_cool_kid.pic"
 FirefighterPic:: INCBIN "pic/trainer/beta_firefighter.pic"
 RangerPic:: INCBIN "pic/trainer/beta_ranger.pic"

@@ -32,7 +32,7 @@ and run `git apply --index personal-red-purergb.patch`.
   not offer a switch if every reserve has fainted.
 - Updated the matchups for types that exist in Gen I in offline battles only.
   Every nonzero link state uses the preexisting chart. No new types were added.
-- Reintroduced Rookie, Ranger, Firefighter, Cool Kid, Soldier, Chief,
+- Reintroduced Rookie, Ranger, Firefighter, Cool Kid, Soldier,
   Fist Fighter, Fitness Pro, and Sprinter with their prototype portraits.
   Representative Kanto trainers use those classes without changing their
   parties or rematch flags. Existing Chief encounters are retained.
