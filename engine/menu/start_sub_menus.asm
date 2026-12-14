@@ -146,6 +146,8 @@ StartMenu_Pokemon:
 	jr z, .canFly
 	cp CELADON_MANSION_4
 	jr z, .canFly
+	cp POWER_PLANT_ROOF
+	jr z, .canFly
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMonNicks
 	call GetPartyMonName

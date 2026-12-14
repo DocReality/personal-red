@@ -1,23 +1,22 @@
 PowerPlantObject:
 	db $2e ; border block
 
-	db 16 ; warps
+	db 15 ; warps
 	warp 4, 35, 3, -1
 	warp 5, 35, 3, -1
-	warp 0, 11, 3, -1
-	warp 1, 10, 4, POWER_PLANT
-	warp 45, 2, 3, POWER_PLANT
-	warp 45, 1, 6, POWER_PLANT
-	warp 45, 10, 5, POWER_PLANT
-	warp 45, 9, 8, POWER_PLANT
-	warp 45, 34, 7, POWER_PLANT
+	warp 1, 10, 3, POWER_PLANT
+	warp 45, 2, 2, POWER_PLANT
+	warp 45, 1, 5, POWER_PLANT
+	warp 45, 10, 4, POWER_PLANT
+	warp 45, 9, 7, POWER_PLANT
+	warp 45, 34, 6, POWER_PLANT
 	warp 46, 35, 0, POWER_PLANT_ROOF
 	warp 47, 35, 0, POWER_PLANT_ROOF
 	warp 55, 1, 1, POWER_PLANT_ROOF
-	warp 55, 2, 13, POWER_PLANT
-	warp 55, 9, 12, POWER_PLANT
-	warp 55, 10, 15, POWER_PLANT
-	warp 55, 26, 14, POWER_PLANT
+	warp 55, 2, 12, POWER_PLANT
+	warp 55, 9, 11, POWER_PLANT
+	warp 55, 10, 14, POWER_PLANT
+	warp 55, 26, 13, POWER_PLANT
 
 	db 0 ; signs
 
@@ -39,7 +38,6 @@ PowerPlantObject:
 	; warp-to
 	warp_to 4, 35, POWER_PLANT_WIDTH
 	warp_to 5, 35, POWER_PLANT_WIDTH
-	warp_to 0, 11, POWER_PLANT_WIDTH
 	warp_to 1, 10, POWER_PLANT_WIDTH
 	warp_to 45, 2, POWER_PLANT_WIDTH
 	warp_to 45, 1, POWER_PLANT_WIDTH

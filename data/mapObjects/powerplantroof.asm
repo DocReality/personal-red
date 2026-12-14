@@ -2,8 +2,8 @@ PowerPlantRoofObject:
 	db $09 ; border block
 
 	db 2 ; warps
-	warp 2, 3, 9, POWER_PLANT
-	warp 28, 1, 11, POWER_PLANT
+	warp 2, 3, 8, POWER_PLANT
+	warp 28, 1, 10, POWER_PLANT
 
 	db 1 ; sign
 	sign 3, 3, 2
