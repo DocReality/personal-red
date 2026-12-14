@@ -2262,3 +2262,7 @@ ReactorRoof_Block:    INCBIN "gfx/blocksets/reactor_roof.bst"
 ReactorRoof_GFX:      INCBIN "gfx/tilesets/reactor_roof.2bpp"
 RoofZapdosSprite:     INCBIN "gfx/sprites/roof_zapdos.2bpp"
 RoofStormTiles:       INCBIN "gfx/overworld/roof_storm.2bpp"
+
+INCLUDE "engine/overworld/mewtwo_scene.asm"
+INCLUDE "engine/overworld/articuno_scene.asm"
+INCLUDE "engine/overworld/moltres_scene.asm"

@@ -17,6 +17,7 @@ SeafoamIslands5ScriptPointers:
 	dw SeafoamIslands5Script2
 	dw SeafoamIslands5Script3
 	dw SeafoamIslands5Script4
+	dw SeafoamIslands5ArticunoEncounter
 
 SeafoamIslands5Script4:
 	ld a, [wIsInBattle]
@@ -188,20 +189,38 @@ ArticunoTrainerHeader:
 ArticunoText:
 	TX_ASM
 	CheckEvent EVENT_BEAT_ARTICUNO
-	jr nz, .normalEncounter
-	callba AnimateArticunoEncounter
-.normalEncounter
-	ld hl, ArticunoTrainerHeader
-	;make the shiny attract cheat work on static wild encounters
-	push hl
-	push bc
-	callba ShinyAttractFunction
-	pop bc
-	pop hl
-	call TalkToTrainer
-	ld a, $4
+	jr nz, .done
+	ld a, 5
 	ld [wSeafoamIslands5CurScript], a
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+.done
 	jp TextScriptEnd
+
+SeafoamIslands5ArticunoEncounter:
+	; Stage the effect only after the textbox has closed.
+	CheckEvent EVENT_BEAT_ARTICUNO
+	jp nz, SeafoamIslands5Script_467a5
+	callba PlayArticunoIceScene
+	ld hl, ArticunoTrainerHeader
+	call StoreTrainerHeaderPointer
+	xor a
+	call ReadTrainerHeaderInfo
+	ld a, 3 ; Articuno's existing map object
+	ld [wSpriteIndex], a
+	ldh [hSpriteIndexOrTextID], a
+	call EngageMapTrainer
+	callba ShinyAttractFunction
+	ld hl, ArticunoBattleText
+	ld d, h
+	ld e, l
+	call SaveEndBattleTextPointers
+	ld a, 3 ; existing map script 4 handles capture/defeat/blackout
+	ld [wCurMapScript], a
+	call StartTrainerBattle
+	ld a, 4
+	ld [wSeafoamIslands5CurScript], a
+	ret
 
 ArticunoBattleText:
 	TX_FAR _ArticunoBattleText

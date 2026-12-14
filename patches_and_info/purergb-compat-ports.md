@@ -89,3 +89,21 @@ The encounter preserves the existing Zapdos event and object-hide bits, so
 existing saves and the Route 25 reset use the same state. The roof occupies
 an unused map ID; no retail trading, Stadium link data, or existing save
 field is renumbered.
+
+### Legendary scene follow-up
+
+The short Articuno, Moltres and Mewtwo effects from the first pass have
+been replaced with the full visual sequences from PureRGB v2.7.8,
+adapted to Personal Red's maps and sound engine:
+
+- Articuno opens its wings, sends two waves of sparkling ice crystals
+  diagonally across the screen, and freezes the water and rocks.
+- Moltres opens the wings of its existing sprite and drives an expanding
+  fire orbit. Lava briefly surges at the perch without changing the map's
+  collision or adding PureRGB's heat mechanic.
+- Mewtwo moves before the screen fills with PureRGB's psychic-eye pattern
+  and horizontal scanline ripples. The effect uses the secondary tilemap
+  and restores the display before battle.
+
+Zapdos's rooftop scene is unchanged. The three updated encounters retain
+their species, levels, capture and reset flags, and battle sprites.

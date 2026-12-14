@@ -11,6 +11,7 @@ CinnabarVolcanoScript:
 	dw CheckFightingMapTrainers
 	dw DisplayEnemyTrainerTextAndStartBattle
 	dw EndTrainerBattle
+	dw MoltresBeginVolcanoEncounter
 
 CinnabarVolcanoTextPointers:
 	dw MoltresText
@@ -29,18 +30,36 @@ MoltresTrainerHeader:
 MoltresText:
 	TX_ASM
 	CheckEvent EVENT_BEAT_MOLTRES
-	jr nz, .normalEncounter
-	callba AnimateMoltresEncounter
-.normalEncounter
+	jr nz, .alreadyBattled
+	; Run the cutscene only after the dialogue window has closed.
+	ld a, 3
+	ld [wCinnabarVolcanoCurScript], a
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	jp TextScriptEnd
+.alreadyBattled
 	ld hl, MoltresTrainerHeader
-	;make the shiny attract cheat work on static wild encounters
-	push hl
-	push bc
-	callba ShinyAttractFunction
-	pop bc
-	pop hl
 	call TalkToTrainer
 	jp TextScriptEnd
+
+MoltresBeginVolcanoEncounter:
+	CheckEvent EVENT_BEAT_MOLTRES
+	jp nz, ResetButtonPressedAndMapScript
+	callba AnimateVolcanoMoltresEncounter
+	ld a, 1
+	ld [wSpriteIndex], a
+	ldh [hSpriteIndexOrTextID], a
+	call EngageMapTrainer
+	xor a
+	call ReadTrainerHeaderInfo
+	callba ShinyAttractFunction
+	ld hl, MoltresBattleText
+	ld d, h
+	ld e, l
+	call SaveEndBattleTextPointers
+	ld a, 1
+	ld [wCurMapScript], a
+	jp StartTrainerBattle
 
 MoltresBattleText:
 	TX_FAR _MoltresBattleText
