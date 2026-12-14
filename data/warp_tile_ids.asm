@@ -90,4 +90,4 @@ VolcanoWarpTileIDs:
 	db $01,$1F,$FF
 
 ReactorWarpTileIDs:
-	db $13, $42, $43, $52, $58, $20, $FF
+	db $0F, $13, $42, $43, $52, $58, $20, $FF
