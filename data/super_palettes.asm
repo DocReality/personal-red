@@ -394,3 +394,9 @@ ENDC
 	RGB 16, 16, 16
 	RGB 31, 25,  9
 	RGB  6,  6,  6
+
+	; Slots $28 and $29 are GBC-only. Keep the IDs aligned.
+	ds 2 * PAL_SIZE, 0
+	; PureRGB v2.7.8 Seafoam and Power Plant field colors.
+	RGB 29,31,30, 24,20,30, 11,20,30, 03,02,02
+	RGB 29,31,30, 30,22,17, 16,14,19, 03,02,02

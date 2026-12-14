@@ -328,8 +328,40 @@ _GetTileAndCoordsInFrontOfPlayer:
 ;- if so, read the tile from vram 9800 coordinates instead as it may have been cut down already
 	cp $3d	;bottom left shrub tile
 	call z, ReadTileFromVram
+	call SeafoamCurrentCollisionTile
 	ld c, a
 	ld [wTileInFrontOfPlayer], a
+	ret
+
+; Keep current artwork in wTileMap, but give Surf, walking and tile-pair
+; collision the same $14 water ID that the original puzzle used.
+NormalizeStandingSeafoamCurrentTile::
+	ld a, [wTilePlayerStandingOn]
+	call SeafoamCurrentCollisionTile
+	ld [wTilePlayerStandingOn], a
+	ret
+
+SeafoamCurrentCollisionTile::
+	push bc
+	ld b, a
+	ld a, [wCurMap]
+	cp SEAFOAM_ISLANDS_4
+	jr z, .check
+	cp SEAFOAM_ISLANDS_5
+	jr nz, .unchanged
+.check
+	ld a, b
+	cp $30
+	jr z, .water
+	cp $3b
+	jr z, .water
+	cp $42
+	jr nz, .unchanged
+.water
+	ld b, $14
+.unchanged
+	ld a, b
+	pop bc
 	ret
 
 GetTileTwoStepsInFrontOfPlayer:

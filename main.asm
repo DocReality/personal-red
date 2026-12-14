@@ -2168,6 +2168,9 @@ SECTION "Overworld collision pairs", ROMX
 CheckForTilePairCollisionsBanked:
 	ld h, d
 	ld l, e
+	push hl
+	callba NormalizeStandingSeafoamCurrentTile
+	pop hl
 	ld a, [wTileInFrontOfPlayer]
 	ld c, a
 .tilePairCollisionLoop

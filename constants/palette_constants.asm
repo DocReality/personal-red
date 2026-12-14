@@ -68,3 +68,5 @@ const_value = 0
 ;joenote - custom pals
 	const PAL_BW        ; $28	;gbc only
 	const PAL_UBALL		; $29	;gbc only
+	const PAL_SEAFOAM_ICE ; $2a
+	const PAL_POWER_PLANT ; $2b

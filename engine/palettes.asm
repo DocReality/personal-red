@@ -210,6 +210,8 @@ SetPal_Overworld:
 	jr z, .PokemonTowerOrAgatha
 	cp CAVERN
 	jr z, .checkSeafoam
+	cp REACTOR
+	jr z, .powerPlant
 	ld a, [wCurMap]
 	cp REDS_HOUSE_1F
 	jr c, .townOrRoute
@@ -247,7 +249,10 @@ SetPal_Overworld:
 	cp SEAFOAM_ISLANDS_5 + 1
 	jr nc, .caveOrBruno
 .iceCave
-	ld a, PAL_CERULEAN - 1
+	ld a, PAL_SEAFOAM_ICE - 1
+	jr .town
+.powerPlant
+	ld a, PAL_POWER_PLANT - 1
 	jr .town
 .caveOrBruno
 	ld a, PAL_CAVE - 1

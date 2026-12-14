@@ -60,3 +60,19 @@ covered the menus, replacement trainer rematches, legendary battle entry,
 roof Fly destinations, Seafoam animation and sound, and damage calculations
 for both offline and link states. No physical
 retail-cartridge or Pokémon Stadium 1/2 connectivity test has been run.
+
+### Seafoam and Power Plant visual follow-up
+
+The Power Plant uses PureRGB 2.7.8's warm background palette. Its layout,
+annex stairs, encounters and scripts are unchanged. This does not add the
+reactor's switch mechanics or animated machinery.
+
+Seafoam uses PureRGB's ice palette and exact 32×32 tile layouts for 657 of
+the 675 map blocks in Personal Red's five existing floors. The other 18
+retain Personal Red's shore-corner collision or boulder landing. The wider
+PureRGB entrance is not imported: both entrances, warps and puzzle
+coordinates stay where Personal Red expects them. New art blocks are
+appended to the shared cavern table without changing existing indices.
+The three full-band current tiles are treated as ordinary water by the
+existing collision logic on B3F and B4F, leaving the boulder flags in
+control of where the current carries the player.

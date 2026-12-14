@@ -83,6 +83,12 @@ GBCEnhancedOverworldPalettes:
 
 
 	
+; PureRGB v2.7.8's PAL_0F and PAL_MEWMON, for backgrounds only.
+GBCEnhancedOverworldPalette_Seafoam:
+	RGB 29,31,30, 24,20,30, 11,20,30, 03,02,02
+GBCEnhancedOverworldPalette_PowerPlant:
+	RGB 29,31,30, 30,22,17, 16,14,19, 03,02,02
+
 GBCEnhancedOverworldPalettes_ColdCavern:	;just used for seafoam islands for aesthetic
 	; PAL_ENH_OVW_RED     	; $00
 	GBCEnh_White
@@ -1335,16 +1341,30 @@ BufferAllEnhancedColorsGBC:
 
 	ld hl, GBCEnhancedOverworldPalettes
 	ld a, [wCurMap]
+	cp POWER_PLANT
+	jr z, .powerPlant
 	cp SEAFOAM_ISLANDS_1
-	jr z, .isColdCavern
+	jr z, .seafoam
 	cp SEAFOAM_ISLANDS_2
-	jr c, .notColdCavern
+	jr c, .checkDarkCavern
 	cp SEAFOAM_ISLANDS_5 + 1
-	jr nc, .notColdCavern
-.isColdCavern	
+	jr nc, .checkDarkCavern
+.seafoam
+	ld a, [wGBCColorControl]
+	bit 5, a
 	ld hl, GBCEnhancedOverworldPalettes_ColdCavern
-.notColdCavern
-
+	jr nz, .checkDarkCavern ; keep the existing sprite colors
+	ld hl, GBCEnhancedOverworldPalette_Seafoam
+	jr .singlePalette
+.powerPlant
+	ld a, [wGBCColorControl]
+	bit 5, a
+	jr nz, .checkDarkCavern
+	ld hl, GBCEnhancedOverworldPalette_PowerPlant
+.singlePalette
+	ld e, 0 ; reuse this palette in each BG slot
+	jr .notdark
+.checkDarkCavern
 	ld a, [wMapPalOffset]
 	cp 6
 	jr nz, .notdark
