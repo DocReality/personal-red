@@ -1,4 +1,5 @@
 SeafoamIslands4Script:
+	callba SeafoamCurrentSound
 	call EnableAutoTextBoxDrawing
 	ld hl, wFlags_0xcd60
 	bit 7, [hl]

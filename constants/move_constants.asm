@@ -187,7 +187,7 @@ NUM_ATTACKS EQU const_value + -1
 	const ANIM_B3
 	const ANIM_B4
 	const ANIM_B5
-	const ANIM_B6
+	const BURN_ANIM
 	const ANIM_B7
 	const ANIM_B8
 	const ANIM_B9
@@ -208,3 +208,6 @@ NUM_ATTACKS EQU const_value + -1
 	const HIDEPIC_ANIM ; monster disappears
 	const ROCK_ANIM ; throw rock
 	const BAIT_ANIM ; throw bait
+
+	const ANIM_CB ; existing wavy screen pointer
+	const POKE_DOLL_ANIM

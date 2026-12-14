@@ -88,7 +88,7 @@ GetAnimationSpeed:
 PartyMonSpeeds:
 	db 5, 16, 32
 
-LoadMonPartySpriteGfx:
+LoadMonPartySpriteGfx::
 ; Load mon party sprite tile patterns into VRAM during V-blank.
 	ld hl, MonPartySpritePointers
 	ld a, $1c
@@ -322,7 +322,7 @@ WriteMonPartySpriteOAMByPartyIndex:
 	pop hl
 	ret
 
-WriteMonPartySpriteOAMBySpecies:
+WriteMonPartySpriteOAMBySpecies::
 ; Write OAM blocks for the party sprite of the species in
 ; [wMonPartySpriteSpecies].
 	xor a

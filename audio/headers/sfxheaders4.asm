@@ -267,7 +267,8 @@ SFX_Swap_4::
 	audio SFX_Swap_4, Ch4, Ch5
 
 SFX_59_4::
-	audio SFX_59_4, Ch4, Ch5
+	audio SFX_59_4, Ch7
+	db $ff, $ff, $ff ; preserve the original second-channel slot and following sound IDs
 
 SFX_Purchase_4::
 	audio SFX_Purchase_4, Ch4, Ch5

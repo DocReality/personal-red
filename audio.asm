@@ -386,7 +386,14 @@ PlayBattleMusic::
 	cp OPP_SONY3
 	jr z, .finalBattle
 	cp OPP_LANCE
+	jr z, .eliteFour
+	cp OPP_LORELEI
+	jr z, .eliteFour
+	cp OPP_BRUNO
+	jr z, .eliteFour
+	cp OPP_AGATHA
 	jr nz, .normalTrainerBattle
+.eliteFour
 	ld a, MUSIC_GYM_LEADER_BATTLE ; lance also plays gym leader theme
 	jr .playSong
 .normalTrainerBattle
@@ -805,3 +812,48 @@ INCLUDE "audio/sfx/get_key_item_4.asm"
 INCLUDE "audio/engine_4.asm"
 ;music
 INCLUDE "audio/music/unusedsong.asm"
+
+INCLUDE "audio/music/giovanni.asm"
+
+INCLUDE "audio/music/victoryguide.asm"
+
+INCLUDE "audio/music/restpallet.asm"
+
+INCLUDE "audio/music/in_gametrade.asm"
+
+PlayTrainerBattleVictoryMusicFar::
+	ld a, d
+	cp MUSIC_DEFEATED_TRAINER
+	jr nz, PlayVanillaBattleVictoryMusic
+	ld a, [wTrainerClass]
+	cp LASS
+	jr z, .betaVictory
+	cp JR_TRAINER_F
+	jr z, .betaVictory
+	cp BEAUTY
+	jr z, .betaVictory
+	cp COOLTRAINER_F
+	jr z, .betaVictory
+	cp FITNESS_PRO
+	jr z, .betaVictory
+	ld a, MUSIC_DEFEATED_TRAINER
+	jr PlayVanillaBattleVictoryMusic
+.betaVictory
+	call StopAllMusic
+	call DelayFrame
+	ld a, MUSIC_BATTLE_VICTORY_GUIDE
+	ld c, BANK(Music_BattleVictoryGuide)
+	call PlayMusic
+	jp Delay3
+
+PlayBattleVictoryMusicFar::
+	ld a, d
+PlayVanillaBattleVictoryMusic:
+	push af
+	ld a, $ff
+	ld [wNewSoundID], a
+	call PlaySoundWaitForCurrent
+	ld c, BANK(Music_DefeatedTrainer)
+	pop af
+	call PlayMusic
+	jp Delay3

@@ -694,6 +694,20 @@ CanWalkOntoTile:
 	and a
 	ret
 .notScripted
+	; Lapras uses the Seel overworld sprite and can swim on Fuchsia's water.
+	ld a, [wCurMap]
+	cp FUCHSIA_CITY
+	jr nz, .checkLandCollision
+	ld a, c
+	cp $14 ; overworld water tile
+	jr nz, .checkLandCollision
+	ld h, HIGH(wSpriteStateData1)
+	ld a, [H_CURRENTSPRITEOFFSET]
+	ld l, a
+	ld a, [hl]
+	cp SPRITE_SEEL
+	jr z, .tileAccepted
+.checkLandCollision
 	ld a, [wTilesetCollisionPtr]
 	ld l, a
 	ld a, [wTilesetCollisionPtr+1]
@@ -704,6 +718,7 @@ CanWalkOntoTile:
 	jr z, .impassable
 	cp c
 	jr nz, .tilePassableLoop
+.tileAccepted
 	ld h, $c2
 	ld a, [H_CURRENTSPRITEOFFSET]
 	add $6

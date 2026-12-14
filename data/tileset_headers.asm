@@ -25,3 +25,4 @@ Tilesets:
 	tileset Plateau_Block,     Plateau_GFX,     Plateau_Coll,     $FF,$FF,$FF, $45, CAVE
 
 	tileset Volcano_Block,     Volcano_GFX,     Volcano_Coll,     $FF,$FF,$FF, $FF, CAVE
+	tileset Reactor_Block,      Reactor_GFX,      Reactor_Coll,      $FF,$FF,$FF, $FF, CAVE

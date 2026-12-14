@@ -102,7 +102,7 @@ InGameTrade_DoTrade:
 	ld a, [wcf91]
 	cp b
 	ld a, $2
-	jr nz, .tradeFailed ; jump if the selected mon's species is not the required one
+	jp nz, .tradeFailed ; jump if the selected mon's species is not the required one
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMon1Level
 	ld bc, wPartyMon2 - wPartyMon1
@@ -126,7 +126,13 @@ InGameTrade_DoTrade:
 	call GBPalWhiteOut
 	ld b, SET_PAL_GENERIC
 	call RunPaletteCommand
+	; This callsite is NPC trades only. Cable trade code is unchanged.
+	ld a, MUSIC_IN_GAME_TRADE
+	ld c, BANK(Music_InGameTrade)
+	call PlayMusic
 	predef InternalClockTradeAnim
+	call StopAllMusic
+	call PlayDefaultMusic
 
 	pop af
 	ld [wCurEnemyLVL], a

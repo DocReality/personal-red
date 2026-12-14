@@ -1572,8 +1572,10 @@ _ClearSaveDataText::
 	done
 
 _WhichFloorText::
-	text "Which floor do"
-	line "you want? "
+	text "Current floor: @"
+	TX_RAM wcd6d
+	text ""
+	line "Which floor?"
 	done
 
 _PartyMenuNormalText::
@@ -2529,8 +2531,8 @@ _LearnedMove1Text::
 	text "!@@"
 
 _WhichMoveToForgetText::
-	text "Which move should"
-	next "be forgotten?"
+	text "Forget which move?"
+	line "START to confirm."
 	done
 
 _AbandonLearningText::

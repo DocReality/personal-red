@@ -294,6 +294,7 @@ SilphCo11TextPointers:
 	dw SilphCo11Text4
 	dw SilphCo11Text5
 	dw SilphCo11Text6
+	dw SilphCo11PorygonMonitorText
 
 SilphCo11TrainerHeader0:
 	dbEventFlagBit EVENT_BEAT_SILPH_CO_11F_TRAINER_0
@@ -460,4 +461,24 @@ ChiefText_prebattle:
 	db "@"
 ChiefTextVictorySpeech:
 	TX_FAR _ChiefTextVictorySpeech
-	db "@"	
+	db "@"
+SilphCo11PorygonMonitorText:
+	TX_ASM
+	ld a, [PlayerFacingDirection]
+	cp SPRITE_FACING_UP
+	ld hl, .wrongSide
+	jr nz, .printOnly
+	ld hl, .monitor
+	call PrintText
+	ld a, PORYGON
+	call DisplayPokedex
+	jp TextScriptEnd
+.printOnly
+	call PrintText
+	jp TextScriptEnd
+.monitor
+	TX_FAR _SilphCo11PorygonMonitorText
+	db "@"
+.wrongSide
+	TX_FAR _SilphCo11PorygonMonitorWrongSideText
+	db "@"

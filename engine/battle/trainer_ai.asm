@@ -1393,7 +1393,7 @@ TrainerClassMoveChoiceModifications:
 	db 1,0    ; BIKER
 	db 1,3,0  ; BURGLAR
 	db 1,3,0    ; ENGINEER
-	db 1,2,0  ; JUGGLER_X
+	db 1,2,0  ; ROOKIE
 	db 1,3,0  ; FISHER
 	db 1,3,0  ; SWIMMER
 	db 4,0      ; CUE_BALL
@@ -1428,6 +1428,13 @@ TrainerClassMoveChoiceModifications:
 	db 1,4,0    ; CHANNELER
 	db 1,3,4,0    ; AGATHA
 	db 1,3,4,0  ; LANCE
+	db 1,0 ; COOL_KID
+	db 1,2,3,0 ; FIREFIGHTER
+	db 1,3,4,0 ; RANGER
+	db 1,3,0 ; SOLDIER
+	db 1,3,0 ; FITNESS_PRO
+	db 1,3,0 ; SPRINTER
+	db 1,3,4,0 ; FIST_FIGHTER
 
 INCLUDE "engine/battle/trainer_pic_money_pointers.asm"
 
@@ -1533,7 +1540,7 @@ TrainerAIPointers:
 	dbw 3,GenericAI
 	dbw 3,GenericAI
 	dbw 3,GenericAI
-	dbw 3,JugglerAI ; juggler_x
+	dbw 3,JugglerAI ; rookie
 	dbw 3,GenericAI
 	dbw 3,GenericAI
 	dbw 3,GenericAI
@@ -1568,6 +1575,13 @@ TrainerAIPointers:
 	dbw 3,GenericAI
 	dbw 2,AgathaAI ; agatha
 	dbw 2,LanceAI ; lance	;increased items from 1 to 2
+	dbw 3,GenericAI ; COOL_KID
+	dbw 3,GenericAI ; FIREFIGHTER
+	dbw 3,CooltrainerMAI ; RANGER
+	dbw 3,GenericAI ; SOLDIER
+	dbw 3,GenericAI ; FITNESS_PRO
+	dbw 3,GenericAI ; SPRINTER
+	dbw 3,BlackbeltAI ; FIST_FIGHTER
 
 ;joenote - reorganizing these AI routines to jump on carry instead of returning on not-carry
 ;also adding recognition of a switch-pkmn bit

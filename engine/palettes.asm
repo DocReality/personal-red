@@ -209,7 +209,7 @@ SetPal_Overworld:
 	cp CEMETERY
 	jr z, .PokemonTowerOrAgatha
 	cp CAVERN
-	jr z, .caveOrBruno
+	jr z, .checkSeafoam
 	ld a, [wCurMap]
 	cp REDS_HOUSE_1F
 	jr c, .townOrRoute
@@ -237,6 +237,17 @@ SetPal_Overworld:
 	ret
 .PokemonTowerOrAgatha
 	ld a, PAL_GREYMON - 1
+	jr .town
+.checkSeafoam
+	ld a, [wCurMap]
+	cp SEAFOAM_ISLANDS_1
+	jr z, .iceCave
+	cp SEAFOAM_ISLANDS_2
+	jr c, .caveOrBruno
+	cp SEAFOAM_ISLANDS_5 + 1
+	jr nc, .caveOrBruno
+.iceCave
+	ld a, PAL_CERULEAN - 1
 	jr .town
 .caveOrBruno
 	ld a, PAL_CAVE - 1

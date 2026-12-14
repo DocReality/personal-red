@@ -11,6 +11,15 @@ const_value = 3
 	const GENGAR_INTRO_TILES3
 
 PlayIntro:
+	; Holding START at boot goes directly to the title screen.
+	call ReadJoypad
+	ld a, [hJoyInput]
+	and START
+	jr z, .play
+	ld b, SET_PAL_GAME_FREAK_INTRO
+	call RunPaletteCommand
+	jp InitGammaShader
+.play
 	xor a
 	ld [hJoyHeld], a
 	inc a
@@ -338,38 +347,11 @@ PrepareIntroBattle:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 ;joenote - activate/deactivate gamma shader if select is pressed at the startup warning
 ;		- Behavior is determined by the destination code in the rom header
+	call InitGammaShader
 	ld a, [hGBC]
 	and a
-	jr z, .endgammaloop	;do not bother if not in GBC mode
-	
-	;set the default based on the header destination code
-	ld b, a	;B is now 01
-	ld a, [$014A] ;read destination code from rom header (00 for JP or 01 for !JP)
-	xor $01	;invert the code (01 for JP or 00 for !JP)
-	add b ;(A = 02 for JP or 01 for !JP)
-	ld [hGBC], a	;set default shader state (02 for ON or 01 for OFF)
-	
-;check if there is a save on file, and instead load the last known gamma setting if a save is found
-	ld a, SRAM_ENABLE
-	ld [MBC1SRamEnable], a
-	ld a, $1
-	ld [MBC1SRamBankingMode], a
-	ld [MBC1SRamBank], a
-	ld hl, sMainData + ($D886 - wMainDataStart)
-	bit 7, [hl]
-	jr z, .sramOff
-	ld a, 2
-	bit 6, [hl]
-	jr nz, .load2
-.load1
-	dec a
-.load2
-	ld [hGBC], a
-.sramOff
-	xor a
-	ld [MBC1SRamEnable], a
-	ld [MBC1SRamBankingMode], a
-	
+	jr z, .endgammaloop
+
 .gammaloop
 	call DelayFrame
 	call ReadJoypad
@@ -428,6 +410,40 @@ PrepareIntroBattle:
 	call PlaySound
 	call IntroClearMiddleOfScreen
 	jp Delay3
+
+InitGammaShader:
+	ld a, [hGBC]
+	and a
+	ret z	; do not bother outside GBC mode
+
+	;set the default based on the header destination code
+	ld b, a	;B is now 01
+	ld a, [$014A] ;read destination code from rom header (00 for JP or 01 for !JP)
+	xor $01	;invert the code (01 for JP or 00 for !JP)
+	add b ;(A = 02 for JP or 01 for !JP)
+	ld [hGBC], a	;set default shader state (02 for ON or 01 for OFF)
+
+;check if there is a save on file, and instead load the last known gamma setting if a save is found
+	ld a, SRAM_ENABLE
+	ld [MBC1SRamEnable], a
+	ld a, $1
+	ld [MBC1SRamBankingMode], a
+	ld [MBC1SRamBank], a
+	ld hl, sMainData + ($D886 - wMainDataStart)
+	bit 7, [hl]
+	jr z, .sramOff
+	ld a, 2
+	bit 6, [hl]
+	jr nz, .load2
+.load1
+	dec a
+.load2
+	ld [hGBC], a
+.sramOff
+	xor a
+	ld [MBC1SRamEnable], a
+	ld [MBC1SRamBankingMode], a
+	ret
 
 DrawHealthAndSafetyWarning:
 	xor a

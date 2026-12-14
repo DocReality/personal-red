@@ -88,7 +88,7 @@ ENDM
 	mapconst PATH_ENTRANCE_ROUTE_8,       4,  4 ; $50
 	mapconst ROCK_TUNNEL_POKECENTER,      4,  7 ; $51
 	mapconst ROCK_TUNNEL_1,              18, 20 ; $52
-	mapconst POWER_PLANT,                18, 20 ; $53
+	mapconst POWER_PLANT,                18, 29 ; $53
 	mapconst ROUTE_11_GATE_1F,            5,  4 ; $54
 	mapconst DIGLETTS_CAVE_ENTRANCE,      4,  4 ; $55
 	mapconst ROUTE_11_GATE_2F,            4,  4 ; $56
@@ -131,12 +131,12 @@ ENDM
 	mapconst CELADON_MART_2,              4, 10 ; $7B
 	mapconst CELADON_MART_3,              4, 10 ; $7C
 	mapconst CELADON_MART_4,              4, 10 ; $7D
-	mapconst CELADON_MART_ROOF,           4, 10 ; $7E
+	mapconst CELADON_MART_ROOF,           6, 10 ; $7E
 	mapconst CELADON_MART_ELEVATOR,       2,  2 ; $7F
 	mapconst CELADON_MANSION_1,           6,  4 ; $80
 	mapconst CELADON_MANSION_2,           6,  4 ; $81
 	mapconst CELADON_MANSION_3,           6,  4 ; $82
-	mapconst CELADON_MANSION_4,           6,  4 ; $83
+	mapconst CELADON_MANSION_4,           8,  4 ; $83
 	mapconst CELADON_MANSION_5,           4,  4 ; $84
 	mapconst CELADON_POKECENTER,          4,  7 ; $85
 	mapconst CELADON_GYM,                 9,  5 ; $86

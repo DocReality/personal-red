@@ -93,4 +93,33 @@ PrintMonType_StatusScreen:
 	add hl, bc
 	jp PrintType
 	
+; Preview the stored types of the highlighted mon without changing any data.
+DrawPCPreviewTypes::
+	ld a, [wListPointer]
+	cp LOW(wPartyCount)
+	ld hl, wPartyMon1Type1
+	ld bc, wPartyMon2 - wPartyMon1
+	jr z, .getTypes
+	ld hl, wBoxMon1Type1
+	ld bc, wBoxMon2 - wBoxMon1
+.getTypes
+	ld a, [wListScrollOffset]
+	ld d, a
+	ld a, [wCurrentMenuItem]
+	add d
+	call AddNTimes
+	ld a, [hli]
+	ld e, [hl]
+	push af
+	push de
+	coord hl, 2, 16
+	call PrintType
+	pop de
+	pop af
+	cp e
+	ret z
+	ld a, e
+	coord hl, 12, 16
+	jp PrintType
+
 INCLUDE "text/type_names.asm"

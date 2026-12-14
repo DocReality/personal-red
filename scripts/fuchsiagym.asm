@@ -249,7 +249,19 @@ FuchsiaGymEndBattleText1:
 	db "@"
 
 FuchsiaGymAfterBattleText1:
+	TX_ASM
+	CheckEvent EVENT_BEAT_KOGA
+	ld hl, .beforeLeader
+	jr z, .print
+	ld hl, .afterLeader
+.print
+	call PrintText
+	jp TextScriptEnd
+.beforeLeader
 	TX_FAR _FuchsiaGymAfterBattleText1
+	db "@"
+.afterLeader
+	TX_FAR _FuchsiaGymAfterBattleText1AfterLeader
 	db "@"
 
 FuchsiaGymText3:

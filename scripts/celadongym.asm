@@ -236,7 +236,19 @@ CeladonGymEndBattleText2:
 	db "@"
 
 CeladonGymAfterBattleText2:
+	TX_ASM
+	CheckEvent EVENT_BEAT_ERIKA
+	ld hl, .beforeLeader
+	jr z, .print
+	ld hl, .afterLeader
+.print
+	call PrintText
+	jp TextScriptEnd
+.beforeLeader
 	TX_FAR _CeladonGymAfterBattleText2
+	db "@"
+.afterLeader
+	TX_FAR _CeladonGymAfterBattleText2AfterLeader
 	db "@"
 
 CeladonGymText3:

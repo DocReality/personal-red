@@ -160,12 +160,15 @@ TryingToLearn:
 	inc hl
 	ld a, [wNumMovesMinusOne]
 	ld [hli], a ; wMaxMenuItem
-	ld a, A_BUTTON | B_BUTTON
+	ld a, START | B_BUTTON
 	ld [hli], a ; wMenuWatchedKeys
 	ld [hl], 0 ; wLastMenuItem
 	ld hl, hFlags_0xFFF6
 	set 1, [hl]
+.waitForMoveChoice
 	call HandleMenuInput
+	and START | B_BUTTON
+	jr z, .waitForMoveChoice
 	ld hl, hFlags_0xFFF6
 	res 1, [hl]
 	push af

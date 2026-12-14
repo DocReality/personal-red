@@ -382,6 +382,16 @@ BillsPCChangeBox:
 	jp BillsPCMenu
 
 DisplayMonListMenu:
+	push hl
+	ld a, [wUpdateSpritesEnabled]
+	push af
+	ld a, $ff
+	ld [wUpdateSpritesEnabled], a
+	call ClearSprites
+	callba LoadMonPartySpriteGfx
+	pop af
+	pop hl
+	push af
 	ld a, l
 	ld [wListPointer], a
 	ld a, h
@@ -394,6 +404,18 @@ DisplayMonListMenu:
 	ld a, [wPartyAndBillsPCSavedMenuItem]
 	ld [wCurrentMenuItem], a
 	call DisplayListMenuID
+	pop bc
+	push af
+	ld a, b
+	ld [wUpdateSpritesEnabled], a
+	call ClearSprites
+	call ReloadMapSpriteTilePatterns
+	; Restore the underlying bottom strip before the next PC prompt.
+	ld hl, wTileMapBackup2 + SCREEN_WIDTH * 13
+	coord de, 0, 13
+	ld bc, SCREEN_WIDTH * 5
+	call CopyData
+	pop af
 	ld a, [wCurrentMenuItem]
 	ld [wPartyAndBillsPCSavedMenuItem], a
 	ret
@@ -443,6 +465,61 @@ HMMoveArray:
 	db STRENGTH
 	db FLASH
 	db -1
+
+; Runs while the selection list is open, after its cursor moves.
+; Read the selected specimen's stored types so alternate forms stay correct.
+DrawPCSelectionPreview::
+	coord hl, 0, 13
+	lb bc, 3, 18
+	call TextBoxBorder
+	call ClearSprites
+	ld a, [wListScrollOffset]
+	ld c, a
+	ld a, [wCurrentMenuItem]
+	add c
+	ld c, a
+	ld a, [wListCount]
+	cp c
+	ret z
+	ret c
+	ld b, 0
+	ld a, [wListPointer]
+	ld l, a
+	ld a, [wListPointer + 1]
+	ld h, a
+	inc hl
+	add hl, bc
+	ld a, [hl]
+	cp $ff
+	ret z
+	and a
+	ret z
+	ld b, a
+	ld a, [wd11e]
+	push af
+	ld a, b
+	ld [wMonPartySpriteSpecies], a
+	callba WriteMonPartySpriteOAMBySpecies
+	; Existing 2-by-2 icon starts at OAM (16,16). Move to the preview box.
+	ld hl, wOAMBuffer
+	ld c, 4
+.placeIcon
+	ld a, [hl]
+	add 112
+	ld [hli], a
+	inc hl
+	inc hl
+	inc hl
+	dec c
+	jr nz, .placeIcon
+	ld a, [wMonPartySpriteSpecies]
+	ld [wd11e], a
+	call GetMonName
+	coord hl, 4, 14
+	call PlaceString
+	pop af
+	ld [wd11e], a
+	jpba DrawPCPreviewTypes
 
 DisplayDepositWithdrawMenu:
 	coord hl, 9, 10

@@ -37,8 +37,8 @@ TrainerPicAndMoneyPointers:
 	dw EngineerPic
 	money 5000
 
-	dw JugglerPic
-	money 3500
+	dw RookiePic
+	money 3000
 
 	dw FisherPic
 	money 3500
@@ -141,3 +141,24 @@ TrainerPicAndMoneyPointers:
 
 	dw LancePic
 	money 9900
+
+	dw CoolKidPic
+	money 1500
+
+	dw FirefighterPic
+	money 9000
+
+	dw RangerPic
+	money 3500
+
+	dw SoldierPic
+	money 6000
+
+	dw FitnessProPic
+	money 3000
+
+	dw SprinterPic
+	money 3000
+
+	dw FistFighterPic
+	money 3000

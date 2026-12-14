@@ -607,3 +607,166 @@ Ledge60fps:
 PlayerJumpingYScreenCoords:
 ; Sequence of y screen coordinates for player's sprite when jumping over a ledge.
 	db $38, $36, $34, $32, $31, $30, $30, $30, $31, $32, $33, $34, $36, $38, $3C, $3C
+
+; Dig's successful-use animation, before the preexisting entrance warp.
+; The first four OAM entries are the player's two-by-two sprite.
+AnimateOverworldDig::
+	call UpdateSprites
+	call Delay3
+	ld a, SFX_CUT
+	call PlaySound
+	ld a, [wUpdateSpritesEnabled]
+	push af
+	ld a, $ff
+	ld [wUpdateSpritesEnabled], a
+	ld b, 8
+.sink
+	ld hl, wOAMBuffer
+	inc [hl]
+	inc [hl]
+	ld de, 4
+	add hl, de
+	inc [hl]
+	inc [hl]
+	add hl, de
+	xor a
+	ld [hl], a
+	add hl, de
+	ld [hl], a
+	push bc
+	call DelayFrame
+	pop bc
+	dec b
+	jr nz, .sink
+	xor a
+	ld [wOAMBuffer], a
+	ld [wOAMBuffer + 4], a
+	call GBPalWhiteOutWithDelay3
+	pop af
+	ld [wUpdateSpritesEnabled], a
+	ret
+
+PUSHS
+SECTION "Static legendary encounter effects", ROMX
+
+; Map-local prebattle effects. Keep the same sprite art and let the map's
+; existing trainer header start the encounter, with its original flags.
+AnimateArticunoEncounter::
+	ld hl, .motion
+	jp AnimateStaticEncounterSprite
+.motion
+	; Lift into a glide, then settle.
+	db -1, -2, -3, 4
+	db -2, -4, -6, 3
+	db -4, -6, -9, 3
+	db -7, -2, -11, 4
+	db -6, 3, -8, 4
+	db -4, 6, -4, 4
+	db -2, 3, -2, 3
+	db -1, 1, -1, 3
+	db 0, 0, 0, 0
+
+AnimateZapdosEncounter::
+	call GBPalWhiteOut
+	call Delay3
+	call LoadGBPal
+	ld hl, .motion
+	jp AnimateStaticEncounterSprite
+.motion
+	; An abrupt lift and jitter, rather than a smooth arc.
+	db -3, 0, -3, 2
+	db 2, -5, -8, 2
+	db -2, 5, -11, 2
+	db 2, -3, -8, 2
+	db -2, 3, -5, 2
+	db 1, -2, -3, 2
+	db 0, 0, -1, 3
+	db 0, 0, 0, 0
+
+AnimateMoltresEncounter::
+	ld hl, .motion
+	jp AnimateStaticEncounterSprite
+.motion
+	; Climb and turn in an arc from the volcanic perch.
+	db -2, -4, -2, 4
+	db -4, -6, -4, 4
+	db -6, -4, -8, 4
+	db -8, 0, -12, 4
+	db -6, 5, -13, 4
+	db -4, 7, -9, 4
+	db -2, 4, -5, 4
+	db -1, 2, -2, 4
+	db 0, 0, 0, 0
+
+AnimateMewtwoEncounter::
+	ld hl, .motion
+	jp AnimateStaticEncounterSprite
+.motion
+	; Unnaturally steady levitation with small psychic screen pulses.
+	db -1, 0, -2, 4
+	db -1, 0, -4, 4
+	db -1, 0, -6, 4
+	db 2, 0, -8, 4
+	db -2, 0, -8, 4
+	db 3, 0, -8, 4
+	db -3, 0, -8, 4
+	db 2, 0, -6, 4
+	db -1, 0, -4, 4
+	db 0, 0, -2, 4
+	db 0, 0, 0, 0
+
+; Records are BG-X, sprite-X, sprite-Y, and hold frames relative to origin.
+; DelayFrames updates OAM without re-running the map's NPC movement step.
+AnimateStaticEncounterSprite:
+	ld a, [hSpriteIndexOrTextID]
+	and a
+	ret z
+	cp 16
+	ret nc
+	swap a
+	add LOW(wSpriteStateData1 + 4)
+	ld e, a
+	ld d, HIGH(wSpriteStateData1)
+	ld a, [de]
+	ld b, a ; original Y
+	inc e
+	inc e
+	ld a, [de]
+	ld c, a ; original X
+	dec e
+	dec e
+	ldh a, [hSCX]
+	push af
+.loop
+	pop af
+	push af
+	add [hl]
+	inc hl
+	ldh [hSCX], a
+	ld a, [hli]
+	add c
+	inc e
+	inc e
+	ld [de], a
+	dec e
+	dec e
+	ld a, [hli]
+	add b
+	ld [de], a
+	ld a, [hli]
+	and a
+	jr z, .restore
+	push bc
+	push de
+	push hl
+	ld c, a
+	call DelayFrames
+	pop hl
+	pop de
+	pop bc
+	jr .loop
+.restore
+	pop af
+	ldh [hSCX], a
+	jp Delay3
+POPS

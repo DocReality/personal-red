@@ -26,3 +26,4 @@ const_value = 0
 	const PLATEAU      ; 23
 
 	const VOLCANO      ; 24
+	const REACTOR      ; 25

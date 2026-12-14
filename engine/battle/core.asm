@@ -730,10 +730,17 @@ HandlePoisonBurnLeechSeed:
 	jr z, .poisoned
 	ld hl, HurtByBurnText
 .poisoned
+	push de
 	call PrintText
+	pop de
 	xor a
 	ld [wAnimationType], a
+	ld a, [de]
+	bit BRN, a
 	ld a, BURN_PSN_ANIM
+	jr z, .playStatusAnimation
+	ld a, BURN_ANIM
+.playStatusAnimation
 	call PlayMoveAnimation   ; play burn/poison animation
 	pop hl
 	call HandlePoisonBurnLeechSeed_DecreaseOwnHP
@@ -1231,8 +1238,7 @@ TrainerBattleVictory:
 .notrival
 	ld a, [wLinkState]
 	cp LINK_STATE_BATTLING
-	ld a, b
-	call nz, PlayBattleVictoryMusic
+	call nz, PlayTrainerBattleVictoryMusic
 	ld hl, TrainerDefeatedText
 	call PrintText
 	ld a, [wLinkState]
@@ -1258,15 +1264,13 @@ TrainerDefeatedText:
 	TX_FAR _TrainerDefeatedText
 	db "@"
 
+PlayTrainerBattleVictoryMusic:
+	ld d, b
+	jpab PlayTrainerBattleVictoryMusicFar
+
 PlayBattleVictoryMusic:
-	push af
-	ld a, $ff
-	ld [wNewSoundID], a
-	call PlaySoundWaitForCurrent
-	ld c, BANK(Music_DefeatedTrainer)
-	pop af
-	call PlayMusic
-	jp Delay3
+	ld d, a
+	jpab PlayBattleVictoryMusicFar
 
 HandlePlayerMonFainted:
 	ld a, 1
@@ -1695,6 +1699,8 @@ EnemySendOutFirstMon:
 	ld a, [wOptions]
 	bit BIT_BATTLE_SHIFT, a
 	jr nz, .next4
+	callba HasUsableReserve
+	jr z, .next4
 	ld hl, TrainerAboutToUseText
 	call PrintText
 	coord hl, 0, 7
@@ -6003,55 +6009,10 @@ AdjustDamageForMoveType:
 	
 ;c = defender type 1 or 2
 TypeXEffectiveness:
-	ld a, [wMoveType]
-	ld b, a
-	ld hl, TypeEffects
-.loop
-	ld a, [hli] ; a = "attacking type" of the current type pair
-	cp $ff
-	jr z, .done
-	cp b ; does move type match "attacking type"?
-	jr nz, .nextTypePair
-	ld a, [hl] ; a = "defending type" of the current type pair
-	cp c ; does type 1 or 2 of defender match "defending type"?
-	jr z, .matchingPairFound
-.nextTypePair
-	inc hl
-	inc hl
-	jr .loop
-.matchingPairFound
-	inc hl
-	ld a, [wDamageMultipliers]
-	and $80
-	ld b, a		;b will hold the STAB bit
-	ld a, [wDamageMultipliers]
-	and $7F
-	ld c, a		;c will hold the current multiplier
-	ld a, [hl]	;a = effectiveness multiplier of the current type pair (05, 20, or 00)
-	and a
-	jr z, .negate
-	cp 20
-	jr z, .double
-	cp 05
-	jr z, .halve
-	jr .done	;don't do anything for invalid multiplier
-.halve
-	srl c
-	jr .update_multiplier
-.double
-	ld a, c
-	sla a
-	and $7F
-	ld c, a
-	jr .update_multiplier
-.negate
-	xor a
-	ld c, a
-.update_multiplier
-	ld a, b
-	or c
-	ld [wDamageMultipliers], a
-.done
+	push de
+	ld e, c
+	callba FarTypeXEffectiveness
+	pop de
 	ret
 
 ; AdjustDamageForMoveType:
@@ -6175,76 +6136,7 @@ TypeXEffectiveness:
 ; ($00 is immune, $02 is 4x uneffective, $28 is 4x super effective)
 ; as far is can tell, this is only used once in some AI code to help decide which move to use
 AIGetTypeEffectiveness:
-;joenote - if type-effectiveness bit is set, then do wPlayerMoveType and wEnemyMonType
-;		-also changed neutral value from $10 to $0A since it makes more sense
-;		-and modifying this to take into account both types
-	ld a, [wUnusedC000]
-	bit 3, a
-	jr z, .enemyMove	
-	ld a, [wPlayerMoveType]
-	ld d, a                    ; d = type of player move
-	ld hl, wEnemyMonType
-	ld b, [hl]                 ; b = type 1 of enemy's pokemon
-	inc hl
-	ld c, [hl]                 ; c = type 2 of enemy's pokemon
-	ld a, $0A
-	ld [wTypeEffectiveness], a ; initialize to neutral effectiveness
-	ld hl, TypeEffects
-	jr .loop
-.enemyMove
-	ld a, [wEnemyMoveType]
-	ld d, a                    ; d = type of enemy move
-	ld hl, wBattleMonType
-	ld b, [hl]                 ; b = type 1 of player's pokemon
-	inc hl
-	ld c, [hl]                 ; c = type 2 of player's pokemon
-	ld a, $0A
-	ld [wTypeEffectiveness], a ; initialize to neutral effectiveness
-	ld hl, TypeEffects
-.loop
-	ld a, [hli]
-	cp $ff
-	ret z
-	cp d                      ; match the type of the move
-	jr nz, .nextTypePair1
-	ld a, [hli]
-	cp b                      ; match with type 1 of pokemon
-	jr z, .AImatchingPairFound
-	cp c                      ; or match with type 2 of pokemon
-	jr z, .AImatchingPairFound
-	jr .nextTypePair2
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-.AImatchingPairFound
-	ld a, [hl]	;get damage multiplier
-	cp $05	;is it halved?
-	jr nz, .AInothalf	;jump down of not half
-	ld a, [wTypeEffectiveness]	;else get the effectiveness multiplier
-	srl a	;halve the multiplier
-	ld [wTypeEffectiveness], a ; store damage multiplier
-	jr .nextTypePair2	;get next pair in list
-.AInothalf
-	cp $14	;is it double?
-	jr nz, .AImustbezero	;if not double either, it must be zero so skip ahead
-	ld a, [wTypeEffectiveness]	;else get the effectiveness multiplier
-	sla a	;double the multiplier
-	ld [wTypeEffectiveness], a ; store damage multiplier
-	jr .nextTypePair2	;get next pair in list
-.AImustbezero
-	ld a, [wTypeEffectiveness]	;else get the effectiveness multiplier
-	xor a	;clear a to 00
-	jr .done
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-.nextTypePair1
-	inc hl
-.nextTypePair2
-	inc hl
-	jr .loop
-.done
-	;joenote - removed		ld a, [hl]
-	ld [wTypeEffectiveness], a ; store damage multiplier
-	ret
-
-INCLUDE "data/type_effects.asm"
+	jpba FarAIGetTypeEffectiveness
 
 ; some tests that need to pass for a move to hit
 MoveHitTest:
@@ -8033,8 +7925,20 @@ _LoadTrainerPic:
 	ld d, a ; de contains pointer to trainer pic
 	ld a, [wLinkState]
 	and a
-	ld a, Bank(TrainerPics) ; this is where all the trainer pics are (not counting Red's)
-	jr z, .loadSprite
+	jr nz, .linkSprite
+	ld a, [wTrainerClass]
+	cp ROOKIE
+	jr z, .restoredSprite
+	cp CHIEF
+	jr z, .restoredSprite
+	cp COOL_KID
+	jr nc, .restoredSprite
+	ld a, BANK(TrainerPics)
+	jr .loadSprite
+.restoredSprite
+	ld a, BANK(RookiePic)
+	jr .loadSprite
+.linkSprite
 IF DEF(_FPLAYER)	;joenote - support female trainer over link
 	CheckEvent EVENT_LINKED_FPLAYER
 	jr z, .next

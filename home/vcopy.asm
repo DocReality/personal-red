@@ -399,7 +399,12 @@ UpdateMovingBgTiles::
 	inc a
 	ld [hMovingBGTilesCounter1], a
 	cp 20
-	ret c
+	jr nc, .usualAnimation
+	cp 7
+	ret nz
+	callba SeafoamCurrentsVBlank
+	ret
+.usualAnimation
 	cp 21
 	jr z, .flower
 
@@ -480,4 +485,3 @@ FlowerTile1: INCBIN "gfx/tilesets/flower/flower1.2bpp"
 FlowerTile2: INCBIN "gfx/tilesets/flower/flower2.2bpp"
 FlowerTile3: INCBIN "gfx/tilesets/flower/flower3.2bpp"
 ENDC
-

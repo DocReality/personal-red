@@ -166,6 +166,10 @@ Voltorb7Text:
 
 ZapdosText:
 	TX_ASM
+	CheckEvent EVENT_BEAT_ZAPDOS
+	jr nz, .normalEncounter
+	callba AnimateZapdosEncounter
+.normalEncounter
 	ld hl, ZapdosTrainerHeader
 	jr InitVoltorbBattle
 
