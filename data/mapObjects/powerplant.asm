@@ -17,7 +17,7 @@ PowerPlantObject:
 	warp 55, 2, 13, POWER_PLANT
 	warp 55, 9, 12, POWER_PLANT
 	warp 55, 10, 15, POWER_PLANT
-	warp 55, 26, 14, POWER_PLANT
+	warp 45, 25, 14, POWER_PLANT
 
 	db 0 ; signs
 
@@ -52,4 +52,4 @@ PowerPlantObject:
 	warp_to 55, 2, POWER_PLANT_WIDTH
 	warp_to 55, 9, POWER_PLANT_WIDTH
 	warp_to 55, 10, POWER_PLANT_WIDTH
-	warp_to 55, 26, POWER_PLANT_WIDTH
+	warp_to 45, 25, POWER_PLANT_WIDTH
