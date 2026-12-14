@@ -26,3 +26,6 @@ Plateau_Coll::      INCBIN  "gfx/tilesets/plateau.tilecoll"
 Volcano_Coll::      INCBIN "gfx/tilesets/volcano.tilecoll"
 
 Reactor_Coll::      INCBIN "gfx/tilesets/reactor.tilecoll"
+
+ReactorRoof_Coll::
+	db $01,$05,$11,$12,$14,$1a,$1c,$2c,$53,$ff

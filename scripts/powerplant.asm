@@ -21,7 +21,6 @@ PowerPlantTextPointers:
 	dw Voltorb5Text
 	dw Voltorb6Text
 	dw Voltorb7Text
-	dw ZapdosText
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
@@ -100,15 +99,6 @@ Voltorb7TrainerHeader:
 	dw VoltorbBattleText ; TextEndBattle
 	dw VoltorbBattleText ; TextEndBattle
 
-ZapdosTrainerHeader:
-	dbEventFlagBit EVENT_BEAT_ZAPDOS, 1
-	db 0 ; view range
-	dwEventFlagAddress EVENT_BEAT_ZAPDOS, 1
-	dw ZapdosBattleText ; TextBeforeBattle
-	dw ZapdosBattleText ; TextAfterBattle
-	dw ZapdosBattleText ; TextEndBattle
-	dw ZapdosBattleText ; TextEndBattle
-
 	db $ff
 
 InitVoltorbBattle:
@@ -164,23 +154,6 @@ Voltorb7Text:
 	ld hl, Voltorb7TrainerHeader
 	jr InitVoltorbBattle
 
-ZapdosText:
-	TX_ASM
-	CheckEvent EVENT_BEAT_ZAPDOS
-	jr nz, .normalEncounter
-	callba AnimateZapdosEncounter
-.normalEncounter
-	ld hl, ZapdosTrainerHeader
-	jr InitVoltorbBattle
-
 VoltorbBattleText:
 	TX_FAR _VoltorbBattleText
 	db "@"
-
-ZapdosBattleText:
-	TX_FAR _ZapdosBattleText
-	TX_ASM
-	ld a, ZAPDOS
-	call PlayCry
-	call WaitForSoundToFinish
-	jp TextScriptEnd

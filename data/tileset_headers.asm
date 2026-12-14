@@ -26,3 +26,4 @@ Tilesets:
 
 	tileset Volcano_Block,     Volcano_GFX,     Volcano_Coll,     $FF,$FF,$FF, $FF, CAVE
 	tileset Reactor_Block,      Reactor_GFX,      Reactor_Coll,      $FF,$FF,$FF, $FF, CAVE
+	tileset ReactorRoof_Block, ReactorRoof_GFX, ReactorRoof_Coll, $FF,$FF,$FF, $FF, INDOOR

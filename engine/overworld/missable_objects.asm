@@ -52,7 +52,19 @@ LoadMissableObjects:
 	cp $ff
 	jr z, .done     ; end of list
 	cp b
-	jr nz, .done    ; not for current map anymore
+	jr z, .write
+	; The Zapdos entry keeps its original global save flag, between
+	; the Power Plant fake item balls and regular item balls.
+	cp POWER_PLANT_ROOF
+	jr nz, .done
+	ld a, b
+	cp POWER_PLANT
+	jr nz, .done
+	inc hl
+	inc hl
+	inc c
+	jr .writeMissableObjectsListLoop
+.write
 	ld a, [hli]
 	inc hl
 	ld [de], a                 ; write (map-local) sprite ID

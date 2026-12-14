@@ -25,6 +25,7 @@ WarpTileIDPointers:
 	dw PlateauWarpTileIDs
 	dw VolcanoWarpTileIDs
 	dw ReactorWarpTileIDs
+	dw MansionWarpTileIDs ; reactor roof
 
 OverworldWarpTileIDs:
 	db $1B,$58,$FF

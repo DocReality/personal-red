@@ -2252,3 +2252,13 @@ INCLUDE "engine/menu/draw_badges.asm"
 
 SECTION "Pokemon Center healing animation", ROMX
 INCLUDE "engine/overworld/healing_machine.asm"
+
+SECTION "Power Plant roof", ROMX
+INCLUDE "data/mapHeaders/powerplantroof.asm"
+INCLUDE "data/mapObjects/powerplantroof.asm"
+INCLUDE "scripts/powerplantroof.asm"
+PowerPlantRoofBlocks: INCBIN "maps/powerplantroof.blk"
+ReactorRoof_Block:    INCBIN "gfx/blocksets/reactor_roof.bst"
+ReactorRoof_GFX:      INCBIN "gfx/tilesets/reactor_roof.2bpp"
+RoofZapdosSprite:     INCBIN "gfx/sprites/roof_zapdos.2bpp"
+RoofStormTiles:       INCBIN "gfx/overworld/roof_storm.2bpp"

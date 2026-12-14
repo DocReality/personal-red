@@ -27,3 +27,4 @@ const_value = 0
 
 	const VOLCANO      ; 24
 	const REACTOR      ; 25
+	const REACTOR_ROOF ; 26

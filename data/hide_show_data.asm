@@ -209,7 +209,7 @@ MapHSPointers:
 	dw MapHSC9
 	dw MapHSCA
 	dw MapHSXX
-	dw MapHSXX
+	dw MapHSCC
 	dw MapHSXX
 	dw MapHSXX
 	dw MapHSCF
@@ -391,12 +391,13 @@ MapHS53:
 	db POWER_PLANT,$06,Show
 	db POWER_PLANT,$07,Show
 	db POWER_PLANT,$08,Show
+MapHSCC:
+	db POWER_PLANT_ROOF,$01,Show ; keep HS_ZAPDOS at its original save bit
 	db POWER_PLANT,$09,Show
 	db POWER_PLANT,$0A,Show
 	db POWER_PLANT,$0B,Show
 	db POWER_PLANT,$0C,Show
 	db POWER_PLANT,$0D,Show
-	db POWER_PLANT,$0E,Show
 MapHS74:
 	db CINNABAR_VOLCANO,$01,Show ; HS_MOLTRES
 MapHSC2:

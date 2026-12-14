@@ -549,3 +549,8 @@ SpriteSheetPointerTable:
 	dw LyingOldManSprite
 	db $40 ; byte count
 	db BANK(LyingOldManSprite)
+
+	; SPRITE_ROOF_ZAPDOS
+	dw RoofZapdosSprite
+	db $c0
+	db BANK(RoofZapdosSprite)

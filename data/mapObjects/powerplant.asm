@@ -11,9 +11,9 @@ PowerPlantObject:
 	warp 45, 10, 5, POWER_PLANT
 	warp 45, 9, 8, POWER_PLANT
 	warp 45, 34, 7, POWER_PLANT
-	warp 46, 35, 11, POWER_PLANT
-	warp 47, 35, 11, POWER_PLANT
-	warp 55, 1, 10, POWER_PLANT
+	warp 46, 35, 0, POWER_PLANT_ROOF
+	warp 47, 35, 0, POWER_PLANT_ROOF
+	warp 55, 1, 1, POWER_PLANT_ROOF
 	warp 55, 2, 13, POWER_PLANT
 	warp 55, 9, 12, POWER_PLANT
 	warp 55, 10, 15, POWER_PLANT
@@ -21,7 +21,7 @@ PowerPlantObject:
 
 	db 0 ; signs
 
-	db 14 ; objects
+	db 13 ; objects
 	object SPRITE_BALL, 9, 20, STAY, NONE, 1, VOLTORB, 40
 	object SPRITE_BALL, 32, 18, STAY, NONE, 2, VOLTORB, 40
 	object SPRITE_BALL, 21, 25, STAY, NONE, 3, VOLTORB, 40
@@ -30,12 +30,11 @@ PowerPlantObject:
 	object SPRITE_BALL, 26, 28, STAY, NONE, 6, VOLTORB, 40
 	object SPRITE_BALL, 21, 14, STAY, NONE, 7, ELECTRODE, 43
 	object SPRITE_BALL, 37, 32, STAY, NONE, 8, VOLTORB, 40
-	object SPRITE_BIRD, 4, 9, STAY, UP, 9, ZAPDOS, 50
-	object SPRITE_BALL, 7, 25, STAY, NONE, 10, CARBOS
-	object SPRITE_BALL, 28, 3, STAY, NONE, 11, HP_UP
-	object SPRITE_BALL, 34, 3, STAY, NONE, 12, RARE_CANDY
-	object SPRITE_BALL, 26, 32, STAY, NONE, 13, TM_25
-	object SPRITE_BALL, 20, 32, STAY, NONE, 14, TM_33
+	object SPRITE_BALL, 7, 25, STAY, NONE, 9, CARBOS
+	object SPRITE_BALL, 28, 3, STAY, NONE, 10, HP_UP
+	object SPRITE_BALL, 34, 3, STAY, NONE, 11, RARE_CANDY
+	object SPRITE_BALL, 26, 32, STAY, NONE, 12, TM_25
+	object SPRITE_BALL, 20, 32, STAY, NONE, 13, TM_33
 
 	; warp-to
 	warp_to 4, 35, POWER_PLANT_WIDTH

@@ -225,6 +225,7 @@ OverworldTilePalPointers:
 	dw PalSettings_PLATEAU      ; 23
 	dw PalSettings_VOLCANO      ; 24
 	dw PalSettings_REACTOR      ; 25
+	dw PalSettings_MANSION      ; 26
 
 ;Assign a color register to be used for each tile in every tileset.
 ;A value of 8 is a "wild card" to set the color register based on the current town.
@@ -1348,6 +1349,8 @@ BufferAllEnhancedColorsGBC:
 	ld hl, GBCEnhancedOverworldPalettes
 	ld a, [wCurMap]
 	cp POWER_PLANT
+	jr z, .powerPlant
+	cp POWER_PLANT_ROOF
 	jr z, .powerPlant
 	cp SEAFOAM_ISLANDS_1
 	jr z, .seafoam

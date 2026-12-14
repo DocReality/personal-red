@@ -212,6 +212,8 @@ SetPal_Overworld:
 	jr z, .checkSeafoam
 	cp REACTOR
 	jr z, .powerPlant
+	cp REACTOR_ROOF
+	jr z, .powerPlant
 	ld a, [wCurMap]
 	cp REDS_HOUSE_1F
 	jr c, .townOrRoute

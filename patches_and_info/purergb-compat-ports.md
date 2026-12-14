@@ -76,3 +76,16 @@ appended to the shared cavern table without changing existing indices.
 The three full-band current tiles are treated as ordinary water by the
 existing collision logic on B3F and B4F, leaving the boulder flags in
 control of where the current carries the player.
+
+### Power Plant rooftop encounter
+
+The checkered pad and far-side stairs now connect to PureRGB's rooftop
+instead of directly to each other. Zapdos only appears on the roof. The port
+uses PureRGB's rooftop map, warning sign, bird art and rain drop, with a
+Personal Red thunder sequence (dark clouds, rain, wing spread, and a single
+lightning flash before battle). It does not add the indoor switch puzzle.
+
+The encounter preserves the existing Zapdos event and object-hide bits, so
+existing saves and the Route 25 reset use the same state. The roof occupies
+an unused map ID; no retail trading, Stadium link data, or existing save
+field is renumbered.
