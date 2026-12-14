@@ -341,5 +341,11 @@ ENDC
 	RGB  3,  3,  3
 
 	; PureRGB v2.7.8 Seafoam and Power Plant field colors.
-	RGB 29,31,30, 24,20,30, 11,20,30, 03,02,02
-	RGB 29,31,30, 30,22,17, 16,14,19, 03,02,02
+	RGB 29,31,30
+	RGB 24,20,30
+	RGB 11,20,30
+	RGB 03,02,02
+	RGB 29,31,30
+	RGB 30,22,17
+	RGB 16,14,19
+	RGB 03,02,02

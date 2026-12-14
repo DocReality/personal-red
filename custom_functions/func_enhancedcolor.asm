@@ -85,9 +85,15 @@ GBCEnhancedOverworldPalettes:
 	
 ; PureRGB v2.7.8's PAL_0F and PAL_MEWMON, for backgrounds only.
 GBCEnhancedOverworldPalette_Seafoam:
-	RGB 29,31,30, 24,20,30, 11,20,30, 03,02,02
+	RGB 29,31,30
+	RGB 24,20,30
+	RGB 11,20,30
+	RGB 03,02,02
 GBCEnhancedOverworldPalette_PowerPlant:
-	RGB 29,31,30, 30,22,17, 16,14,19, 03,02,02
+	RGB 29,31,30
+	RGB 30,22,17
+	RGB 16,14,19
+	RGB 03,02,02
 
 GBCEnhancedOverworldPalettes_ColdCavern:	;just used for seafoam islands for aesthetic
 	; PAL_ENH_OVW_RED     	; $00
