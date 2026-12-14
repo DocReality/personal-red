@@ -25,7 +25,9 @@ LoadSAV:
 	ld a, $1 ; bad checksum
 .goodsum
 	ld [wSaveFileStatus], a
-	ret
+	cp 2
+	ret nz
+	jp UpdateLegacyPowerPlantSave
 
 FileDataDestroyedText:
 	TX_FAR _FileDataDestroyedText
@@ -772,3 +774,24 @@ PadSRAM_FF:
 	ld bc, $2000
 	ld a, $ff
 	jp FillMemory
+
+UpdateLegacyPowerPlantSave:
+	ld a, [wCurMap]
+	cp POWER_PLANT
+	ret nz
+	ld a, [wCurMapWidth]
+	cp POWER_PLANT_WIDTH
+	ret z
+	ld hl, wCurMapTileset
+	res 7, [hl] ; discard old cached header on entry
+	ld hl, .Entrance
+	ld de, wCurrentTileBlockMapViewPointer
+	ld bc, 4
+	call CopyData
+	ld a, 1
+	ld [wYBlockCoord], a
+	xor a
+	ld [wXBlockCoord], a
+	ret
+.Entrance
+	warp_to 4, 35, POWER_PLANT_WIDTH

@@ -1223,76 +1223,12 @@ CheckForTilePairCollisions2::
 	ld [wTilePlayerStandingOn], a
 
 CheckForTilePairCollisions::
-	ld a, [wTileInFrontOfPlayer]
-	ld c, a
-.tilePairCollisionLoop
-	ld a, [wCurMapTileset] ; tileset number
-	ld b, a
-	ld a, [hli]
-	cp $ff
-	jr z, .noMatch
-	cp b
-	jr z, .tilesetMatches
-	inc hl
-.retry
-	inc hl
-	jr .tilePairCollisionLoop
-.tilesetMatches
-	ld a, [wTilePlayerStandingOn] ; tile the player is on
-	ld b, a
-	ld a, [hl]
-	cp b
-	jr z, .currentTileMatchesFirstInPair
-	inc hl
-	ld a, [hl]
-	cp b
-	jr z, .currentTileMatchesSecondInPair
-	jr .retry
-.currentTileMatchesFirstInPair
-	inc hl
-	ld a, [hli]	;joenote - bug: this should be [hli] instead of [hl]
-	cp c
-	jr z, .foundMatch
-	jr .tilePairCollisionLoop
-.currentTileMatchesSecondInPair
-	dec hl
-	ld a, [hli]
-	inc hl	;joenote - move the inc up two lines to prevent any potential issues with the flag register
-	cp c
-	jr nz, .tilePairCollisionLoop
-.foundMatch
-	scf
+	push de
+	ld d, h
+	ld e, l
+	callba CheckForTilePairCollisionsBanked
+	pop de
 	ret
-.noMatch
-	and a
-	ret
-
-; FORMAT: tileset number, tile 1, tile 2
-; terminated by 0xFF
-; these entries indicate that the player may not cross between tile 1 and tile 2
-; it's mainly used to simulate differences in elevation
-
-TilePairCollisionsLand::
-	db CAVERN, $20, $05
-	db CAVERN, $41, $05
-	db FOREST, $30, $2E
-	db CAVERN, $2A, $05
-	db CAVERN, $05, $21
-	db FOREST, $52, $2E
-	db FOREST, $55, $2E
-	db FOREST, $56, $2E
-	db FOREST, $20, $2E
-	db FOREST, $5E, $2E
-	db FOREST, $5F, $2E
-	db $FF
-
-TilePairCollisionsWater::
-	db FOREST, $14, $2E
-	db FOREST, $48, $2E
-	db CAVERN, $14, $05
-	db GYM	 , $14, $32	;joenote - can't surf into statue base
-	db GYM	 , $14, $33 ;joenote - can't surf into statue base
-	db $FF
 
 ; this builds a tile map from the tile block map based on the current X/Y coordinates of the player's character
 ; clobbers BC, HL, and DE
@@ -1446,6 +1382,8 @@ AdvancePlayerSprite::
 	ld a, [wXCoord]
 	add c
 	ld [wXCoord], a
+	xor a
+	ld [wNurseInteractionLocked], a
 .afterUpdateMapCoords
 	ld a, [wWalkCounter] ; walking animation counter
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

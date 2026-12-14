@@ -15,6 +15,7 @@ ClearVariablesOnEnterMap:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 	xor a
+	ld [wNurseInteractionLocked], a
 	ld [H_AUTOBGTRANSFERENABLED], a
 	ld [wStepCounter], a
 	ld [wLoneAttackNo], a	;wLoneAttackNo is the same address as wGymLeaderNo

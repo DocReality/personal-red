@@ -24,3 +24,5 @@ Facility_Coll::     INCBIN  "gfx/tilesets/facility.tilecoll"
 Plateau_Coll::      INCBIN  "gfx/tilesets/plateau.tilecoll"
 
 Volcano_Coll::      INCBIN "gfx/tilesets/volcano.tilecoll"
+
+Reactor_Coll::      INCBIN "gfx/tilesets/reactor.tilecoll"

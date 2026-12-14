@@ -176,4 +176,13 @@ _ChiefTextVictorySpeech::
 	line "to have a battle"
 	cont "with you."
 	prompt
-	
+
+_SilphCo11PorygonMonitorText::
+	text "The monitor has a"
+	line "Pokémon on it!"
+	prompt
+
+_SilphCo11PorygonMonitorWrongSideText::
+	text "You can't see the"
+	line "screen from here."
+	done

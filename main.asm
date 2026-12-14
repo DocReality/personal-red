@@ -131,7 +131,6 @@ INCLUDE "engine/overworld/wild_mons.asm"
 
 INCLUDE "engine/items/items.asm"
 
-INCLUDE "engine/menu/draw_badges.asm"
 
 INCLUDE "engine/overworld/update_map.asm"
 INCLUDE "engine/overworld/cut.asm"
@@ -1020,7 +1019,6 @@ BirdKeeperPic::    INCBIN "pic/trainer/birdkeeper.pic"
 BlackbeltPic::     INCBIN "pic/trainer/blackbelt.pic"
 Rival1Pic::        INCBIN "pic/trainer/rival1.pic"
 ProfOakPic::       INCBIN "pic/trainer/prof.oak.pic"
-ChiefPic::		   ;INCBIN "pic/trainer/chief.pic"	;joenote - not enough rom space
 ScientistPic::     INCBIN "pic/trainer/scientist.pic"
 GiovanniPic::      INCBIN "pic/trainer/giovanni.pic"
 RocketPic::        INCBIN "pic/trainer/rocket.pic"
@@ -1693,8 +1691,6 @@ SECTION "bank1B",ROMX,BANK[$1B]
 
 Cemetery_GFX:      INCBIN "gfx/tilesets/cemetery.2bpp"
 Cemetery_Block:    INCBIN "gfx/blocksets/cemetery.bst"
-Cavern_GFX:        INCBIN "gfx/tilesets/cavern.2bpp"
-Cavern_Block:      INCBIN "gfx/blocksets/cavern.bst"
 Lobby_GFX:         INCBIN "gfx/tilesets/lobby.2bpp"
 Lobby_Block:       INCBIN "gfx/blocksets/lobby.bst"
 Ship_GFX:          INCBIN "gfx/tilesets/ship.2bpp"
@@ -1711,7 +1707,6 @@ SECTION "bank1C",ROMX,BANK[$1C]
 
 ;INCLUDE "engine/gamefreak.asm"	;gbcnote - moved to another bank to make space
 INCLUDE "engine/hall_of_fame.asm"
-INCLUDE "engine/overworld/healing_machine.asm"
 INCLUDE "engine/overworld/player_animations.asm"
 INCLUDE "engine/battle/ghost_marowak_anim.asm"
 INCLUDE "engine/battle/battle_transitions.asm"
@@ -2017,3 +2012,240 @@ INCLUDE "scripts/cinnabarvolcano.asm"
 CinnabarVolcanoBlocks: INCBIN "maps/cinnabarvolcano.blk"
 Volcano_Block: INCBIN "gfx/blocksets/volcano.bst"
 Volcano_GFX: INCBIN "gfx/tilesets/volcano.2bpp"
+
+SECTION "Restored trainer portraits", ROMX, BANK[$36]
+ChiefPic::         INCBIN "pic/trainer/beta_chief.pic"
+CoolKidPic:: INCBIN "pic/trainer/beta_cool_kid.pic"
+FirefighterPic:: INCBIN "pic/trainer/beta_firefighter.pic"
+RangerPic:: INCBIN "pic/trainer/beta_ranger.pic"
+RookiePic:: INCBIN "pic/trainer/beta_rookie.pic"
+SoldierPic:: INCBIN "pic/trainer/beta_soldier.pic"
+FitnessProPic:: INCBIN "pic/trainer/beta_fitness_girl.pic"
+SprinterPic:: INCBIN "pic/trainer/beta_sprinter.pic"
+FistFighterPic:: INCBIN "pic/trainer/beta_fist_fighter.pic"
+
+INCLUDE "engine/battle/battle_ports.asm"
+SECTION "Power Plant reactor tileset", ROMX
+Reactor_Block: INCBIN "gfx/blocksets/reactor.bst"
+Reactor_GFX:   INCBIN "gfx/tilesets/reactor.2bpp"
+
+SECTION "Seafoam current ambience", ROMX
+SeafoamCurrentSound:
+	; In overworld map scripts only; don't interrupt effects or transitions.
+	ld a, [wIsInBattle]
+	and a
+	ret nz
+	ld a, [wAudioFadeOutControl]
+	and a
+	ret nz
+	ld hl, wChannelSoundIDs + Ch4
+	ld a, [hli]
+	or [hl]
+	inc hl
+	or [hl]
+	inc hl
+	or [hl]
+	ret nz
+	ld a, [wPlayTimeFrames]
+	ld b, a
+	and $1f
+	cp 5
+	ret nc
+	bit 5, b
+	jr nz, .near
+	; Outside the inner area the bursts are half as frequent.
+	coord hl, 3, 4
+	lb bc, 10, 11
+	jr .scan
+.near
+	coord hl, 6, 6
+	lb bc, 6, 5
+.scan
+	ld a, SCREEN_WIDTH
+	sub c
+	ld e, a
+	ld d, 0
+.row
+	push bc
+.tile
+	ld a, [hli]
+	cp $30
+	jr z, .heard
+	cp $3B
+	jr z, .heard
+	cp $42
+	jr z, .heard
+	dec c
+	jr nz, .tile
+	pop bc
+	add hl, de
+	dec b
+	jr nz, .row
+	ret
+.heard
+	pop bc
+	ld a, SFX_SEAFOAM_CURRENT
+	jp PlaySound
+
+SECTION "Cavern tileset", ROMX
+Cavern_GFX:        INCBIN "gfx/tilesets/cavern.2bpp"
+Cavern_Block:      INCBIN "gfx/blocksets/cavern.bst"
+
+SECTION "Seafoam VBlank graphics", ROMX
+SeafoamCurrentsVBlank:
+	ldh a, [rLY]
+	cp 152
+	ret nc ; Leave at least two scanlines for VRAM updates.
+	ld a, [wCurMap]
+	cp SEAFOAM_ISLANDS_4
+	jr z, .animate
+	cp SEAFOAM_ISLANDS_5
+	ret nz
+.animate
+	; Cycle directions, even on DMG; tile $14 still animates normally.
+	ld a, [wMovingBGTilesCounter2]
+	and 3
+	jr z, .flowDown
+	dec a
+	jr z, .flowUp
+	ld hl, vTileset + $3B * $10
+	ld c, 16
+.flowRight
+	ld a, [hl]
+	rrca
+	ld [hli], a
+	dec c
+	jr nz, .flowRight
+	ret
+.flowDown
+	ld hl, vTileset + $42 * $10 + 15
+	ld a, [hld]
+	ld c, a
+	ld a, [hld]
+	ld b, a
+	ld e, 14
+.shiftDown
+	ld a, [hld]
+	inc hl
+	inc hl
+	inc hl
+	ld [hld], a
+	dec hl
+	dec hl
+	dec e
+	jr nz, .shiftDown
+	inc hl
+	inc hl
+	ld a, c
+	ld [hld], a
+	ld [hl], b
+	ret
+.flowUp
+	ld hl, vTileset + $30 * $10
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld c, a
+	ld e, 14
+.shiftUp
+	ld a, [hli]
+	dec hl
+	dec hl
+	dec hl
+	ld [hli], a
+	inc hl
+	inc hl
+	dec e
+	jr nz, .shiftUp
+	dec hl
+	dec hl
+	ld a, b
+	ld [hli], a
+	ld [hl], c
+	ret
+
+SECTION "Overworld collision pairs", ROMX
+CheckForTilePairCollisionsBanked:
+	ld h, d
+	ld l, e
+	ld a, [wTileInFrontOfPlayer]
+	ld c, a
+.tilePairCollisionLoop
+	ld a, [wCurMapTileset] ; tileset number
+	ld b, a
+	ld a, [hli]
+	cp $ff
+	jr z, .noMatch
+	cp b
+	jr z, .tilesetMatches
+	inc hl
+.retry
+	inc hl
+	jr .tilePairCollisionLoop
+.tilesetMatches
+	ld a, [wTilePlayerStandingOn] ; tile the player is on
+	ld b, a
+	ld a, [hl]
+	cp b
+	jr z, .currentTileMatchesFirstInPair
+	inc hl
+	ld a, [hl]
+	cp b
+	jr z, .currentTileMatchesSecondInPair
+	jr .retry
+.currentTileMatchesFirstInPair
+	inc hl
+	ld a, [hli]	;joenote - bug: this should be [hli] instead of [hl]
+	cp c
+	jr z, .foundMatch
+	jr .tilePairCollisionLoop
+.currentTileMatchesSecondInPair
+	dec hl
+	ld a, [hli]
+	inc hl	;joenote - move the inc up two lines to prevent any potential issues with the flag register
+	cp c
+	jr nz, .tilePairCollisionLoop
+.foundMatch
+	scf
+	ret
+.noMatch
+	and a
+	ret
+
+; FORMAT: tileset number, tile 1, tile 2
+; terminated by 0xFF
+; these entries indicate that the player may not cross between tile 1 and tile 2
+; it's mainly used to simulate differences in elevation
+
+TilePairCollisionsLand::
+	db CAVERN, $20, $05
+	db CAVERN, $41, $05
+	db FOREST, $30, $2E
+	db CAVERN, $2A, $05
+	db CAVERN, $05, $21
+	db CAVERN, $20, $38
+	db CAVERN, $41, $38
+	db CAVERN, $2A, $38
+	db CAVERN, $38, $21
+	db FOREST, $52, $2E
+	db FOREST, $55, $2E
+	db FOREST, $56, $2E
+	db FOREST, $20, $2E
+	db FOREST, $5E, $2E
+	db FOREST, $5F, $2E
+	db $FF
+
+TilePairCollisionsWater::
+	db FOREST, $14, $2E
+	db FOREST, $48, $2E
+	db CAVERN, $14, $05
+	db CAVERN, $14, $38
+	db GYM	 , $14, $32	;joenote - can't surf into statue base
+	db GYM	 , $14, $33 ;joenote - can't surf into statue base
+	db $FF
+
+SECTION "Trainer Card badge graphics", ROMX
+INCLUDE "engine/menu/draw_badges.asm"
+
+SECTION "Pokemon Center healing animation", ROMX
+INCLUDE "engine/overworld/healing_machine.asm"

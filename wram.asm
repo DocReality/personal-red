@@ -640,7 +640,9 @@ wNPCMovementScriptBank:: ; cc58
 ; ROM bank of current NPC movement script
 	ds 1
 
-	ds 2
+wNurseInteractionLocked:: ; cc59, cleared on walking or entering a map
+	ds 1
+	ds 1
 
 wUnusedCC5B:: ; cc5b
 

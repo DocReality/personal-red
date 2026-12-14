@@ -180,7 +180,7 @@ AttackAnimationPointers:
 	dw XStatItemBlackAnim
 	dw ShrinkingSquareBlackAnim
 	dw ShrinkingSquareBlackAnim
-	dw UnusedAnim	;$B6
+	dw BurnStatusAnim	;$B6
 	dw UnusedAnim	
 	dw ParalyzeAnim
 	dw ParalyzeAnim
@@ -202,6 +202,7 @@ AttackAnimationPointers:
 	dw ThrowRockAnim
 	dw ThrowBaitAnim	;CA
 	dw ZigZagScreenAnim
+	dw PokeDollAnim
 
 ; each animation is a list of subanimations and special effects
 ; if first byte < $56
@@ -1216,6 +1217,16 @@ ParalyzeAnim:
 	db $04,$13,$24
 	db $FF
 
+BurnStatusAnim:
+	db $41,$33,$56
+	db $41,$33,$56
+	db $44,$33,$56
+	db $FF
+
+PokeDollAnim:
+	db SE_SHOW_POKE_DOLL, $FF
+	db $FF
+
 PoisonAnim:
 	db $08,$13,$27
 	db $08,$13,$27
@@ -1348,6 +1359,7 @@ SubanimationPointers:
 	dw Subanimation53
 	dw Subanimation54
 	dw Subanimation55
+	dw BurnStatusSubanimation
 
 Subanimation04:
 	db $43
@@ -1906,6 +1918,12 @@ Subanimation3b:
 	db $53,$01,$00
 	db $53,$15,$00
 	db $53,$2c,$00
+
+BurnStatusSubanimation:
+	db $a3
+	db $0c,$20,$00
+	db $0c,$21,$00
+	db $0c,$23,$00
 
 Subanimation27:
 	db $a2

@@ -263,6 +263,7 @@ SilphCo7Script5:
 	ld a, [wd730]
 	bit 0, a
 	ret nz
+	call SilphCo7AnimateRivalWarp
 	ld a, HS_SILPH_CO_7F_RIVAL
 	ld [wMissableObjectIndex], a
 	predef HideObject
@@ -270,6 +271,32 @@ SilphCo7Script5:
 	xor a
 	ld [wJoyIgnore], a
 	jp SilphCo7Text_51c10
+
+; Animate the rival rising out of the warp tile. DelayFrame redraws the
+; OAM buffer from sprite state without advancing an NPC's movement.
+SilphCo7AnimateRivalWarp:
+	ld a, 9
+	ld [H_SPRITEINDEX], a
+	xor a ; SPRITE_FACING_DOWN
+	ld [hSpriteFacingDirection], a
+	call SetSpriteFacingDirection
+	call UpdateSprites
+	ld a, SFX_TELEPORT_EXIT_1
+	call PlaySound
+.loop
+	ld hl, Sprite09YPixels
+	ld a, [hl]
+	cp $e9 ; both rows of the sprite are safely above the screen
+	jr c, .continue
+	cp $f8
+	jr c, .done
+.continue
+	dec [hl]
+	dec [hl]
+	call DelayFrame
+	jr .loop
+.done
+	ret
 
 SilphCo7TextPointers:
 	dw SilphCo7Text1

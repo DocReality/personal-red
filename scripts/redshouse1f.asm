@@ -28,16 +28,15 @@ MomHealPokemon:
 	call GBFadeOutToWhite
 	call ReloadMapData
 	predef HealParty
-	ld a, MUSIC_PKMN_HEALED
-	ld [wNewSoundID], a
-	call PlaySound
+	ld a, MUSIC_REST_PALLET
+	ld c, BANK(Music_RestPallet)
+	call PlayMusic
 .next
+	call DelayFrame
 	ld a, [wChannelSoundIDs]
-	cp MUSIC_PKMN_HEALED
+	cp MUSIC_REST_PALLET
 	jr z, .next
-	ld a, [wMapMusicSoundID]
-	ld [wNewSoundID], a
-	call PlaySound
+	call PlayDefaultMusic
 	call GBFadeInFromWhite
 	ld hl, MomHealText2
 	jp PrintText

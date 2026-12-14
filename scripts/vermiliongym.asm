@@ -219,7 +219,19 @@ VermilionGymEndBattleText1:
 	db "@"
 
 VermilionGymAfterBattleText1:
+	TX_ASM
+	CheckEvent EVENT_BEAT_LT_SURGE
+	ld hl, .beforeLeader
+	jr z, .print
+	ld hl, .afterLeader
+.print
+	call PrintText
+	jp TextScriptEnd
+.beforeLeader
 	TX_FAR _VermilionGymAfterBattleText1
+	db "@"
+.afterLeader
+	TX_FAR _VermilionGymAfterBattleText1AfterLeader
 	db "@"
 
 VermilionGymText3:
@@ -237,7 +249,19 @@ VermilionGymEndBattleText2:
 	db "@"
 
 VermilionGymAfterBattleText2:
+	TX_ASM
+	CheckEvent EVENT_BEAT_LT_SURGE
+	ld hl, .beforeLeader
+	jr z, .print
+	ld hl, .afterLeader
+.print
+	call PrintText
+	jp TextScriptEnd
+.beforeLeader
 	TX_FAR _VermilionGymAfterBattleText2
+	db "@"
+.afterLeader
+	TX_FAR _VermilionGymAfterBattleText2AfterLeader
 	db "@"
 
 VermilionGymText4:
@@ -255,7 +279,19 @@ VermilionGymEndBattleText3:
 	db "@"
 
 VermilionGymAfterBattleText3:
+	TX_ASM
+	CheckEvent EVENT_BEAT_LT_SURGE
+	ld hl, .beforeLeader
+	jr z, .print
+	ld hl, .afterLeader
+.print
+	call PrintText
+	jp TextScriptEnd
+.beforeLeader
 	TX_FAR _VermilionGymAfterBattleText3
+	db "@"
+.afterLeader
+	TX_FAR _VermilionGymAfterBattleText3AfterLeader
 	db "@"
 
 VermilionGymText5:

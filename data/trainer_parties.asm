@@ -11,7 +11,7 @@ TrainerDataPointers:
 	dw BikerData
 	dw BurglarData
 	dw EngineerData
-	dw Juggler1Data
+	dw RookieData
 	dw FisherData
 	dw SwimmerData
 	dw CueBallData
@@ -46,6 +46,20 @@ TrainerDataPointers:
 	dw ChannelerData
 	dw AgathaData
 	dw LanceData
+	dw CoolKidData
+
+	dw FirefighterData
+
+	dw RangerData
+
+
+	dw SoldierData
+
+	dw FitnessProData
+
+	dw SprinterData
+
+	dw FistFighterData
 
 RosterLabelStart::
 ; if first byte != FF, then
@@ -294,8 +308,6 @@ EngineerData:
 	db 18,DITTO,ELECTRODE,MAGNETON,0
 ; Unused
 ;	db 21,VOLTORB,MAGNEMITE,0
-Juggler1Data:
-; none
 FisherData:
 ; SS Anne 2F Rooms
 	db 17,GOLDEEN,TENTACOOL,GOLDEEN,0
@@ -476,6 +488,7 @@ ChiefData:
 	db $FF,72,KANGASKHAN,73,RHYDON,73,GOLDUCK,74,PINSIR,74,SCYTHER,76,TAUROS,0
 	db $FF,128,MISSINGNO_B5,0	;joenote - fight with missingno
 	db $FF,128,MISSINGNO_B5,128,MISSINGNO_B5,128,MISSINGNO_B5,0	;joenote - another superboss
+	db 28,VOLTORB,KOFFING,MAGNETON,0 ; Silph Co. 9F rematchable Chief
 ScientistData:
 ; Silph Co. 2F
 	db 26,GRIMER,WEEZING,KOFFING,WEEZING,0
@@ -688,4 +701,28 @@ AgathaData:
 	db $FF,55,HAUNTER,56,GENGAR,56,GOLBAT,58,ARBOK,60,GENGAR,0
 LanceData:
 	db $FF,58,GYARADOS,56,DRAGONAIR,56,DRAGONAIR,60,AERODACTYL,62,DRAGONITE,0
+CoolKidData:
+	db 11,RATTATA,EKANS,0 ; route3
+
+FirefighterData:
+	db 34,KOFFING,VOLTORB,0 ; mansion1
+
+RangerData:
+	db 29,SPEAROW,FEAROW,0 ; route18
+
+RookieData:
+	db 20,SQUIRTLE,0 ; route6
+
+SoldierData:
+	db 21,PIKACHU,PIKACHU,0 ; vermiliongym
+
+FitnessProData:
+	db 29,PIDGEOTTO,WIGGLYTUFF,0 ; route15
+
+SprinterData:
+	db 21,GROWLITHE,CHARMANDER,0 ; route9
+
+FistFighterData:
+	db 31,MANKEY,MANKEY,PRIMEAPE,0 ; fightingdojo
+
 RosterLabelEnd::

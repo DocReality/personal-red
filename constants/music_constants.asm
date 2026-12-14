@@ -121,6 +121,10 @@ ENDM
 	music_const MUSIC_UNUSED_SONG,        Music_UnusedSong
 	music_const MUSIC_UNUSED_SONG_L,      Music_UnusedSong_L
 	music_const MUSIC_UNUSED_SONG_R,      Music_UnusedSong_R
+	music_const MUSIC_GIOVANNI_THEME, Music_Giovanni
+	music_const MUSIC_BATTLE_VICTORY_GUIDE, Music_BattleVictoryGuide
+	music_const MUSIC_REST_PALLET, Music_RestPallet
+	music_const MUSIC_IN_GAME_TRADE, Music_InGameTrade
 	music_const MUSIC4_END,               Music_Audio4End
 
 	; AUDIO_1 AUDIO_2 AUDIO_3 AUDIO_4
@@ -216,7 +220,7 @@ ENDM
 	music_const SFX_CUT,                SFX_Cut_1
 	music_const SFX_GO_INSIDE,          SFX_Go_Inside_1
 	music_const SFX_SWAP,               SFX_Swap_1
-	music_const SFX_59,                 SFX_59_1 ; unused, sounds similar to SFX_SLOTS_STOP_WHEEL
+	music_const SFX_SEAFOAM_CURRENT,    SFX_59_1
 	music_const SFX_PURCHASE,           SFX_Purchase_1
 	music_const SFX_COLLISION,          SFX_Collision_1
 	music_const SFX_GO_OUTSIDE,         SFX_Go_Outside_1

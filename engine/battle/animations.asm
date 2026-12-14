@@ -1144,7 +1144,13 @@ SpecialEffectPointers:
 	dw AnimationSubstitute
 	db SE_WAVY_SCREEN ; $D8
 	dw AnimationWavyScreen
+	db SE_SHOW_POKE_DOLL
+	dw AnimationShowPokeDoll
 	db $FF
+
+AnimationShowPokeDoll:
+	callba TossPokeDoll
+	ret
 
 AnimationDelay10:
 	ld c, 10

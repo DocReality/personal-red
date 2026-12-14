@@ -7,7 +7,8 @@ SilphCo11Object:
 	warp 5, 5, 9, -1
 	warp 3, 2, 3, SILPH_CO_7F
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 11, 12, 7 ; computer monitor
 
 	db 5 ; objects
 	object SPRITE_MR_MASTERBALL, 7, 5, STAY, DOWN, 1 ; person

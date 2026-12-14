@@ -1,4 +1,5 @@
 SeafoamIslands5Script:
+	callba SeafoamCurrentSound
 	call EnableAutoTextBoxDrawing
 	ld a, [wSeafoamIslands5CurScript]
 	ld hl, SeafoamIslands5ScriptPointers
@@ -186,6 +187,10 @@ ArticunoTrainerHeader:
 
 ArticunoText:
 	TX_ASM
+	CheckEvent EVENT_BEAT_ARTICUNO
+	jr nz, .normalEncounter
+	callba AnimateArticunoEncounter
+.normalEncounter
 	ld hl, ArticunoTrainerHeader
 	;make the shiny attract cheat work on static wild encounters
 	push hl

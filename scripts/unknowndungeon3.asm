@@ -39,6 +39,10 @@ MewtwoTrainerHeader:
 
 MewtwoText:
 	TX_ASM
+	CheckEvent EVENT_BEAT_MEWTWO
+	jr nz, .normalEncounter
+	callba AnimateMewtwoEncounter
+.normalEncounter
 	ld hl, MewtwoTrainerHeader
 	;make the shiny attract cheat work on static wild encounters
 	push hl

@@ -141,6 +141,11 @@ StartMenu_Pokemon:
 	jr z, .canFly
 	call .checkifforest	;allow flying out of forest maps
 	jr z, .canFly
+	ld a, [wCurMap]
+	cp CELADON_MART_ROOF
+	jr z, .canFly
+	cp CELADON_MANSION_4
+	jr z, .canFly
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMonNicks
 	call GetPartyMonName
@@ -210,8 +215,9 @@ StartMenu_Pokemon:
 	ld a, [wActionResultOrTookBattleTurn]
 	and a
 	jp z, .loop
-	call GBPalWhiteOutWithDelay3
-	jp .goBackToMap
+	call RestoreScreenTilesAndReloadTilePatterns
+	callba AnimateOverworldDig
+	jp CloseTextDisplay
 .teleport
 	call CheckIfInOutsideMap
 	jr z, .canTeleport
@@ -611,7 +617,7 @@ ENDC
 	ld hl, GymLeaderFaceAndBadgeTileGraphics  ; gym leader face and badge tile patterns
 	ld de, vChars2 + $200
 	ld bc, $0400
-	ld a, $03
+	ld a, BANK(GymLeaderFaceAndBadgeTileGraphics)
 	call FarCopyData2
 	ld hl, TextBoxGraphics
 	ld de, $00d0

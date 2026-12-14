@@ -139,3 +139,24 @@ _VermilionGymText_5cbf9::
 	text "Whew! That match"
 	line "was electric!"
 	done
+
+_VermilionGymAfterBattleText1AfterLeader::
+	text "War ain't pretty,"
+	line "kid!"
+	para "Some say it's the"
+	line "fifth season!"
+	done
+
+_VermilionGymAfterBattleText2AfterLeader::
+	text "I'm going to"
+	line "boot camp soon!"
+	para "Joining the army!"
+	done
+
+_VermilionGymAfterBattleText3AfterLeader::
+	text "Lt. Surge won't be"
+	line "pleased about his"
+	cont "loss!"
+	para "Sorry, sir!"
+	line "We blew it!"
+	done

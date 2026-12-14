@@ -1,10 +1,23 @@
 PowerPlantObject:
 	db $2e ; border block
 
-	db 3 ; warps
+	db 16 ; warps
 	warp 4, 35, 3, -1
 	warp 5, 35, 3, -1
 	warp 0, 11, 3, -1
+	warp 1, 10, 4, POWER_PLANT
+	warp 45, 2, 3, POWER_PLANT
+	warp 45, 1, 6, POWER_PLANT
+	warp 45, 10, 5, POWER_PLANT
+	warp 45, 9, 8, POWER_PLANT
+	warp 45, 34, 7, POWER_PLANT
+	warp 46, 35, 11, POWER_PLANT
+	warp 47, 35, 11, POWER_PLANT
+	warp 55, 1, 10, POWER_PLANT
+	warp 55, 2, 13, POWER_PLANT
+	warp 55, 9, 12, POWER_PLANT
+	warp 55, 10, 15, POWER_PLANT
+	warp 55, 26, 14, POWER_PLANT
 
 	db 0 ; signs
 
@@ -17,7 +30,7 @@ PowerPlantObject:
 	object SPRITE_BALL, 26, 28, STAY, NONE, 6, VOLTORB, 40
 	object SPRITE_BALL, 21, 14, STAY, NONE, 7, ELECTRODE, 43
 	object SPRITE_BALL, 37, 32, STAY, NONE, 8, VOLTORB, 40
-	object SPRITE_BIRD, 4, 9, STAY, UP, 9, ZAPDOS, 50
+	object SPRITE_BIRD, 5, 10, STAY, UP, 9, ZAPDOS, 50
 	object SPRITE_BALL, 7, 25, STAY, NONE, 10, CARBOS
 	object SPRITE_BALL, 28, 3, STAY, NONE, 11, HP_UP
 	object SPRITE_BALL, 34, 3, STAY, NONE, 12, RARE_CANDY
@@ -28,3 +41,16 @@ PowerPlantObject:
 	warp_to 4, 35, POWER_PLANT_WIDTH
 	warp_to 5, 35, POWER_PLANT_WIDTH
 	warp_to 0, 11, POWER_PLANT_WIDTH
+	warp_to 1, 10, POWER_PLANT_WIDTH
+	warp_to 45, 2, POWER_PLANT_WIDTH
+	warp_to 45, 1, POWER_PLANT_WIDTH
+	warp_to 45, 10, POWER_PLANT_WIDTH
+	warp_to 45, 9, POWER_PLANT_WIDTH
+	warp_to 45, 34, POWER_PLANT_WIDTH
+	warp_to 46, 35, POWER_PLANT_WIDTH
+	warp_to 47, 35, POWER_PLANT_WIDTH
+	warp_to 55, 1, POWER_PLANT_WIDTH
+	warp_to 55, 2, POWER_PLANT_WIDTH
+	warp_to 55, 9, POWER_PLANT_WIDTH
+	warp_to 55, 10, POWER_PLANT_WIDTH
+	warp_to 55, 26, POWER_PLANT_WIDTH

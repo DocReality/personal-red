@@ -1,4 +1,8 @@
 DisplayPokemonCenterDialogue_:
+	xor a
+	ld [$ff8b], a
+	ld [$ff8c], a
+	ld [$ff8d], a
 	call SaveScreenTilesToBuffer1 ; save screen
 	ld hl, PokemonCenterWelcomeText
 	call PrintText
@@ -22,6 +26,8 @@ DisplayPokemonCenterDialogue_:
 	ld [wSpriteStateData1 + $12], a ; make the nurse turn to face the machine
 	call Delay3
 	predef HealParty
+	ld a, 1
+	ld [wNurseInteractionLocked], a
 	callba AnimateHealingMachine ; do the healing machine animation
 	xor a
 	ld [wAudioFadeOutControl], a

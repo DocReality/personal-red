@@ -213,3 +213,10 @@ _FuchsiaGymText_75653::
 	line "ninja can terrify"
 	cont "even now!"
 	done
+
+_FuchsiaGymAfterBattleText1AfterLeader::
+	text "I've never seen a"
+	line "ninja master lose"
+	cont "until today!"
+	para "You're insane!"
+	done

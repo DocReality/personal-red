@@ -1771,7 +1771,7 @@ ItemUseEscapeRope:
 	jp ItemUseNotTime
 
 EscapeRopeTilesets:
-	db FOREST, CEMETERY, CAVERN, FACILITY, INTERIOR
+	db FOREST, CEMETERY, CAVERN, FACILITY, REACTOR, INTERIOR
 	db $ff ; terminator
 
 ItemUseRepel:
@@ -1901,7 +1901,25 @@ ItemUsePokedoll:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld a, $01
 	ld [wEscapedFromBattle], a
-	jp PrintItemUseTextAndRemoveItem
+	call PrintItemUseTextAndRemoveItem
+	call LoadScreenTilesFromBuffer1
+	call Delay3
+	xor a
+	ld [H_WHOSETURN], a
+	ld [wAnimationType], a
+	ld [wDamageMultipliers], a
+	ld a, [wWhichPokemon]
+	push af
+	ld a, [wcf91]
+	push af
+	ld a, POKE_DOLL_ANIM
+	ld [wAnimationID], a
+	predef MoveAnimation
+	pop af
+	ld [wcf91], a
+	pop af
+	ld [wWhichPokemon], a
+	ret
 
 ItemUseGuardSpec:
 	ld a, [wIsInBattle]
@@ -3405,6 +3423,123 @@ FindWildLocationsOfMon:
 	pop af
 	ld [wd11e], a
 	ret
+
+; Area filters use Personal Red's actual rod tables rather than importing
+; PureRGB's encounters. wActionResultOrTookBattleTurn = 1 Old, 2 Good, 3 Super.
+FindFishingLocationsOfMon:
+	ld a, [wd11e]
+	push af
+	predef LookupWildRandomMon
+	ld de, wTileMapBackup
+	ld a, [wActionResultOrTookBattleTurn]
+	cp 3
+	jr z, .superRod
+	ld hl, FishableShoreMaps
+.nextShore
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	ld c, a
+	push hl
+	push de
+	call .checkShore
+	pop de
+	pop hl
+	jr nc, .nextShore
+	ld a, c
+	ld [de], a
+	inc de
+	jr .nextShore
+.checkShore
+	ld a, [wd11e]
+	ld b, a
+	ld a, [wActionResultOrTookBattleTurn]
+	dec a
+	jr nz, .goodRod
+	ld a, b
+	cp MAGIKARP
+	jr z, .found
+	ld a, c
+	and %11
+	jr .checkRodEntry
+.goodRod
+	ld a, c
+	and %11
+	call .checkRodEntry
+	ret c
+	inc a
+	call .checkRodEntry
+	ret c
+	add 3
+	call .checkRodEntry
+	ret c
+	inc a
+.checkRodEntry
+	push af
+	add a
+	inc a ; skip level to species
+	ld e, a
+	ld d, 0
+	ld hl, GoodRodMons
+	add hl, de
+	ld a, b
+	cp [hl]
+	jr z, .rodEntryFound
+	pop af
+	and a
+	ret
+.rodEntryFound
+	pop af
+.found
+	scf
+	ret
+.superRod
+	; ReadSuperRodData already handles the alternative Cerulean Cave table.
+	ld a, [wCurMap]
+	push af
+	ld c, 0
+.nextMap
+	ld a, c
+	ld [wCurMap], a
+	push bc
+	push de
+	ld a, [wd11e]
+	ld d, a
+	predef ReadSuperRodData
+	ld a, d
+	pop de
+	pop bc
+	and a
+	jr nz, .noSuperRod
+	ld a, c
+	ld [de], a
+	inc de
+.noSuperRod
+	inc c
+	ld a, c
+	cp $ff
+	jr nz, .nextMap
+	pop af
+	ld [wCurMap], a
+.done
+	ld a, $ff
+	ld [de], a
+	pop af
+	ld [wd11e], a
+	ret
+
+; Maps with a fishable tile adjacent to walkable ground, based on the
+; collision tile (bottom-left in each 2x2 step) and ShoreTiles above.
+FishableShoreMaps:
+	db PALLET_TOWN, VIRIDIAN_CITY, CERULEAN_CITY, VERMILION_CITY
+	db CELADON_CITY, FUCHSIA_CITY, CINNABAR_ISLAND
+	db ROUTE_6, ROUTE_10, ROUTE_11, ROUTE_12, ROUTE_13, ROUTE_14
+	db ROUTE_16, ROUTE_17, ROUTE_18, ROUTE_19, ROUTE_20, ROUTE_21
+	db ROUTE_22, ROUTE_23, ROUTE_24, ROUTE_25
+	db CERULEAN_GYM, VERMILION_DOCK, DIGLETTS_CAVE, LORELEIS_ROOM
+	db SEAFOAM_ISLANDS_4, SEAFOAM_ISLANDS_5
+	db SAFARI_ZONE_EAST, SAFARI_ZONE_NORTH, SAFARI_ZONE_WEST, SAFARI_ZONE_CENTER
+	db UNKNOWN_DUNGEON_1, UNKNOWN_DUNGEON_3, $ff
 
 CheckMapForMon:
 	inc hl

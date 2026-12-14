@@ -208,3 +208,10 @@ _CeladonGymAfterBattleText8::
 	para "Wait 'til next"
 	line "time!"
 	done
+
+_CeladonGymAfterBattleText2AfterLeader::
+	text "Whoa!?"
+	line "You beat Erika?!"
+	para "You're cooler than"
+	line "I thought!"
+	done

@@ -87,15 +87,17 @@ LanceScript0:
 	jr z, .leftOfLance
 	ld a, PLAYER_DIR_UP
 	ld [wPlayerMovingDirection], a
-	ret
+	ld a, SPRITE_FACING_DOWN
+	jr .setLanceFacing
 .leftOfLance
 	ld a, PLAYER_DIR_RIGHT
 	ld [wPlayerMovingDirection], a
+	ld a, SPRITE_FACING_LEFT
+.setLanceFacing
+	ld [hSpriteFacingDirection], a
 	ld a, 1
 	ld [H_SPRITEINDEX], a
-	ld a, SPRITE_FACING_LEFT
-  	ld [hSpriteFacingDirection], a
-  	jp SetSpriteFacingDirection
+	jp SetSpriteFacingDirection
 
 LanceTriggerMovementCoords:
 	db $01,$05

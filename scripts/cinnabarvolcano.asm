@@ -28,6 +28,10 @@ MoltresTrainerHeader:
 
 MoltresText:
 	TX_ASM
+	CheckEvent EVENT_BEAT_MOLTRES
+	jr nz, .normalEncounter
+	callba AnimateMoltresEncounter
+.normalEncounter
 	ld hl, MoltresTrainerHeader
 	;make the shiny attract cheat work on static wild encounters
 	push hl

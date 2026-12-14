@@ -149,27 +149,90 @@ LoadTownMap_Nest:
 	push af
 	ld [hl], $ff
 	push hl
+	xor a ; all encounters
+.drawArea
+	push af
+	and a
+	jr z, .allEncounters
+	ld [wActionResultOrTookBattleTurn], a
+	callba FindFishingLocationsOfMon
+	ld de, wTileMapBackup
+	call DrawWildLocationIcons
+	jr .drawHeader
+.allEncounters
 	call DisplayWildLocations
+.drawHeader
 	call GetMonName
-IF (DEF(_REDGREENJP) || DEF(_BLUEJP))
-	coord hl, 0, 0
-ELSE
 	coord hl, 1, 0
-ENDC
 	call PlaceString
+	pop af
+	push af
+	and a
+	jr nz, .rodLabel
 	ld h, b
 	ld l, c
 	ld de, MonsNestText
-IF (DEF(_REDGREENJP) || DEF(_BLUEJP))
-	coord hl, 5, 1
-ENDC
 	call PlaceString
-	call WaitForTextScrollButtonPress
+	jr .drawControls
+.rodLabel
+	dec a
+	add a
+	ld c, a
+	ld b, 0
+	ld hl, RodAreaLabels
+	add hl, bc
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	coord hl, 10, 17
+	call PlaceString
+.drawControls
+	coord hl, 0, 17
+	ld de, AreaControlsText
+	call PlaceString
+.input
+	call TownMapSpriteBlinkingAnimation
+	call JoypadLowSensitivity
+	ld a, [hJoy5]
+	and A_BUTTON | B_BUTTON | D_LEFT | D_RIGHT
+	jr z, .input
+	and A_BUTTON | B_BUTTON
+	jr nz, .exit
+	ld a, [hJoy5]
+	and D_LEFT
+	ld b, a
+	pop af
+	inc a
+	bit BIT_D_LEFT, b
+	jr z, .wrap
+	sub 2
+.wrap
+	and 3
+	push af
+	call ClearSprites
+	call LoadTownMap
+	pop af
+	jr .drawArea
+.exit
+	pop af
+	xor a
+	ld [wActionResultOrTookBattleTurn], a
 	call ExitTownMap
 	pop hl
 	pop af
 	ld [hl], a
 	ret
+
+AreaControlsText:
+	db "L/R Areas@"
+RodAreaLabels:
+	dw OldRodAreaText, GoodRodAreaText, SuperRodAreaText
+OldRodAreaText:
+	db "Old Rod@"
+GoodRodAreaText:
+	db "Good Rod@"
+SuperRodAreaText:
+	db "Super Rod@"
 
 MonsNestText:
 IF (DEF(_REDGREENJP) || DEF(_BLUEJP))
@@ -493,11 +556,14 @@ DisplayWildLocations:
 	xor a
 	ld [wActionResultOrTookBattleTurn], a
 	
-	;call ZeroOutDuplicatesInList
 	call RemoveDuplicatesInList	;joenote - much better to consolidate the list
-	ld hl, wOAMBuffer
 	ld de, wTownMapCoords
+DrawWildLocationIcons:
+	ld hl, wOAMBuffer
 .loop
+	ld a, l
+	cp $90 ; reserve the final OAM entries for the player marker
+	jr z, .exitLoop
 	ld a, [de]
 	cp $ff
 	jr z, .exitLoop
@@ -508,7 +574,11 @@ DisplayWildLocations:
 	pop hl
 	ld a, [de]
 	cp $19 ; Cerulean Cave's coordinates
-	jr z, .nextEntry ; skip Cerulean Cave
+	jr nz, .drawNest
+	ld a, [wActionResultOrTookBattleTurn]
+	and a
+	jr z, .nextEntry ; preserve the original general-area behavior
+.drawNest
 	call TownMapCoordsToOAMCoords
 	ld a, $4 ; nest icon tile no.
 	ld [hli], a

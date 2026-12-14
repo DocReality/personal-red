@@ -1308,22 +1308,10 @@ LoadItemList::
 	ret
 
 DisplayPokemonCenterDialogue::
-; zeroing these doesn't appear to serve any purpose
-	xor a
-	ld [$ff8b], a
-	ld [$ff8c], a
-	ld [$ff8d], a
-
-	inc hl
-	ld a, [H_LOADEDROMBANK]
-	push af
-	ld a, Bank(DisplayPokemonCenterDialogue_)
-	ld [H_LOADEDROMBANK], a
-	ld [MBC1RomBank], a
-	call DisplayPokemonCenterDialogue_
-	pop af
-	ld [H_LOADEDROMBANK], a
-	ld [MBC1RomBank], a
+	ld a, [wNurseInteractionLocked]
+	and a
+	jp nz, CloseTextDisplay
+	callba DisplayPokemonCenterDialogue_
 	jp AfterDisplayingTextID
 
 DisplayPokemonFaintedText::
@@ -1471,15 +1459,12 @@ DisplayListMenuID::
 	ld [wTextBoxID], a
 	call DisplayTextBoxID ; draw the menu text box
 	call UpdateSprites ; disable sprites behind the text box
-; the code up to .skipMovingSprites appears to be useless
-	coord hl, 4, 2 ; coordinates of upper left corner of menu text box
-	lb de, 9, 14 ; height and width of menu text box
 	ld a, [wListMenuID]
-	and a ; is it a PC pokemon list?
-	jr nz, .skipMovingSprites
-	call UpdateSprites
-.skipMovingSprites
-	ld a, 1 ; max menu item ID is 1 if the list has less than 2 entries
+	and a
+	ld a, 1 ; normal scrolling list
+	jr nz, .setListWatchMode
+	inc a ; PC scrolling list with a highlighted Pokémon preview
+.setListWatchMode
 	ld [wMenuWatchMovingOutOfBounds], a
 	ld a, [wListCount]
 	cp 2 ; does the list have less than 2 entries?
@@ -3217,12 +3202,6 @@ NoYesChoice::	;joenote - added this
 	call InitNoYesTextBoxParameters
 	jr DisplayYesNoChoice
 
-Func_35f4::
-	ld a, TWO_OPTION_MENU
-	ld [wTextBoxID], a
-	call InitYesNoTextBoxParameters
-	jp DisplayTextBoxID
-
 InitYesNoTextBoxParameters::
 	xor a ; YES_NO_MENU
 	ld [wTwoOptionMenuID], a
@@ -3985,6 +3964,9 @@ WriteOAMBlock::
 	ld [hli], a
 	ret
 
+UpdatePCSelectionPreview:
+	jpba DrawPCSelectionPreview
+
 HandleMenuInput::
 	xor a
 	ld [wPartyMenuAnimMonEnabled], a
@@ -4003,6 +3985,9 @@ HandleMenuInput_::
 	xor a
 	ld [wAnimCounter], a ; counter for pokemon shaking animation
 	call PlaceMenuCursor
+	ld a, [wMenuWatchMovingOutOfBounds]
+	cp 2
+	call z, UpdatePCSelectionPreview
 	call Delay3
 .loop2
 	push hl

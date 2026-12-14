@@ -212,9 +212,19 @@ OverworldTilePalPointers:
 	dw PalSettings_FACILITY     ; 22
 	dw PalSettings_PLATEAU      ; 23
 	dw PalSettings_VOLCANO      ; 24
+	dw PalSettings_REACTOR      ; 25
 
 ;Assign a color register to be used for each tile in every tileset.
 ;A value of 8 is a "wild card" to set the color register based on the current town.
+; Reactor uses neutral walls, brass equipment and colored window/panel details.
+PalSettings_REACTOR:
+	db 3,3,6,3,3,6,6,6,3,6,6,3,3,6,6,6
+	db 3,3,6,3,7,6,6,6,3,6,6,3,3,6,6,6
+	db 2,2,1,5,3,3,6,2,6,6,7,7,7,7,7,2
+	db 2,2,1,3,3,6,6,2,6,6,7,7,7,3,3,2
+	db 3,3,1,3,6,6,5,7,5,5,3,3,3,3,3,6
+	db 3,3,1,6,6,3,3,7,3,7,3,3,7,7,3,7
+
 PalSettings_VOLCANO:
 	db 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
 	db 6, 6, 6, 6, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
@@ -392,9 +402,9 @@ db	6,	6,	6,	6,	7,	6,	6,	6,	3,	3,	3,	3,	3,	3,	3,	3;
 ;	20	21	22	23	24	25	26	27	28	29	2A	2B	2C	2D	2E	2F
 db	3,	5,	3,	3,	3,	6,	6,	3,	6,	6,	6,	3,	3,	3,	3,	3;
 ;	30	31	32	33	34	35	36	37	38	39	3A	3B	3C	3D	3E	3F
-db	3,	6,	7,	7,	7,	7,	7,	7,	7,	7,	7,	7,	3,	6,	6,	6;
+db	7,	6,	7,	7,	7,	7,	7,	7,	7,	7,	7,	7,	3,	6,	6,	6;
 ;	40	41	42	43	44	45	46	47	48	49	4A	4B	4C	4D	4E	4F
-db	6,	6,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0;
+db	6,	6,	7,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0;
 ;	50	51	52	53	54	55	56	57	58	59	5A	5B	5C	5D	5E	5F
 db	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0;
 PalSettings_LOBBY:        	; 18	- done

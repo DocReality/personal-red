@@ -47,6 +47,7 @@ RocketHideout4Script3:
 	ld a, [wIsInBattle]
 	cp $ff
 	jp z, RocketHideout4Script_454a3
+	call PlayHideoutGiovanniTheme
 	call UpdateSprites
 	ld a, $f0
 	ld [wJoyIgnore], a
@@ -64,6 +65,7 @@ RocketHideout4Script3:
 	call UpdateSprites
 	call Delay3	;joenote - add a delay of 3 frames so the whole screen can update
 	call GBFadeInFromBlack
+	call PlayDefaultMusic
 	xor a
 	ld [wJoyIgnore], a
 	ld hl, wCurrentMapScriptFlags
@@ -118,6 +120,7 @@ RocketHideout4Text1:
 	TX_ASM
 	CheckEvent EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
 	jp nz, .asm_545571
+	call PlayHideoutGiovanniTheme
 	ld hl, RocketHideout4Text_4557a
 	call PrintText
 	ld hl, wd72d
@@ -141,6 +144,11 @@ RocketHideout4Text1:
 	call PrintText
 .asm_209f0
 	jp TextScriptEnd
+
+PlayHideoutGiovanniTheme:
+	ld a, MUSIC_GIOVANNI_THEME
+	ld c, BANK(Music_Giovanni)
+	jp PlayMusic
 
 RocketHideout4Text_4557a:
 	TX_FAR _RocketHideout4Text_4557a
