@@ -257,12 +257,13 @@ PowerPlantMagnetText:
 	line "are already maxed."
 	done
 .Maxed
-	text "The magnet's field"
-	line "surges!"
+	text "You feel a surge"
+	line "of energy go"
+	cont "through you."
 	para "@"
 	TX_RAM wcd6d
-	text "'s DVs"
-	line "are now maxed!"
+	text ""
+	line "looks energized!"
 	done
 
 PowerPlantPrintReactorText:
