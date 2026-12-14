@@ -1,0 +1,29 @@
+CinnabarVolcanoObject:
+	db $03 ; border block
+
+	db 9 ; warps
+	warp 2, 7, 0, ROUTE_21
+	warp 3, 7, 0, ROUTE_21
+	warp 2, 1, 4, CINNABAR_VOLCANO
+	warp 3, 1, 5, CINNABAR_VOLCANO
+	warp 22, 17, 2, CINNABAR_VOLCANO
+	warp 23, 17, 3, CINNABAR_VOLCANO
+	warp 22, 3, 8, CINNABAR_VOLCANO
+	warp 23, 3, 8, CINNABAR_VOLCANO
+	warp 4, 23, 6, CINNABAR_VOLCANO
+
+	db 0 ; signs
+
+	db 1 ; object
+	object SPRITE_BIRD, 4, 14, STAY, DOWN, 1, MOLTRES, 50
+
+	; warp-to
+	warp_to 2, 7, CINNABAR_VOLCANO_WIDTH
+	warp_to 3, 7, CINNABAR_VOLCANO_WIDTH
+	warp_to 2, 1, CINNABAR_VOLCANO_WIDTH
+	warp_to 3, 1, CINNABAR_VOLCANO_WIDTH
+	warp_to 22, 17, CINNABAR_VOLCANO_WIDTH
+	warp_to 23, 17, CINNABAR_VOLCANO_WIDTH
+	warp_to 22, 3, CINNABAR_VOLCANO_WIDTH
+	warp_to 23, 3, CINNABAR_VOLCANO_WIDTH
+	warp_to 4, 23, CINNABAR_VOLCANO_WIDTH

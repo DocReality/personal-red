@@ -115,7 +115,7 @@ WildDataPointers:
 	dw NoMons
 	dw NoMons
 	dw NoMons
-	dw NoMons
+	dw NoMons ; CINNABAR_VOLCANO
 	dw NoMons
 	dw NoMons
 	dw NoMons

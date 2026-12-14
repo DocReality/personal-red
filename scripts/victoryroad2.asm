@@ -28,12 +28,12 @@ VictoryRoad2Script_517c9:
 	push af
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; wispnote - If the 1st switch is activated place the boulder in switch's coordinates.
-; Sprite11 indexes the 1st boulder, and ($01, $10) are the 1st swtich's coordinates.
-	ld hl, Sprite11MapY
+; Sprite10 indexes the 1st boulder, and ($01, $10) are the 1st swtich's coordinates.
+	ld hl, Sprite10MapY
 	ld a, $10
 	add 4; wispnote - We need to offset coordinates by 4
 	ld [hl], a
-	ld hl, Sprite11MapX
+	ld hl, Sprite10MapX
 	ld a, $01
 	add 4; wispnote - We need to offset coordinates by 4
 	ld [hl], a
@@ -47,14 +47,14 @@ VictoryRoad2Script_517c9:
 	ret z
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; wispnote - If the 2nd switch is activated place the boulder in switch's coordinates.
-; Sprite13 indexes the 2nd boulder, and ($09, $10) are the 2nd swtich's coordinates.
-; Not it should be impossible for a boulder to arrive there if Sprite13 is hidden;
+; Sprite12 indexes the 2nd boulder, and ($09, $10) are the 2nd swtich's coordinates.
+; Not it should be impossible for a boulder to arrive there if Sprite12 is hidden;
 ; therefore, there is no need to check.
-	ld hl, Sprite13MapY
+	ld hl, Sprite12MapY
 	ld a, $10
 	add 4; wispnote - We need to offset coordinates by 4
 	ld [hl], a
-	ld hl, Sprite13MapX
+	ld hl, Sprite12MapX
 	ld a, $09
 	add 4; wispnote - We need to offset coordinates by 4
 	ld [hl], a
@@ -104,7 +104,6 @@ VictoryRoad2TextPointers:
 	dw VictoryRoad2Text3
 	dw VictoryRoad2Text4
 	dw VictoryRoad2Text5
-	dw MoltresText
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
@@ -158,15 +157,6 @@ VictoryRoad2TrainerHeader4:
 	dw VictoryRoad2EndBattleText5 ; TextEndBattle
 	dw VictoryRoad2EndBattleText5 ; TextEndBattle
 
-MoltresTrainerHeader:
-	dbEventFlagBit EVENT_BEAT_MOLTRES
-	db ($0 << 4) ; trainer's view range
-	dwEventFlagAddress EVENT_BEAT_MOLTRES
-	dw MoltresBattleText ; TextBeforeBattle
-	dw MoltresBattleText ; TextAfterBattle
-	dw MoltresBattleText ; TextEndBattle
-	dw MoltresBattleText ; TextEndBattle
-
 	db $ff
 
 VictoryRoad2Text1:
@@ -197,26 +187,6 @@ VictoryRoad2Text5:
 	TX_ASM
 	ld hl, VictoryRoad2TrainerHeader4
 	call TalkToTrainer
-	jp TextScriptEnd
-
-MoltresText:
-	TX_ASM
-	ld hl, MoltresTrainerHeader
-	;make the shiny attract cheat work on static wild encounters
-	push hl
-	push bc
-	callba ShinyAttractFunction
-	pop bc
-	pop hl
-	call TalkToTrainer
-	jp TextScriptEnd
-
-MoltresBattleText:
-	TX_FAR _MoltresBattleText
-	TX_ASM
-	ld a, MOLTRES
-	call PlayCry
-	call WaitForSoundToFinish
 	jp TextScriptEnd
 
 VictoryRoad2BattleText1:

@@ -121,7 +121,7 @@ ENDM
 	mapconst LANCES_ROOM,                13, 13 ; $71
 	mapconst UNUSED_MAP_72,               0,  0 ; $72
 	mapconst UNUSED_MAP_73,               0,  0 ; $73
-	mapconst UNUSED_MAP_74,               0,  0 ; $74
+	mapconst CINNABAR_VOLCANO,            12, 17 ; $74
 	mapconst UNUSED_MAP_75,               0,  0 ; $75
 	mapconst HALL_OF_FAME,                4,  5 ; $76
 	mapconst UNDERGROUND_PATH_NS,        24,  4 ; $77

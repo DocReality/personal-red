@@ -116,7 +116,7 @@ MapHeaderPointers::
 	dw Lance_h
 	dw Lance_h ; unused
 	dw Lance_h ; unused
-	dw Lance_h ; unused
+	dw CinnabarVolcano_h
 	dw Lance_h ; unused
 	dw HallofFameRoom_h
 	dw UndergroundPathNS_h

@@ -146,7 +146,10 @@ INCLUDE "engine/init_player_data.asm"
 INCLUDE "engine/get_bag_item_quantity.asm"
 INCLUDE "engine/pathfinding.asm"
 INCLUDE "engine/hp_bar.asm"
+PUSHS
+SECTION "Bookshelves and map signs", ROMX, BANK[$35]
 INCLUDE "engine/hidden_object_functions3.asm"
+POPS
 
 SECTION "NPC Sprites 1", ROMX, BANK[NPC_SPRITES_1]
 
@@ -1604,7 +1607,8 @@ INCLUDE "engine/predefs.asm"
 INCLUDE "engine/hidden_object_functions18.asm"
 
 
-SECTION "bank19",ROMX,BANK[$19]
+PUSHS
+SECTION "Extended overworld tileset", ROMX, BANK[$34]
 IF DEF(_REDGREENJP)
 Overworld_GFX:     INCBIN "gfx/tilesets/green/overworld.2bpp"
 ELIF DEF(_BLUEJP)
@@ -1613,6 +1617,9 @@ ELSE
 Overworld_GFX:     INCBIN "gfx/tilesets/overworld.2bpp"
 ENDC
 Overworld_Block:   INCBIN "gfx/blocksets/overworld.bst"
+POPS
+
+SECTION "bank19",ROMX,BANK[$19]
 
 RedsHouse1_GFX:
 RedsHouse2_GFX:    INCBIN "gfx/tilesets/reds_house.2bpp"
@@ -2002,3 +2009,11 @@ SECTION "Oak title graphics", ROMX
 OakTitleGraphics: INCBIN "gfx/oak_title_layers.2bpp"
 OakTitleGraphicsEnd:
 ENDC
+
+SECTION "Cinnabar Volcano", ROMX, BANK[$35]
+INCLUDE "data/mapHeaders/cinnabarvolcano.asm"
+INCLUDE "data/mapObjects/cinnabarvolcano.asm"
+INCLUDE "scripts/cinnabarvolcano.asm"
+CinnabarVolcanoBlocks: INCBIN "maps/cinnabarvolcano.blk"
+Volcano_Block: INCBIN "gfx/blocksets/volcano.bst"
+Volcano_GFX: INCBIN "gfx/tilesets/volcano.2bpp"

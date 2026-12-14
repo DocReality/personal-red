@@ -201,6 +201,11 @@ SetPal_Overworld:
 	ld bc, $10
 	call CopyData
 	ld a, [wCurMapTileset]
+	cp VOLCANO
+	jr nz, .notVolcano
+	ld a, PAL_CINNABAR - 1
+	jr .town
+.notVolcano
 	cp CEMETERY
 	jr z, .PokemonTowerOrAgatha
 	cp CAVERN

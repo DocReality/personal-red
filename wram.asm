@@ -3035,7 +3035,9 @@ wMansion4CurScript:: ; d63e
 wVictoryRoad2CurScript:: ; d63f
 	ds 1
 wVictoryRoad3CurScript:: ; d640
-	ds 2
+	ds 1
+wCinnabarVolcanoCurScript:: ; d641
+	ds 1
 wFightingDojoCurScript:: ; d642
 	ds 1
 wSilphCo2CurScript:: ; d643

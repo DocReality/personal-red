@@ -23,6 +23,7 @@ WarpTileIDPointers:
 	dw ClubWarpTileIDs
 	dw FacilityWarpTileIDs
 	dw PlateauWarpTileIDs
+	dw VolcanoWarpTileIDs
 
 OverworldWarpTileIDs:
 	db $1B,$58,$FF
@@ -83,3 +84,6 @@ PlateauWarpTileIDs:
 ShipPortWarpTileIDs:
 ClubWarpTileIDs:
 	db $FF
+
+VolcanoWarpTileIDs:
+	db $01,$1F,$FF

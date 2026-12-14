@@ -211,9 +211,18 @@ OverworldTilePalPointers:
 	dw PalSettings_CLUB         ; 21
 	dw PalSettings_FACILITY     ; 22
 	dw PalSettings_PLATEAU      ; 23
+	dw PalSettings_VOLCANO      ; 24
 
 ;Assign a color register to be used for each tile in every tileset.
 ;A value of 8 is a "wild card" to set the color register based on the current town.
+PalSettings_VOLCANO:
+	db 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+	db 6, 6, 6, 6, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+	db 6, 0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+	db 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 6, 6, 6, 6
+	db 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+	db 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+
 PalSettings_OVERWORLD:   	; 0		- done
 ;	00	01	02	03	04	05	06	07	08	09	0A	0B	0C	0D	0E	0F
 db	3,	6,	6,	1,	6,	8,	8,	8,	8,	8,	3,	6,	6,	3,	6,	3;
