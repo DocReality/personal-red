@@ -11,7 +11,7 @@ PowerPlantRoofScript:
 .Scripts
 	dw PowerPlantRoofWeather
 	dw DisplayEnemyTrainerTextAndStartBattle
-	dw EndTrainerBattle
+	dw PowerPlantRoofEndZapdosBattle
 	dw PowerPlantRoofBeginEncounter
 
 PowerPlantRoofWeather:
@@ -83,6 +83,20 @@ PowerPlantRoofBeginEncounter:
 	ld a, 1
 	ld [wCurMapScript], a ; StartTrainerBattle advances to EndTrainerBattle
 	jp StartTrainerBattle
+
+PowerPlantRoofEndZapdosBattle:
+	; Escape does not restore power. A successful capture or victory sets
+	; the existing flag in battle, before the generic hide-and-reset step.
+	CheckEvent EVENT_BEAT_ZAPDOS
+	jp nz, EndTrainerBattle
+	ld hl, wCurrentMapScriptFlags
+	set 5, [hl]
+	set 6, [hl]
+	ld hl, wd72d
+	res 7, [hl]
+	ld hl, wFlags_0xcd60
+	res 0, [hl]
+	jp ResetButtonPressedAndMapScript
 
 PowerPlantRoofZapdosCry:
 	TX_FAR _ZapdosBattleText

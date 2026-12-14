@@ -1092,6 +1092,11 @@ FaintEnemyPokemon:
 	call PrintText
 	call PrintEmptyString
 	call SaveScreenTilesToBuffer1
+	push bc
+	push hl
+	callba MarkPowerPlantZapdosResolved
+	pop hl
+	pop bc
 	xor a
 	ld [wBattleResult], a
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -2686,6 +2691,11 @@ UseBagItem:
 
 .returnAfterCapturingMon
 	call GBPalNormal
+	push bc
+	push hl
+	callba MarkPowerPlantZapdosResolved
+	pop hl
+	pop bc
 	xor a
 	ld [wCapturedMonSpecies], a
 	ld a, $2

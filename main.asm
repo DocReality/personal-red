@@ -2266,3 +2266,5 @@ RoofStormTiles:       INCBIN "gfx/overworld/roof_storm.2bpp"
 INCLUDE "engine/overworld/mewtwo_scene.asm"
 INCLUDE "engine/overworld/articuno_scene.asm"
 INCLUDE "engine/overworld/moltres_scene.asm"
+
+INCLUDE "engine/overworld/power_plant_magnet.asm"

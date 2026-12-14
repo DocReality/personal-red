@@ -18,7 +18,12 @@ PowerPlantObject:
 	warp 55, 10, 14, POWER_PLANT
 	warp 55, 26, 13, POWER_PLANT
 
-	db 0 ; signs
+	db 5 ; signs
+	sign 46, 23, 14 ; magnetic rail console
+	sign 47, 23, 15 ; superconductor console
+	sign 53, 23, 16 ; polarity reversal console
+	sign 54, 23, 17 ; resonance matcher console
+	sign 50, 17, 18 ; reactor magnet
 
 	db 13 ; objects
 	object SPRITE_BALL, 9, 20, STAY, NONE, 1, VOLTORB, 40

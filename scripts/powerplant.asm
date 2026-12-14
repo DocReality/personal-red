@@ -26,6 +26,11 @@ PowerPlantTextPointers:
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
+	dw PowerPlantConsole1
+	dw PowerPlantConsole2
+	dw PowerPlantConsole3
+	dw PowerPlantConsole4
+	dw PowerPlantMagnetText
 
 Voltorb0TrainerHeader:
 	dbEventFlagBit EVENT_BEAT_POWER_PLANT_VOLTORB_0
@@ -157,3 +162,109 @@ Voltorb7Text:
 VoltorbBattleText:
 	TX_FAR _VoltorbBattleText
 	db "@"
+
+; PureRGB's four console messages, restored after the rooftop encounter.
+PowerPlantConsole1:
+	TX_ASM
+	ld hl, .Message
+	jp PowerPlantReadConsole
+.Message
+	text "MAGNETIC RAIL"
+	line "FULLY CHARGED"
+	done
+
+PowerPlantConsole2:
+	TX_ASM
+	ld hl, .Message
+	jp PowerPlantReadConsole
+.Message
+	text "SUPERCONDUCTOR"
+	line "COOLANT DEPLETED"
+	done
+
+PowerPlantConsole3:
+	TX_ASM
+	ld hl, .Message
+	jp PowerPlantReadConsole
+.Message
+	text "POLARITY REVERSAL"
+	line "CONTROL UNIT"
+	done
+
+PowerPlantConsole4:
+	TX_ASM
+	ld hl, .Message
+	jp PowerPlantReadConsole
+.Message
+	text "RESONANCE MATCHER"
+	done
+
+PowerPlantReadConsole:
+	CheckEvent EVENT_BEAT_ZAPDOS
+	jp z, PowerPlantPowerOut
+	ld a, SFX_SWITCH
+	call PlaySound
+	jp PowerPlantPrintReactorText
+
+PowerPlantPowerOut:
+	ld hl, .Message
+	jp PowerPlantPrintReactorText
+.Message
+	text "It's not working"
+	line "because of the"
+	cont "power outage."
+	done
+
+PowerPlantMagnetText:
+	TX_ASM
+	CheckEvent EVENT_BEAT_ZAPDOS
+	jp z, PowerPlantPowerOut
+	CheckEvent EVENT_POWER_PLANT_MAGNET_USED
+	ld hl, .Spent
+	jp nz, PowerPlantPrintReactorText
+	ld a, [wPartyCount]
+	and a
+	ld hl, .NoPokemon
+	jp z, PowerPlantPrintReactorText
+	xor a
+	ld hl, wPartyMonNicks
+	call GetPartyMonName
+	ld a, [wPartyMon1DVs]
+	ld b, a
+	ld a, [wPartyMon1DVs + 1]
+	and b
+	inc a
+	ld hl, .AlreadyMax
+	jp z, PowerPlantPrintReactorText
+	callba PowerPlantMaxLeadDVs
+	SetEvent EVENT_POWER_PLANT_MAGNET_USED
+	ld a, SFX_HEAL_AILMENT
+	call PlaySound
+	ld hl, .Maxed
+	jp PowerPlantPrintReactorText
+.Spent
+	text "The magnet has"
+	line "spent its charge."
+	done
+.NoPokemon
+	text "The magnet hums."
+	line "There is no #mon"
+	cont "in your party."
+	done
+.AlreadyMax
+	TX_RAM wcd6d
+	text "'s DVs"
+	line "are already maxed."
+	done
+.Maxed
+	text "The magnet's field"
+	line "surges!"
+	para "@"
+	TX_RAM wcd6d
+	text "'s DVs"
+	line "are now maxed!"
+	done
+
+PowerPlantPrintReactorText:
+	call PrintText
+	jp TextScriptEnd

@@ -178,7 +178,7 @@ Route25Script3:	;joenote - adding this function to respawn the legendaries if fu
 ;reset zapdos
 	ld a, HS_ZAPDOS
 	call .showstuff
-	ResetEvent EVENT_BEAT_ZAPDOS	
+	ResetEvents EVENT_BEAT_ZAPDOS, EVENT_POWER_PLANT_MAGNET_USED
 ;reset articuno and its specific puzzle
 	ld a, HS_ARTICUNO
 	call .showstuff
