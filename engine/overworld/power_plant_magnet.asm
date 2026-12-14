@@ -15,12 +15,16 @@ MarkPowerPlantZapdosResolved::
 	SetEvent EVENT_BEAT_ZAPDOS
 	ret
 
-PowerPlantMaxLeadDVs::
-	; Keep the same species, level and stat experience. All four stored
-	; DVs at 15 also give 15 HP DV from their low bits.
-	ld a, $ff
-	ld [wPartyMon1DVs], a
-	ld [wPartyMon1DVs + 1], a
+PowerPlantMakeLeadShiny::
+	; Use the native Gen II-compatible shiny DV pattern: the Attack
+	; DV's bit 1 is set, while Defense, Speed and Special are all 10.
+	; Preserve the other Attack bits; HP DV is derived as usual.
+	ld hl, wPartyMon1DVs
+	ld a, [hl]
+	and $f0
+	or $2a
+	ld [hli], a
+	ld [hl], $aa
 	ld a, [wd0b5]
 	push af
 	ld a, [wCurEnemyLVL]
@@ -42,41 +46,39 @@ PowerPlantMaxLeadDVs::
 	call CalcStats
 	pop bc
 
-	; Like a vitamin, keep missing HP constant. Do not revive fainted
-	; Pokémon, and guard against any stale max HP in old debug saves.
-	ld hl, wPartyMon1HP
-	ld a, [hli]
-	or [hl]
+	; Preserve missing HP even if the new maximum falls. A healthy
+	; Pokémon cannot faint from the DV change; a fainted one stays at 0.
+	ld hl, wPartyMon1HP + 1
+	ld a, [hld]
+	ld e, a
+	ld d, [hl]
+	or d
 	jr z, .done
-	ld hl, wPartyMon1MaxHP + 1
-	ld a, [hld]
-	sub c
+	ld a, c
+	sub e
 	ld c, a
-	ld a, [hl]
-	sbc b
+	ld a, b
+	sbc d
 	ld b, a
-	jr c, .clamp
-	ld hl, wPartyMon1HP + 1
-	ld a, [hl]
-	add c
-	ld [hld], a
-	ld a, [hl]
-	adc b
-	ld [hl], a
-.clamp
-	ld hl, wPartyMon1HP + 1
-	ld a, [hld]
-	ld b, [hl]
-	ld c, a
+	jr nc, .haveDamage
+	ld bc, 0 ; guard against stale HP already above the old maximum
+.haveDamage
 	ld hl, wPartyMon1MaxHP + 1
 	ld a, [hld]
 	sub c
+	ld e, a
 	ld a, [hl]
 	sbc b
-	jr nc, .done
-	ld a, [hli]
+	ld d, a
+	jr c, .leaveAlive
+	or e
+	jr nz, .writeHP
+.leaveAlive
+	ld de, 1
+.writeHP
+	ld a, d
 	ld [wPartyMon1HP], a
-	ld a, [hl]
+	ld a, e
 	ld [wPartyMon1HP + 1], a
 .done
 	pop af

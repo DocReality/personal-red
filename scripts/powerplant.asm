@@ -229,18 +229,15 @@ PowerPlantMagnetText:
 	xor a
 	ld hl, wPartyMonNicks
 	call GetPartyMonName
-	ld a, [wPartyMon1DVs]
-	ld b, a
-	ld a, [wPartyMon1DVs + 1]
-	and b
-	inc a
-	ld hl, .AlreadyMax
-	jp z, PowerPlantPrintReactorText
-	callba PowerPlantMaxLeadDVs
+	ld de, wPartyMon1DVs
+	callba ShinyDVsChecker2
+	ld hl, .AlreadyShiny
+	jp nz, PowerPlantPrintReactorText
+	callba PowerPlantMakeLeadShiny
 	SetEvent EVENT_POWER_PLANT_MAGNET_USED
 	ld a, SFX_HEAL_AILMENT
 	call PlaySound
-	ld hl, .Maxed
+	ld hl, .Energized
 	jp PowerPlantPrintReactorText
 .Spent
 	text "The magnet has"
@@ -251,12 +248,13 @@ PowerPlantMagnetText:
 	line "There is no #mon"
 	cont "in your party."
 	done
-.AlreadyMax
+.AlreadyShiny
 	TX_RAM wcd6d
-	text "'s DVs"
-	line "are already maxed."
+	text " doesn't"
+	line "seem to react to"
+	cont "the magnet."
 	done
-.Maxed
+.Energized
 	text "You feel a surge"
 	line "of energy go"
 	cont "through you."

@@ -92,6 +92,15 @@ existing saves and the Route 25 reset use the same state. The roof occupies
 an unused map ID; no retail trading, Stadium link data, or existing save
 field is renumbered.
 
+### Reactor reward
+
+Catching or defeating Zapdos restores power to the four reactor consoles.
+Inspecting the magnet then makes the first party Pokémon shiny using the
+ordinary Gen II-compatible DV pattern. Already-shiny Pokémon do not use up
+the charge. After one successful use, the Route 25 legendary reset and
+another Zapdos victory or capture are needed before the magnet can be used
+again. Fleeing does not restore power.
+
 ### Legendary scene follow-up
 
 The short Articuno, Moltres and Mewtwo effects from the first pass have
