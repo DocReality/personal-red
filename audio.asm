@@ -820,6 +820,8 @@ INCLUDE "audio/music/victoryguide.asm"
 INCLUDE "audio/music/restpallet.asm"
 
 INCLUDE "audio/music/in_gametrade.asm"
+INCLUDE "audio/music/safari_zone_extended.asm"
+INCLUDE "audio/sfx/safari_zone_drums.asm"
 
 PlayTrainerBattleVictoryMusicFar::
 	ld a, d

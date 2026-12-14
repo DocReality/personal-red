@@ -125,6 +125,7 @@ ENDM
 	music_const MUSIC_BATTLE_VICTORY_GUIDE, Music_BattleVictoryGuide
 	music_const MUSIC_REST_PALLET, Music_RestPallet
 	music_const MUSIC_IN_GAME_TRADE, Music_InGameTrade
+	music_const MUSIC_SAFARI_ZONE_EXTENDED, Music_SafariZoneExtended
 	music_const MUSIC4_END,               Music_Audio4End
 
 	; AUDIO_1 AUDIO_2 AUDIO_3 AUDIO_4
@@ -299,3 +300,9 @@ ENDM
 	music_const SFX_SLOTS_REWARD,       SFX_Slots_Reward
 	music_const SFX_SLOTS_NEW_SPIN,     SFX_Slots_New_Spin
 	music_const SFX_SHOOTING_STAR,      SFX_Shooting_Star
+
+	; Safari Zone percussion (Audio 4 only)
+	music_const SFX_SAFARI_KICK, SFX_SafariKick
+	music_const SFX_SAFARI_CRASH_SOFT, SFX_SafariCrashSoft
+	music_const SFX_SAFARI_CRASH, SFX_SafariCrash
+	music_const SFX_SAFARI_SNARE, SFX_SafariSnare

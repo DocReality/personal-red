@@ -24,8 +24,10 @@ and run `git apply --index personal-red-purergb.patch`.
 ## Audio, battles, and maps
 
 - Added the Giovanni encounter track, female-trainer victory arrangement,
-  Mom's healing cue, and NPC-trade music. Existing overworld music already
-  restarts instead of resuming a saved playback position after battle.
+  Mom's healing cue, and NPC-trade music. The Safari Zone uses PureRGB's
+  extended four-channel arrangement, while evolution keeps the original cue.
+  Overworld music still restarts instead of resuming a saved playback position
+  after battle.
 - Burn and poison use different effects; the Poké Doll animates. SHIFT does
   not offer a switch if every reserve has fainted.
 - Updated the matchups for types that exist in Gen I in offline battles only.

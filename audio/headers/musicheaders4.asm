@@ -15,4 +15,16 @@ Music_RestPallet::
 	audio Music_RestPallet, Ch0, Ch1, Ch2
 Music_InGameTrade::
 	audio Music_InGameTrade, Ch0, Ch1, Ch2, Ch3
+Music_SafariZoneExtended::
+	audio Music_SafariZoneExtended, Ch0, Ch1, Ch2, Ch3
 Music_Audio4End::
+
+; These percussion headers are only used by the extended Safari score.
+SFX_SafariKick::
+	audio SFX_SafariKick, Ch7
+SFX_SafariCrashSoft::
+	audio SFX_SafariCrashSoft, Ch7
+SFX_SafariCrash::
+	audio SFX_SafariCrash, Ch7
+SFX_SafariSnare::
+	audio SFX_SafariSnare, Ch7

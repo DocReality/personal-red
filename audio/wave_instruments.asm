@@ -4,8 +4,8 @@
 	dw .wave3
 	dw .wave4
 	dw .wave5 ; used in the Lavender Town and Pokemon Tower themes
-	dw .wave5 ; unused
-	dw .wave5 ; unused
+	dw .safariSaw ; PureRGB wave 11
+	dw .safariPulse ; PureRGB wave 14
 	dw .wave5 ; unused
 
 ; these are the definitions for the channel 3 instruments
@@ -26,6 +26,12 @@
 
 .wave4
 	db $01,$23,$45,$67,$8A,$CD,$EE,$F7,$7F,$EE,$DC,$A8,$76,$54,$32,$10
+
+.safariSaw
+	db $01,$12,$23,$34,$45,$56,$67,$77,$88,$99,$AA,$BB,$CC,$DD,$EE,$FF
+
+.safariPulse
+	db $EE,$EE,$EE,$EE,$EE,$EE,$EE,$E0,$00,$00,$00,$00,$00,$00,$00,$00
 
 ; duty 5 reads from sfx data
 .wave5

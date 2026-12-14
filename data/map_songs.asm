@@ -216,15 +216,15 @@ MapSongBanks:
 	db MUSIC_CINNABAR_MANSION, BANK(Music_CinnabarMansion) ; Mansion2
 	db MUSIC_CINNABAR_MANSION, BANK(Music_CinnabarMansion) ; Mansion3
 	db MUSIC_CINNABAR_MANSION, BANK(Music_CinnabarMansion) ; Mansion4
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneEast
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneNorth
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneWest
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneCenter
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneRestHouse1
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneSecretHouse
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneRestHouse2
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneRestHouse3
-	db MUSIC_SAFARI_ZONE, BANK(Music_SafariZone) ; SafariZoneRestHouse4
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneEast
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneNorth
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneWest
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneCenter
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneRestHouse1
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneSecretHouse
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneRestHouse2
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneRestHouse3
+	db MUSIC_SAFARI_ZONE_EXTENDED, BANK(Music_SafariZoneExtended) ; SafariZoneRestHouse4
 	db MUSIC_DUNGEON1, BANK(Music_Dungeon1) ; UnknownDungeon2
 	db MUSIC_DUNGEON1, BANK(Music_Dungeon1) ; UnknownDungeon3
 	db MUSIC_DUNGEON1, BANK(Music_Dungeon1) ; UnknownDungeon1
