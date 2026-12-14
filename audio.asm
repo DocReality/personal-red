@@ -403,6 +403,19 @@ PlayBattleMusic::
 	ld a, MUSIC_FINAL_BATTLE
 	jr .playSong
 .wildBattle
+	; Only the offline Cerulean Cave Mewtwo encounter gets this track.
+	ld a, [wLinkState]
+	and a
+	jr nz, .defaultWildMusic
+	ld a, [wCurOpponent]
+	cp MEWTWO
+	jr nz, .defaultWildMusic
+	ld a, [wCurMap]
+	cp UNKNOWN_DUNGEON_3
+	jr nz, .defaultWildMusic
+	ld a, MUSIC_KEP_MEWTWO
+	jr .playSong
+.defaultWildMusic
 	ld a, MUSIC_WILD_BATTLE
 .playSong
 	jp PlayMusic
@@ -821,6 +834,7 @@ INCLUDE "audio/music/restpallet.asm"
 
 INCLUDE "audio/music/in_gametrade.asm"
 INCLUDE "audio/music/safari_zone_extended.asm"
+INCLUDE "audio/music/kep_digda01.asm"
 INCLUDE "audio/sfx/safari_zone_drums.asm"
 
 PlayTrainerBattleVictoryMusicFar::
@@ -859,3 +873,7 @@ PlayVanillaBattleVictoryMusic:
 	pop af
 	call PlayMusic
 	jp Delay3
+
+
+SECTION "KEP Mewtwo music data", ROMX
+INCLUDE "audio/music/kep_mewtwo01.asm"

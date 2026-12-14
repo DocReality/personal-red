@@ -2,14 +2,20 @@ Audio2_PlaySound::
 	ld [wSoundID], a
 	cp $ff
 	jp z, .stopAllAudio
+	cp MUSIC_KEP_MEWTWO
+	jr z, .playMewtwoMusic
 	cp MUSIC2_FIRST_ENTRY
 	jp c, .playSfx
 	cp MUSIC2_END - 1
-	jr z, .playMusic
 	jp nc, .playSfx
 .playMusic
 	call InitMusicVariables
 	jp Audio2_2224e
+
+.playMewtwoMusic
+	call InitMusicVariables
+	ld de, Music_KEPMewtwo
+	jp Audio2_LoadMusicChannels
 
 .playSfx
 	ld l, a
@@ -94,6 +100,7 @@ Audio2_2224e:
 	add hl, de
 	ld e, l
 	ld d, h
+Audio2_LoadMusicChannels:
 	ld hl, wChannelCommandPointers
 	ld a, [de] ; get channel number
 	ld b, a
@@ -426,3 +433,7 @@ FillAudioRAM2:
 	dec b
 	jr nz, .loop
 	ret
+
+ASSERT MUSIC_KEP_MEWTWO == MUSIC2_END - 1
+Music_KEPMewtwo::
+	audio Music_KEPMewtwo, Ch0, Ch1, Ch2, Ch3

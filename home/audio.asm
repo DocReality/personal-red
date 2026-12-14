@@ -189,9 +189,12 @@ PlaySound::
 	ret
 
 GetNextMusicByte::
+	ld a, [wAudioROMBank]
+GetNextMusicByteInBank::
+	ld e, a
 	ld a, [H_LOADEDROMBANK]
 	push af
-	ld a, [wAudioROMBank]
+	ld a, e
 	call BankswitchCommon
 	ld d, $0
 	ld a, c

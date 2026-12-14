@@ -17,6 +17,8 @@ Music_InGameTrade::
 	audio Music_InGameTrade, Ch0, Ch1, Ch2, Ch3
 Music_SafariZoneExtended::
 	audio Music_SafariZoneExtended, Ch0, Ch1, Ch2, Ch3
+Music_KEPDiglett::
+	audio Music_KEPDiglett, Ch0, Ch1, Ch2
 Music_Audio4End::
 
 ; These percussion headers are only used by the extended Safari score.

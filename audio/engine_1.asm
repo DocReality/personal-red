@@ -1301,8 +1301,23 @@ Audio1_ApplyDutyCycle:
 	ret
 
 Audio1_GetNextMusicByte:
-	call GetNextMusicByte
-	ret
+	; The Mewtwo score is too large for the battle audio bank. Only its
+	; music channels read the remote score; effects still use Audio 2.
+	ld a, c
+	cp Ch4
+	jp nc, GetNextMusicByte
+	ld a, [wAudioROMBank]
+	cp BANK(Audio2_PlaySound)
+	jp nz, GetNextMusicByte
+	ld hl, wChannelSoundIDs
+	ld d, 0
+	ld e, c
+	add hl, de
+	ld a, [hl]
+	cp MUSIC_KEP_MEWTWO
+	jp nz, GetNextMusicByte
+	ld a, BANK(Music_KEPMewtwo_Ch0)
+	jp GetNextMusicByteInBank
 
 Audio1_GetRegisterPointer:
 ; hl = address of hardware sound register b for software channel c

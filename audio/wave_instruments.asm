@@ -6,7 +6,7 @@
 	dw .wave5 ; used in the Lavender Town and Pokemon Tower themes
 	dw .safariSaw ; PureRGB wave 11
 	dw .safariPulse ; PureRGB wave 14
-	dw .wave5 ; unused
+	dw .kepMewtwoWave ; KEP wave 7
 
 ; these are the definitions for the channel 3 instruments
 ; each instrument definition is made up of 32 points (nibbles) that form
@@ -32,6 +32,9 @@
 
 .safariPulse
 	db $EE,$EE,$EE,$EE,$EE,$EE,$EE,$E0,$00,$00,$00,$00,$00,$00,$00,$00
+
+.kepMewtwoWave
+	db $C0,$A9,$87,$F5,$FF,$FE,$ED,$DC,$44,$33,$22,$F1,$02,$46,$8A,$CE
 
 ; duty 5 reads from sfx data
 .wave5

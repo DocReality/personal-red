@@ -92,6 +92,9 @@ ENDM
 	music_const MUSIC_DEFEATED_WILD_MON,   Music_DefeatedWildMon
 	music_const MUSIC_DEFEATED_GYM_LEADER, Music_DefeatedGymLeader
 	music_const MUSIC2_END,                Music_Audio2End
+	; Reuse the last continuation slot as a virtual song ID, without
+	; displacing any existing battle music or sound-effect IDs.
+	DEF MUSIC_KEP_MEWTWO EQU $fe
 
 	; AUDIO_3
 	music_const MUSIC3_FIRST_ENTRY,        Music_Audio3Start
@@ -126,6 +129,7 @@ ENDM
 	music_const MUSIC_REST_PALLET, Music_RestPallet
 	music_const MUSIC_IN_GAME_TRADE, Music_InGameTrade
 	music_const MUSIC_SAFARI_ZONE_EXTENDED, Music_SafariZoneExtended
+	music_const MUSIC_KEP_DIGLETT, Music_KEPDiglett
 	music_const MUSIC4_END,               Music_Audio4End
 
 	; AUDIO_1 AUDIO_2 AUDIO_3 AUDIO_4

@@ -118,3 +118,16 @@ adapted to Personal Red's maps and sound engine:
 
 Zapdos's rooftop scene is unchanged. The three updated encounters retain
 their species, levels, capture and reset flags, and battle sprites.
+
+### Kanto Expansion Pak music
+
+Two scores were adapted from the [Kanto Expansion Pak](https://github.com/MementoMartha/kep-hack/tree/77c92b487eb427aa20fc58f16f4584692032b3c6),
+with credit to its audio contributors:
+
+- LuciShrimp's Stadium-inspired Mewtwo battle theme plays at the Cerulean
+  Cave encounter after the existing intro scene. Battle effects and the
+  low-HP alarm still use the usual battle audio bank.
+- The restored prototype track **Digda01** plays in Diglett's Cave and both
+  entrance rooms. The hidden Mist Stone room remains unchanged.
+
+No map or encounter data, sprite art, or link or save structures were ported.
