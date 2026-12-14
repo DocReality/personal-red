@@ -589,18 +589,8 @@ DrawWildLocationIcons:
 	jr .loop
 .exitLoop
 	ld a, l
-	and a ; were any OAM entries written?
-	jr nz, .drawPlayerSprite
-; if no OAM entries were written, print area unknown text
-	coord hl, 1, 7
-	ld b, 2
-	ld c, 15
-	call TextBoxBorder
-	coord hl, 2, 9
-	ld de, AreaUnknownText
-	call PlaceString
-	jr .done
-.drawPlayerSprite
+	and a ; leave the map unobstructed if no icons were drawn
+	jr z, .done
 	ld a, [wCurMap]
 	ld b, $0
 	call DrawPlayerOrBirdSprite
@@ -609,9 +599,6 @@ DrawWildLocationIcons:
 	ld de, wTileMapBackup
 	ld bc, $a0
 	jp CopyData
-
-AreaUnknownText:
-	db " Area Unknown@"
 
 TownMapCoordsToOAMCoords:
 ; in: lower nybble of a = x, upper nybble of a = y
