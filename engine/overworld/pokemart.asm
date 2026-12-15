@@ -73,6 +73,8 @@ DisplayPokemartDialogue_:
 	and a
 	jr nz, .unsellableItem
 	ld a, [wcf91]
+	cp EXP_ALL ; refuse sales without changing its bag or PC behavior
+	jr z, .unsellableItem
 	call IsItemHM
 	jr c, .unsellableItem
 	ld a, PRICEDITEMLISTMENU
