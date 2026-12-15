@@ -61,3 +61,20 @@ ELSE ;default to use if there is a compiler tag issue
 	db VENONAT,   TANGELA,  2,"Crinkles@@@"
 	db NIDORAN_M, NIDORAN_F,2,"Spot@@@@@@@"
 ENDC
+
+IF DEF(_ENCRED)
+; In the same order as the _ENCRED entries above. Each entry is NAME_LENGTH bytes.
+TradeOriginalTrainers:
+	db "Edward@@@@@" ; Henry
+	db "Pierrot@@@@" ; Marcel
+	db "Rusty@@@@@@" ; Malcolm
+	db "Tycho@@@@@@" ; Newton
+	db "Fauchi@@@@@" ; Wuhan
+	db "Beardy@@@@@" ; Fidelio
+	db "Gumbo@@@@@@" ; Sambo
+	db "Cooper@@@@@" ; Theodore
+	db "Bettie@@@@@" ; Shibari
+	db "Jayne@@@@@@" ; Anne
+TradeOriginalTrainersEnd:
+	ASSERT TradeOriginalTrainersEnd - TradeOriginalTrainers == 10 * NAME_LENGTH
+ENDC

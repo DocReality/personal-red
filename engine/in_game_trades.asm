@@ -175,6 +175,16 @@ InGameTrade_RestoreScreen:
 	jpba LoadWildData
 
 InGameTrade_PrepareTradeData:
+	; The trade animation reuses wWhichTrade for the outgoing species.
+IF DEF(_ENCRED)
+	ld hl, TradeOriginalTrainers
+	ld bc, NAME_LENGTH
+	ld a, [wWhichTrade]
+	call AddNTimes
+ELSE
+	ld hl, InGameTrade_TrainerString
+ENDC
+	push hl
 	ld hl, wTradedPlayerMonSpecies
 	ld a, [wInGameTradeGiveMonSpecies]
 	ld [hli], a ; wTradedPlayerMonSpecies
@@ -187,7 +197,7 @@ InGameTrade_PrepareTradeData:
 	ld de, wTradedPlayerMonOT
 	ld bc, NAME_LENGTH
 	call InGameTrade_CopyData
-	ld hl, InGameTrade_TrainerString
+	pop hl
 	ld de, wTradedEnemyMonOT
 	call InGameTrade_CopyData
 	ld de, wLinkEnemyTrainerName
@@ -222,7 +232,7 @@ InGameTrade_CopyDataToReceivedMon:
 	ld hl, wPartyMonOT
 	ld bc, NAME_LENGTH
 	call InGameTrade_GetReceivedMonPointer
-	ld hl, InGameTrade_TrainerString
+	ld hl, wTradedEnemyMonOT
 	ld bc, NAME_LENGTH
 	call CopyData
 	ld hl, wPartyMon1OTID
