@@ -115,7 +115,7 @@ WildDataPointers:
 	dw NoMons
 	dw NoMons
 	dw NoMons
-	dw NoMons ; CINNABAR_VOLCANO
+	dw CinnabarVolcanoMons ; CINNABAR_VOLCANO
 	dw NoMons
 	dw NoMons
 	dw NoMons
@@ -261,6 +261,7 @@ WildDataPointers:
         ; level, species (ten times)
 WildDataLabelStart::
 INCLUDE "data/wildPokemon/nomons.asm"
+INCLUDE "data/wildPokemon/cinnabarvolcano.asm"
 INCLUDE "data/wildPokemon/route1.asm"
 INCLUDE "data/wildPokemon/route2.asm"
 INCLUDE "data/wildPokemon/route22.asm"

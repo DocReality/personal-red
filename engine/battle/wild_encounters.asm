@@ -41,17 +41,20 @@ TryDoWildEncounter:
 ; ...as long as it's not Viridian Forest or Safari Zone.
 	ld a, [wCurMap]
 	cp REDS_HOUSE_1F ; is this an indoor map?
-	jr c, .CantEncounter2
+	jp c, .CantEncounter2
 	ld a, [wCurMapTileset]
 	cp FOREST ; Viridian Forest/Safari Zone
-	jr z, .CantEncounter2
+	jp z, .CantEncounter2
 	ld a, [wGrassRate]
 .CanEncounter
 ; compare encounter chance with a random number to determine if there will be an encounter
 	ld b, a
 	ld a, [hRandomAdd]
 	cp b
-	jr nc, .CantEncounter2
+	jp nc, .CantEncounter2
+	ld a, [wCurMap]
+	cp CINNABAR_VOLCANO
+	jr z, .volcanoEncounterSlot
 	ld a, [hRandomSub]
 	ld b, a
 	ld hl, WildMonEncounterSlotChances
@@ -60,6 +63,11 @@ TryDoWildEncounter:
 	cp b
 	jr nc, .gotEncounterSlot
 	inc hl
+	jr .determineEncounterSlot
+.volcanoEncounterSlot
+	call GetVolcanoEncounterRoll
+	ld b, a
+	ld hl, VolcanoEncounterSlotChances
 	jr .determineEncounterSlot
 .gotEncounterSlot
 ; determine which wild pokemon (grass or water) can appear in the half-block we're standing in
@@ -160,3 +168,27 @@ WildMonEncounterSlotChances:
 	db $F1, $0E ; 13/256 =  5.1% chance of slot 7
 	db $FC, $10 ; 11/256 =  4.3% chance of slot 8
 	db $FF, $12 ;  3/256 =  1.2% chance of slot 9
+
+GetVolcanoEncounterRoll:
+; Reject 200-255, then reduce modulo 100 for exact percentage slots.
+	ld a, [hRandomSub]
+.check
+	cp 200
+	jr c, .reduce
+	call Random
+	jr .check
+.reduce
+	cp 100
+	ret c
+	sub 100
+	ret
+
+VolcanoEncounterSlotChances:
+	db 24, $00 ; 25% Graveler
+	db 44, $02 ; 20% Magmar (Lv. 38)
+	db 59, $04 ; 15% Rhyhorn
+	db 69, $06 ; 10% Koffing
+	db 79, $08 ; 10% Onix
+	db 89, $0A ; 10% Magmar (Lv. 41)
+	db 94, $0C ;  5% Weezing
+	db 99, $0E ;  5% Rhydon
