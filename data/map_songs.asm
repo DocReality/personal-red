@@ -116,7 +116,7 @@ MapSongBanks:
 	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ;unused
 	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ;unused
 	db MUSIC_DUNGEON1, BANK(Music_Dungeon1) ; CINNABAR_VOLCANO
-	db MUSIC_SS_ANNE, BANK(Music_SSAnne) ;unused
+	db MUSIC_DUNGEON1, BANK(Music_Dungeon1) ; CINNABAR_VOLCANO_WEST
 	db MUSIC_PALLET_TOWN, BANK(Music_PalletTown) ; HallofFameRoom
 	db MUSIC_ROUTES1, BANK(Music_Routes1) ; UndergroundPathNS
 	db MUSIC_INDIGO_PLATEAU, BANK(Music_IndigoPlateau) ; Gary

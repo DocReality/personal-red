@@ -1,7 +1,7 @@
 CinnabarVolcanoObject:
 	db $03 ; border block
 
-	db 9 ; warps
+	db 10 ; warps
 	warp 2, 7, 0, ROUTE_21
 	warp 3, 7, 0, ROUTE_21
 	warp 2, 1, 4, CINNABAR_VOLCANO
@@ -11,6 +11,7 @@ CinnabarVolcanoObject:
 	warp 22, 3, 8, CINNABAR_VOLCANO
 	warp 23, 3, 8, CINNABAR_VOLCANO
 	warp 4, 23, 6, CINNABAR_VOLCANO
+	warp 12, 2, 0, CINNABAR_VOLCANO_WEST
 
 	db 0 ; signs
 
@@ -27,3 +28,4 @@ CinnabarVolcanoObject:
 	warp_to 22, 3, CINNABAR_VOLCANO_WIDTH
 	warp_to 23, 3, CINNABAR_VOLCANO_WIDTH
 	warp_to 4, 23, CINNABAR_VOLCANO_WIDTH
+	warp_to 12, 2, CINNABAR_VOLCANO_WIDTH

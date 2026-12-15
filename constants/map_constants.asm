@@ -122,7 +122,7 @@ ENDM
 	mapconst UNUSED_MAP_72,               0,  0 ; $72
 	mapconst UNUSED_MAP_73,               0,  0 ; $73
 	mapconst CINNABAR_VOLCANO,            12, 17 ; $74
-	mapconst UNUSED_MAP_75,               0,  0 ; $75
+	mapconst CINNABAR_VOLCANO_WEST,       10, 15 ; $75
 	mapconst HALL_OF_FAME,                4,  5 ; $76
 	mapconst UNDERGROUND_PATH_NS,        24,  4 ; $77
 	mapconst CHAMPIONS_ROOM,              4,  4 ; $78
