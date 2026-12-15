@@ -89,6 +89,8 @@ const_value = 1
 	const SPRITE_LYING_OLD_MAN             ; $48
 	const SPRITE_ROOF_ZAPDOS              ; $49
 
+	const SPRITE_TEACHER                  ; $4a
+
 ; different kinds of people events
 ITEM    EQU $80
 TRAINER EQU $40

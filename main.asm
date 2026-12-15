@@ -2016,7 +2016,7 @@ Volcano_GFX: INCBIN "gfx/tilesets/volcano.2bpp"
 
 SECTION "Restored trainer portraits", ROMX, BANK[$36]
 CoolKidPic:: INCBIN "pic/trainer/beta_cool_kid.pic"
-FirefighterPic:: INCBIN "pic/trainer/beta_firefighter.pic"
+FirefighterPic:: INCBIN "pic/trainer/gen2_teacher.pic" ; Teacher uses the existing class slot
 RangerPic:: INCBIN "pic/trainer/beta_ranger.pic"
 RookiePic:: INCBIN "pic/trainer/beta_rookie.pic"
 SoldierPic:: INCBIN "pic/trainer/beta_soldier.pic"
@@ -2268,3 +2268,6 @@ INCLUDE "engine/overworld/articuno_scene.asm"
 INCLUDE "engine/overworld/moltres_scene.asm"
 
 INCLUDE "engine/overworld/power_plant_magnet.asm"
+
+SECTION "Teacher overworld sprite", ROMX
+TeacherSprite: INCBIN "gfx/sprites/teacher.2bpp"

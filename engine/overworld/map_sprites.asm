@@ -95,6 +95,8 @@ LoadMapSpriteTilePatterns:
 	push af
 	ld a, [hl] ; $C2XE (sprite picture ID)
 	ld b, a ; b = current sprite picture ID
+	cp SPRITE_TEACHER ; full directional sprite above the 4-tile IDs
+	jr z, .notFourTileSprite
 	cp SPRITE_BALL ; is it a 4-tile sprite?
 	jr c, .notFourTileSprite
 	pop af

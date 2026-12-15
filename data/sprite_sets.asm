@@ -554,3 +554,8 @@ SpriteSheetPointerTable:
 	dw RoofZapdosSprite
 	db $c0
 	db BANK(RoofZapdosSprite)
+
+	; SPRITE_TEACHER
+	dw TeacherSprite
+	db $c0
+	db BANK(TeacherSprite)

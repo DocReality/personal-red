@@ -47,7 +47,7 @@ TrainerNames:
 	db "Agatha@"
 	db "Lance@"
 	db "Kiddo@"
-	db "Firefighter@"
+	db "Teacher@"
 	db "Ranger@"
 	db "Soldier@"
 	db "Fitness Pro@"
