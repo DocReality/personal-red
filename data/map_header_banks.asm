@@ -117,7 +117,7 @@ MapHeaderBanks:
 	db $1D ;unused
 	db $1D ;unused
 	db BANK(CinnabarVolcano_h)
-	db $1D ;unused
+	db BANK(CinnabarVolcanoWest_h)
 	db BANK(HallofFameRoom_h)
 	db BANK(UndergroundPathNS_h)
 	db BANK(Gary_h)

@@ -88,7 +88,7 @@ ClubWarpTileIDs:
 	db $FF
 
 VolcanoWarpTileIDs:
-	db $01,$1F,$FF
+	db $01,$18,$1A,$1F,$FF
 
 ReactorWarpTileIDs:
 	db $13, $42, $43, $52, $58, $20, $FF

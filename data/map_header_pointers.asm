@@ -117,7 +117,7 @@ MapHeaderPointers::
 	dw Lance_h ; unused
 	dw Lance_h ; unused
 	dw CinnabarVolcano_h
-	dw Lance_h ; unused
+	dw CinnabarVolcanoWest_h
 	dw HallofFameRoom_h
 	dw UndergroundPathNS_h
 	dw Gary_h ;id=120

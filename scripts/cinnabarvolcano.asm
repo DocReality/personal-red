@@ -1,4 +1,6 @@
 CinnabarVolcanoScript:
+	; The main chamber is the only way into the baths.
+	ResetEvent EVENT_MAGMAR_BATH_USED
 	call EnableAutoTextBoxDrawing
 	ld hl, MoltresTrainerHeader
 	ld de, .ScriptPointers
