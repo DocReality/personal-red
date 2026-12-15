@@ -150,7 +150,7 @@ Seafoam4RLEMovementEnterFromWater:
 ;joenote - coordinate of the water spaces for handling warps
 Seafoam4WaterWarpOutArray:	;y,x
 	db $10,$14
-	db $10,$15
+	; Leave (21,16) free for landing at the fossil shore.
 	db $ff
 Seafoam4WaterWarpInArray:	;y,x
 	db $11,$14
