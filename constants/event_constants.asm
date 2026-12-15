@@ -2250,7 +2250,7 @@ const_value = 0
 	const EVENT_8C7   ;used for shimmer feature      ; 8C7, (D85F, bit 7)
 	const EVENT_8C8   ;activate hyper beam clause    ; 8C8, (D860, bit 0)
 	const EVENT_8C9   ;alt enemy trainer moves       ; 8C9, (D860, bit 1)
-	const EVENT_8CA                                  ; 8CA, (D860, bit 2)
+	const EVENT_MIST_STONE_SHOP_UNLOCKED                                   ; 8CA, (D860, bit 2)
 	const EVENT_8CB                                  ; 8CB, (D860, bit 3)
 	const EVENT_8CC                                  ; 8CC, (D860, bit 4)
 	const EVENT_8CD                                  ; 8CD, (D860, bit 5)

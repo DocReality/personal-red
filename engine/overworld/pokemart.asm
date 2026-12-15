@@ -1,4 +1,16 @@
 DisplayPokemartDialogue_:
+	ld a, [wCurMap]
+	cp CELADON_MART_3 ; the rare-item clerk is the only mart on this floor
+	jr nz, .stockReady
+	CheckEvent EVENT_MIST_STONE_SHOP_UNLOCKED
+	jr nz, .mistStoneStock
+	CheckEvent EVENT_8C4 ; recognize a completed quest in an older save
+	jr z, .stockReady
+	SetEvent EVENT_MIST_STONE_SHOP_UNLOCKED
+.mistStoneStock
+	ld hl, CeladonMart3MistStoneClerkText + 1 ; skip the text command
+	call LoadItemList
+.stockReady
 	ld a, [wListScrollOffset]
 	ld [wSavedListScrollOffset], a
 	call UpdateSprites

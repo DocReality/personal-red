@@ -151,7 +151,12 @@ Route25Script3:	;joenote - adding this function to respawn the legendaries if fu
 	ld a, [wBeatGymFlags]
 	and $F0
 	ld [wBeatGymFlags], a
-;reset MIST_STONE events
+; Preserve a pre-upgrade save's first completion before clearing the cycle.
+	CheckEvent EVENT_8C4
+	jr z, .resetMistStone
+	SetEvent EVENT_MIST_STONE_SHOP_UNLOCKED
+.resetMistStone
+; Reset the repeatable quest, not the shop unlock.
 	ResetEvent EVENT_8C3
 	ResetEvent EVENT_8C4
 ;reset Mew events

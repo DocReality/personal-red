@@ -29,7 +29,7 @@ Personal Red is an enhancement of the English Game Boy release of **Pokémon Red
 
 - **Pokédex Area maps:** Press Left/Right to cycle between the general map and Old, Good, and Super Rod locations. Fishing maps are available from the start. If a view has no matching areas, the map stays visible without markers or an “Area Unknown” box.
 - **Storage:** Deposit, Withdraw, and Release show the selected Pokémon's species, party icon, and type(s). The item PC opens directly to its menu. A second bag list adds 20 slots, and items can be sorted.
-- **Shops and items:** TMs can be repurchased across Kanto, and TM/HM item names show the move they teach. The Celadon Hotel offers a way to earn Game Corner coins by showing Pokémon, and a postgame vendor sells normally limited items.
+- **Shops and items:** TMs can be repurchased across Kanto, and TM/HM item names show the move they teach. The Celadon Hotel offers a way to earn Game Corner coins by showing Pokémon, and Celadon's postgame vendor sells normally limited items. Mist Stones cost 30,000 each after you collect the first one from the Route 13 journal.
 - **Fewer repeat prompts:** Use **START** to confirm the move to forget when teaching a new move. Elevators show your current floor. A Pokémon Center nurse won't offer to heal you again until you step away.
 - **Field shortcuts:** Running Shoes, quick HM use, quick bike and fishing controls, and a directional Itemfinder. Temporary field-move slots let you use HMs without giving up a battle move.
 - **Travel safety:** Towns set blackout checkpoints as you enter; healing can set a newer checkpoint. Dig and Escape Rope remember the dungeon entrance. The Pokémon Mansion 3F Burglar no longer wanders into your path. There's also a softlock recovery shortcut.

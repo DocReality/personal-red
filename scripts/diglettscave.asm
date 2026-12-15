@@ -22,7 +22,7 @@ Mist_Stone_Text:
 	call GiveItem
 	ld hl, _TXTBag
 	jr nc, .next	;jump if not enough room in bag
-	SetEvent EVENT_8C4
+	SetEvents EVENT_8C4, EVENT_MIST_STONE_SHOP_UNLOCKED
 	ld hl, _TXTMist_Stone
 	call PrintText
 	ld a, SFX_GET_ITEM_1
