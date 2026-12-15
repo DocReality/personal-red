@@ -1019,7 +1019,7 @@ BirdKeeperPic::    INCBIN "pic/trainer/birdkeeper.pic"
 BlackbeltPic::     INCBIN "pic/trainer/blackbelt.pic"
 Rival1Pic::        INCBIN "pic/trainer/rival1.pic"
 ProfOakPic::       INCBIN "pic/trainer/prof.oak.pic"
-ChiefPic::         INCBIN "pic/trainer/scientist.pic" ; keep the original Silph Chief portrait
+ChiefPic::         INCBIN "pic/trainer/silph_president.pic"
 ScientistPic::     INCBIN "pic/trainer/gen2_scientist.pic"
 GiovanniPic::      INCBIN "pic/trainer/giovanni.pic"
 RocketPic::        INCBIN "pic/trainer/rocket.pic"
