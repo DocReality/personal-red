@@ -118,7 +118,7 @@ _FujiTextVictorySpeech::
 	text "Hmm..."
 	line "I'm a bit worried."
 	
-	para "The test dittos"
+	para "The test Ditto"
 	line "might still be"
 	cont "replicating."
 	
