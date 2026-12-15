@@ -238,3 +238,7 @@ const_value = 0
 	const HS_VERMILION_PKMN	      		  ; E5 ;joenote - a lazy pokemon replaces the bush blocking the gym
 	const HS_UNDPATHWE_MGENE			  ; E6 ;joenote - mgene pickup item
 	const HS_MUSEUM_TM12				  ; E7 ;joenote - moving water gun here
+
+; Assigned when loading B3F to preserve the save indices of all later maps.
+	const HS_SEAFOAM_FOSSIL               ; E8, shared one-time pickup
+	const HS_SEAFOAM_FOSSIL_HIDDEN        ; E9, suppress the ineligible fossil
