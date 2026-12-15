@@ -71,7 +71,7 @@ TradeOriginalTrainers:
 	db "Tycho@@@@@@" ; Newton
 	db "Fauchi@@@@@" ; Wuhan
 	db "Beardy@@@@@" ; Fidelio
-	db "Gumbo@@@@@@" ; Sambo
+	db "Terry@@@@@@" ; Sambo
 	db "Cooper@@@@@" ; Theodore
 	db "Bettie@@@@@" ; Shibari
 	db "Jayne@@@@@@" ; Anne
