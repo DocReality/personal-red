@@ -12,7 +12,7 @@ Personal Red is an enhancement of the English Game Boy release of **Pokémon Red
 - **Legendary encounters:** Articuno, Moltres, Zapdos, and Mewtwo have their own animated scenes before battle. Snorlax keeps its original encounter presentation.
 - **Celadon rooftops:** Fly works from the Department Store and Mansion roofs, and the buildings' sides are visible from above.
 - **One-cartridge Pokédex:** All 151 Pokémon can be obtained without linking to a second game. Encounter tables include starters, former version exclusives, and formerly trade- or gift-only Pokémon. Trade evolutions also have stone-based alternatives.
-- **Fishing and late-game encounters:** Expanded rod pools, new fishing and Surf encounters, and higher levels for selected wild encounters after the Earth Badge. Rare fossils become available for purchase after the Elite Four, and a Special Safari setting adds more encounters while keeping Safari Balls, bait, rocks, and the step limit.
+- **Fishing and late-game encounters:** Expanded rod pools, new fishing and Surf encounters, and higher levels for selected wild encounters after the Earth Badge. Rare fossils become available for purchase after the Elite Four, and a Special Safari setting adds more encounters while keeping Safariballs, bait, rocks, and the step limit.
 - **Postgame:** The S.S. Anne returns with a tournament. There are optional superbosses, random and mirror-match trainers, and quests involving Mew, Bill's garden, and the Mist Stone. A Route 25 challenge lets you reset legendary encounters.
 
 ### Trainers, battles, and Pokémon
@@ -22,7 +22,7 @@ Personal Red is an enhancement of the English Game Boy release of **Pokémon Red
 - **NPC trades:** Ten in-game trades have their own Pokémon nicknames and Original Trainer names. Trainer IDs are still generated at trade time; previous trades are not rewritten.
 - **Battle improvements:** An EXP bar, expanded trainer AI with optional switching, repeatable trainer battles, a separate burn animation, and a Poké Doll animation. SHIFT skips its switch prompt when no reserve Pokémon can battle.
 - **Gen I battle system with fixes:** Single-player battles use updated matchups for existing Gen I types. Link battles retain the preexisting matchup table. There are no new types or physical/special split. Inherited fixes include the Focus Energy bug, unintended misses at full accuracy, stacking badge boosts, and several trapping and Transform glitches.
-- **Shinies and training:** Gen II-compatible shiny DVs, visible shiny indicators, DV and Stat EXP views, Cinnabar Lab cloning, the M.GENE item, and the Mist Stone. Saffron has a move deleter/relearner, and the daycare scales with progress, accepts Pokémon with HM moves, and lets you handle missed moves on pickup.
+- **Shinies and training:** Gen II-compatible shiny DVs, visible shiny indicators, DV and Stat EXP views, Cinnabar Lab cloning, the M.Gene item, and the Mist Stone. Saffron has a move deleter/relearner, and the daycare scales with progress, accepts Pokémon with HM moves, and lets you handle missed moves on pickup.
 - **Optional challenge and replay settings:** Hard Mode, Nuzlocke, level scaling or an obedience cap, alternative trainer moves, randomizer toggles, battle clauses, and experimental New Game+.
 
 ### Menus, travel, and everyday play
@@ -31,7 +31,7 @@ Personal Red is an enhancement of the English Game Boy release of **Pokémon Red
 - **Storage:** Deposit, Withdraw, and Release show the selected Pokémon's species, party icon, and type(s). The item PC opens directly to its menu. A second bag list adds 20 slots, and items can be sorted.
 - **Shops and items:** TMs can be repurchased across Kanto, and TM/HM item names show the move they teach. The Celadon Hotel offers a way to earn Game Corner coins by showing Pokémon, and Celadon's postgame vendor sells normally limited items. Mist Stones cost 30,000 each after you collect the first one from the Route 13 journal.
 - **Fewer repeat prompts:** Use **START** to confirm the move to forget when teaching a new move. Elevators show your current floor. A Pokémon Center nurse won't offer to heal you again until you step away.
-- **Field shortcuts:** Running Shoes, quick HM use, quick bike and fishing controls, and a directional Itemfinder. Temporary field-move slots let you use HMs without giving up a battle move.
+- **Field shortcuts:** Running Shoes, quick HM use, quick bike and fishing controls, and a directional Dowser. Temporary field-move slots let you use HMs without giving up a battle move.
 - **Travel safety:** Towns set blackout checkpoints as you enter; healing can set a newer checkpoint. Dig and Escape Rope remember the dungeon entrance. The Pokémon Mansion 3F Burglar no longer wanders into your path. There's also a softlock recovery shortcut.
 - **Restored scenes and text:** Rival-loss dialogue, Lance turning to face the player, the Silph rival visibly warping away, the Porygon monitor on Silph 11F, a swimming Lapras in Fuchsia, and gym trainers who acknowledge their leader's defeat. Dig also has an overworld animation.
 

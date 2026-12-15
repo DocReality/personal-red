@@ -62,7 +62,9 @@ MagmarBathText:
 
 .reward
 	text "<PLAYER> received"
-	line "a PP Up!@"
+	line "@"
+	TX_RAM wcf4b ; item name supplied by GiveItem
+	text "!@"
 	TX_SFX_ITEM_1
 	db "@"
 

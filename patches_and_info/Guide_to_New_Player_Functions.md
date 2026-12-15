@@ -16,7 +16,7 @@ On the old save, before transferring it over, saving outside in Pallet town can 
 #### Trade Evolutions  
 Except for the Lite patches, pokemon that evolve by trade can also evolve by other means.  
   - Kadabra: Hinted at by a Pewter Museum NPC that comments on the moon stone. Use a moon stone at level 35.  
-  - Haunter: Hinted at by the Lavender Town NPC that asks if you believe in ghosts. Use a thunder stone at level 35.  
+  - Haunter: Hinted at by the Lavender Town NPC that asks if you believe in ghosts. Use a Thunderstone at level 35.
   - Graveler: Hinted at by a Cinnabar Island NPC that talks about the mansion. Use a fire stone at level 35.  
   - Machoke: Hinted at by a house NPC in Pewter City that talks about trainers teaching pokemon. Use a leaf stone at level 35.  
 
@@ -62,7 +62,7 @@ Additionally, except for the Lite patches, a 'poof' animation plays to signal th
 
 #### Critical Hits  
 If a critical hit would do less damage than its non-critical amount, the non-critical amount will be used instead.  
-Furthermore, the effect for Dire Hit and Focus Energy now work correctly and quadruple the critical hit rate.  
+Furthermore, X Crit and Focus Energy now correctly quadruple the critical hit rate.\
 Also, each hit of a multi-hit move (such as Fury Attack) now has its own chance to critically hit.  
 
 #### Accuracy, X-Accuracy, and One-Hit-K.O. Moves  
@@ -77,11 +77,11 @@ The random seeds are taken from garbage values in HRAM on boot-up. Power-cycle y
 Of note, all wild pokemon DV combinations are now possible regardless of the current map.  
 
 #### Fixes/Improvements to Catching Mechanics and Safari Zone  
-- The ball factors of 8 for Great balls and 12 for Safari balls have been swapped.  
-  - This means that Great balls are no better at catching full-health pokemon than its peers.  
-  - It also means that Safari balls are much better for catching full-health pokemon, as was likely intended.  
+- The ball factors of 8 for Greatballs and 12 for Safariballs have been swapped.
+  - This means that Greatballs are no better at catching full-health Pokémon than their peers.
+  - It also means that Safariballs are much better for catching full-health pokemon, as was likely intended.
 - The catch rate in Safari battles will now reset when either the "eating" or "angry" state end.  
-- Throwing a Safari ball in the Safari Zone simplifies to the following process.  
+- Throwing a Safariball in the Safari Zone simplifies to the following process.
   - Generate two random numbers: Rand1 in the range of [0, 125] and Rand2 in the range of [0, 255].  
   - A catch is made if (Rand1 <= pokemon's catch rate) and (Rand2 <= 127), effectively a chance of [catch rate / 252].  
 - Except for the Lite patches, fleeing chance in the Safari Zone now uses [1.5 x Level] instead of [current speed].  
@@ -92,7 +92,7 @@ Of note, all wild pokemon DV combinations are now possible regardless of the cur
   - Try the following strategy:
     - Push your luck with the "angry" state by throwing rocks, doubling the catch rate each time.
     - Then throw a single bait, switching to the "eating" state at the cost halving the catch rate once.
-    - Now throw Safari balls while enjoying a low flee chance with an increased catch rate.  
+    - Now throw Safariballs while enjoying a low flee chance with an increased catch rate.
 
 #### Psywave  
 Exept for on the Lite patches, Psywave has undergone alterations to its statistical distribution for damage.  
@@ -102,10 +102,10 @@ This makes the move have more consistent damage as well as higher average damage
 
 #### Moves With Catch Bonuses  
 Exept for on the Lite patches, certain moves now affect catching mechanics if known by your active pokemon in battle.  
-- Razor Wind & Skull Bash - additive +10 to catch rate per toss of a non-safari ball.  
-- Roar & Whirlwind - additive +20 to catch rate per toss of a non-safari ball.  
-- Take Down - improves the ball factor of non-safari balls by 2.  
-- Egg Bomb - improves the ball factor of non-safari balls by 2 and additive +10 to catch rate per toss of a non-safari ball.  
+- Razor Wind & Skull Bash - additive +10 to catch rate per toss of a non-Safariball.
+- Roar & Whirlwind - additive +20 to catch rate per toss of a non-Safariball.
+- Take Down - improves the ball factor of non-Safariballs by 2.
+- Egg Bomb - improves the ball factor of non-Safariballs by 2 and additive +10 to catch rate per toss of a non-Safariball.
 
 #### Level-Up Moves and Learnable TM/HMs  
 Learnable moves via level and TM/HM have been adapted from Yellow version.  
@@ -222,7 +222,7 @@ Playing in hard mode imposes several changes to the game's systems that increase
 3 - Stat boosts granted by badges are disabled during trainer battles.  
 4 - X-stat items increase by two stages instead of one like in more recent generations.  
 5 - Revive items can only be used outside of battle.  
-6 - Wild Mewtwo uses trainer AI to choose its moves, and it also blocks you from using a Master Ball.  
+6 - Wild Mewtwo uses trainer AI to choose its moves, and it also blocks you from using a Masterball.\
 7 - Non-link battles in hard mode use the Stadium 1 formulas for critical hit probability.  
 8 - Wild pokemon DVs get 1 re-roll each if less than 4, biasing them upwards a little bit.
 
@@ -440,7 +440,7 @@ If Giovanni has disappeared from his gym, exit and re-enter the gym to bring him
 
 #### Reworked Fishing  
 - The locations of the Good Rod and the Super Rod have been swapped.  
-- Route 12 has been altered to give access to its Fishing Guru without needing the Pokeflute.  
+- Route 12 has been altered to give access to its Fishing Guru without needing the Poké Flute.
 - All rods now randomly add 0 to 7 levels to anything hooked.  
 - The Old Rod can fish up two kinds of pokemon (depending on the current map).  
   - Magikarp or Goldeen
@@ -460,11 +460,11 @@ If Giovanni has disappeared from his gym, exit and re-enter the gym to bring him
   - Nest icons will not display for this location.
   - But the notification for the current map will still function.
 
-#### Improved Itemfinder Function  
+#### Improved Dowser
 - If an item is detected, it will play 1 to 3 chimes depending on how close it is (more chimes means closer to the item).
 - Lines will point in the direction of the item and flash with the chimes.
 - If the player is right on top of the item, no lines will show and the chime will play four times.
-- If the SELECT button is held while selecting to USE the itemfinder, then the original itemfinder function is used.
+- Hold SELECT while using the Dowser to use its original search mode.
   
 #### Reworked Daycare  
 The daycare lets you select moves to forget (if any) upon retrieving your pokemon.  
@@ -482,7 +482,7 @@ The daycare now has a PC for the player's convenience.
 
 #### The Shimmer  
 - This is a cheat feature for those who want more viability when using certain low-regarded pokemon.
-  - Toggled ON/OFF via the glass pokeball decoration in the rival's house.
+  - Toggled ON/OFF via the glass Pokéball decoration in the rival's house.
   - Pokemon Eligible: EKANS, CATERPIE, METAPOD, WEEDLE, KAKUNA, ZUBAT, PSYDUCK, PARAS, PONYTA, RATTATA, SANDSHREW, HORSEA, GOLDEEN, VENONAT, JIGGLYPUFF, ARBOK, BEEDRILL, BUTTERFREE, DITTO, FARFETCHD, GOLBAT, GOLDUCK, HITMONCHAN, LICKITUNG, ONIX, PARASECT, PINSIR, PORYGON, RAPIDASH, RATICATE, SANDSLASH, SEADRA, SEAKING, VENOMOTH, WIGGLYTUFF
   - The shimmer factor appears randomly and secretly, being more likely to occur by training and sending out eligible 'mons.
     - Each time an eligible 'mon is sent out into battle will trigger a random chance of it occurring.  
@@ -506,7 +506,7 @@ Talk to the aide in the lower-left section of Oak's lab to toggle this feature a
 While active, it has the following effects:  
 1 - Wild pokemon have a gender symbol by their names if applicable.  
 2 - If applicable, a gender symbol is added to a pokemon's status screen.  
-3 - Enemy wild pokemon that have already been registered as Owned will display a pokeball symbol in battle.  
+3 - Enemy wild pokemon that have already been registered as Owned will display a Pokéball symbol in battle.
 
 Gender is determined the same way as Gen 2 for the purposes of cross-generation transfers.  
 
@@ -553,11 +553,11 @@ He is organizing a little tournament with the following rules:
 6 - Any trainer can appear with any three pokemon (excluding mew and mewtwo).  
 7 - No breaks allowed in-between battles.  
 
-Winning the tournament rewards you with a Master Ball.  
+Winning the tournament rewards you with a Masterball.
 
 #### Rare Item Shop  
 The 3rd floor of the Celadon Department Store has a shop open up after beating the Elite-4.  
-It sells MASTER BALL, MAX REVIVE, RARE CANDY, MOON STONE, DOME FOSSIL, HELIX FOSSIL, OLD AMBER, and the EXP ALL.  
+It sells Masterball, Max Revive, Rare Candy, Moon Stone, Dome Fossil, Helix Fossil, Old Amber, and the EXP Share.
 
 #### Uncapped Vitamins  
 After beating the Elite-4, vitamins have no limit placed upon them when used on pokemon of level > 30.  
@@ -581,15 +581,15 @@ Talk to him to toggle special parameters that have the following effects on the 
 Pagliacco, a pokemaniac with a flair for theatrics, has been added to the north-south underground path.  
 After the Elite-4 are beaten, he will offer to engage you in a mirror match against your own party.  
 
-#### Mr. Fuji and the M.GENE  
-Put Mewtwo at the head of your party and talk to Mr. Fuji to get the new M.GENE consumable item.  
+#### Mr. Fuji and the M.Gene
+Put Mewtwo at the head of your party and talk to Mr. Fuji to get the new M.Gene consumable item.\
 The M.Gene can be used on a pokemon out of battle in order to re-randomize its DVs with above-average values.  
 This constitutes a scrambling of DNA, so it may affect that pokemon's sex and shiny status.  
 
 #### Random Battle Generator  
 There is a sketchy guy added to the west-east underground path.  
 After the Elite-4 are beaten, he will offer to engage you in randomized battles.  
-Win 5 matches in a row against him without leaving the area to get more M.GENE items.  
+Win 5 matches in a row against him without leaving the area to get more M.Gene items.
 
 #### Finding Mew  
 Mew is available to catch after viewing your completed 'Dex diploma in the Celadon Gamefreak building.  
@@ -735,9 +735,9 @@ So don't be shy about using TMs acquired from NPCs and exploration.
 - Added two hidden repels to pewter city
 - Water Gun TM has been replaced by a super repel in Mt. Moon
 - Water Gun TM is now found in the Pewter Museum
-- Added a hidden great ball and pokedoll on route 6
+- Added a hidden Greatball and Poké Doll on route 6
 - Added a hidden max revive on route 11
-- Added a hidden ultra ball on route 8
+- Added a hidden Ultraball on route 8
 - Added a hidden max revive in celadon city
 - Added a hidden super potion in celadon city
 - Hidden Hyper Beam TM on the vermilion dock
@@ -749,8 +749,8 @@ So don't be shy about using TMs acquired from NPCs and exploration.
 - Cerulean mart sells escape rope per Yellow version
 - Lavender town has max ethers
 - Fuchsia mart sells hyper potions per Yellow version
-- Saffron city has elixirs
-- Cinnabar island has max elixirs
+- Saffron city has Elixers
+- Cinnabar island has Max Elixers
 
 #### Full Pokemon Availability  
 All Pokemon can be caught within a single game pak, but rarity and location sometimes differs with game pak version.  
@@ -791,7 +791,7 @@ Note: Not available in the Lite patches.
 
 - Toggle this mode in the extra options menu.  
 
-- This mode now checks if you have had access to pokeballs on the save file.  
+- This mode now checks if you have had access to Pokéballs on the save file.
   
 #### Rule 1: Pokemon Death  
 - A pokemon that faints is considered dead and can no longer be used.
@@ -804,14 +804,14 @@ Note: Not available in the Lite patches.
   - Party healing (Mom, Pokemon Center, blacking out, etc) makes a dead pokemon effectively useless.
   - To clarify, it gives a dead pokemon 1 HP, the FRZ status, and 0 PP for all moves.
   - This allows a player to continue the game with boxed pokemon in case of a total party loss.
-  - Dead pokemon transferred to Gen-2 games will be holding a pokeball.
+  - Dead pokemon transferred to Gen-2 games will be holding a Pokéball.
 
 #### Rule 2: Restricted Catching  
 - You can only catch the 1st wild pokemon that you encounter in an area.
   - An "area" is defined by the name displayed on the town map.
   - You will be unable to throw balls in subsequent wild battles in that area.
   - Static wild battles count for this as well.
-  - Wild battles do not count when early in the game and you have no access to pokeballs.
+  - Wild battles do not count when early in the game and you have no access to Pokéballs.
   - Story wild battles (Old Man tutorial, Ghost Marowak, and Tower Ghosts) do not apply.
   - Pokemon gained outside of battle (gifts, prizes, in-game trades, etc) do not apply.
   
