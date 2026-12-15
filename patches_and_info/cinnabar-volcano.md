@@ -11,7 +11,7 @@ left and follow the trail north to the ladder. The east passage is sealed.
 
 In Cinnabar Volcano West, follow the path around the lava to the pool.
 With Magmar anywhere in your party, talk to the Magmar at the end of
-the path and accept the bath to receive one PP Up. Leave via the ladder
+the path and accept the bath to receive one Zinc. Leave via the ladder
 and return to bathe again. Declining or having no room for the item
 doesn't use up the visit. Bathing leaves Magmar's stats and moves intact.
 
