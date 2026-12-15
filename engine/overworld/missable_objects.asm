@@ -75,8 +75,41 @@ LoadMissableObjects:
 	inc de
 	jr .writeMissableObjectsListLoop
 .done
+	ld a, [wCurMap]
+	cp SEAFOAM_ISLANDS_4
+	call z, LoadSeafoamFossil
 	ld a, $ff
 	ld [de], a                 ; write sentinel
+	ret
+
+; Append to the local list rather than shifting existing global save flags.
+; Both variants share one pickup flag. Before Mt. Moon, hide both.
+LoadSeafoamFossil:
+	ld hl, wMissableObjectFlags + HS_SEAFOAM_FOSSIL_HIDDEN / 8
+	set HS_SEAFOAM_FOSSIL_HIDDEN % 8, [hl]
+	ld b, HS_SEAFOAM_FOSSIL_HIDDEN
+	ld c, b
+	CheckEvent EVENT_GOT_HELIX_FOSSIL
+	jr z, .checkDome
+	ld b, HS_SEAFOAM_FOSSIL
+	jr .write
+.checkDome
+	CheckEvent EVENT_GOT_DOME_FOSSIL
+	jr z, .write
+	ld c, HS_SEAFOAM_FOSSIL
+.write
+	ld a, 7 ; Dome Fossil
+	ld [de], a
+	inc de
+	ld a, b
+	ld [de], a
+	inc de
+	ld a, 8 ; Helix Fossil
+	ld [de], a
+	inc de
+	ld a, c
+	ld [de], a
+	inc de
 	ret
 
 InitializeMissableObjectsFlags:
