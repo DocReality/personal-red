@@ -2275,3 +2275,6 @@ INCLUDE "engine/overworld/power_plant_magnet.asm"
 
 SECTION "Teacher overworld sprite", ROMX
 TeacherSprite: INCBIN "gfx/sprites/teacher.2bpp"
+
+SECTION "M.Gene effect", ROMX
+INCLUDE "engine/items/mgene.asm"

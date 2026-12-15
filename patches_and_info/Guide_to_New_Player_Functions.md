@@ -583,7 +583,7 @@ After the Elite-4 are beaten, he will offer to engage you in a mirror match agai
 
 #### Mr. Fuji and the M.Gene
 Put Mewtwo at the head of your party and talk to Mr. Fuji to get the new M.Gene consumable item.\
-The M.Gene can be used on a pokemon out of battle in order to re-randomize its DVs with above-average values.  
+Use M.Gene outside battle to set the highest Attack DV that makes the Pokémon female in Gold, Silver, or Crystal without changing shininess. Defense, Speed, Special, and Stat EXP stay the same; derived HP can change. If there is no compatible Attack DV or the Pokémon is already at the target, the item is not consumed.
 This constitutes a scrambling of DNA, so it may affect that pokemon's sex and shiny status.  
 
 #### Random Battle Generator  

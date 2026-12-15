@@ -3632,19 +3632,21 @@ UseCustomMedicine:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;added code for the M_GENE
 .useMGene
-	push hl
-	ld bc, wPartyMon1DVs - wPartyMon1
-	add hl, bc ; hl now points to DVs
-;generate new random DVs and make sure they are biased to be more than average
-;make all the DVs at least 8
-	call Random_BiasDV
-	or $98
-	ld [hli], a
-	ld a, b
-	or $88
-	ld [hl], a
-	pop hl
-	;fall through
+	ld d, h
+	ld e, l
+	callba MGeneSetFemaleAttack
+	jp c, ItemUseMedicine.vitaminNoEffect
+
+	pop de ; selected party mon
+	ld a, [wcf91]
+	push af
+	callba RecalculateMGeneStats
+	ld hl, MGeneAttackAdjustedText
+	call PrintText
+	pop af
+	ld [wcf91], a
+	jp RemoveUsedItem
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;jump back to the original function after using an item
 .exit_used_meds
@@ -3711,3 +3713,8 @@ CheckMaxStatExp:
 	ret		;carry bit is set if there is an overflow
 
 
+
+
+MGeneAttackAdjustedText:
+	text "Attack adjusted!"
+	prompt
