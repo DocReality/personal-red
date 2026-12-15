@@ -25,7 +25,7 @@ TrainerNames:
 	db "Blackbelt@"
 	db "Rival1@"
 	db "Prof.Oak@"
-	db "Chief@"
+	db "President@"
 	db "Scientist@"
 	db "Giovanni@"
 	db "Rocket@"
