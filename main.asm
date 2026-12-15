@@ -2022,7 +2022,7 @@ RookiePic:: INCBIN "pic/trainer/beta_rookie.pic"
 SoldierPic:: INCBIN "pic/trainer/beta_soldier.pic"
 FitnessProPic:: INCBIN "pic/trainer/beta_fitness_girl.pic"
 SprinterPic:: INCBIN "pic/trainer/beta_sprinter.pic"
-FistFighterPic:: INCBIN "pic/trainer/beta_fist_fighter.pic"
+FistFighterPic:: INCBIN "pic/trainer/grappler.pic" ; Grappler uses the existing class slot
 
 INCLUDE "engine/battle/battle_ports.asm"
 SECTION "Power Plant reactor tileset", ROMX

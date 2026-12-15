@@ -52,4 +52,4 @@ TrainerNames:
 	db "Soldier@"
 	db "Fitness Pro@"
 	db "Sprinter@"
-	db "Fist Fighter@"
+	db "Grappler@"
