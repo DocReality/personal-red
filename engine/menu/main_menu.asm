@@ -245,11 +245,11 @@ LinkMenu:
 	ld hl, TextTerminator_6b20
 	call PrintText
 	call SaveScreenTilesToBuffer1
-	ld hl, WhereWouldYouLikeText
+	ld hl, ReadyToTradeText
 	call PrintText
 	coord hl, 5, 5
-	ld b, $6
-	ld c, $d
+	ld b, $4
+	ld c, $8
 	call TextBoxBorder
 	call UpdateSprites
 	coord hl, 7, 7
@@ -266,10 +266,9 @@ LinkMenu:
 	xor a
 	ld [hli], a
 	inc hl
-	ld a, $2
+	ld a, $1
 	ld [hli], a
-	inc a
-	; ld a, A_BUTTON | B_BUTTON
+	ld a, A_BUTTON | B_BUTTON
 	ld [hli], a ; wMenuWatchedKeys
 	xor a
 	ld [hl], a
@@ -280,6 +279,7 @@ LinkMenu:
 	add a
 	ld b, a
 	ld a, [wCurrentMenuItem]
+	add a ; Ready is wire slot 0; Cancel stays at the retail wire slot 2.
 	add b
 	add $d0
 	ld [wLinkMenuSelectionSendBuffer], a
@@ -328,45 +328,26 @@ LinkMenu:
 	ld a, START_TRANSFER_INTERNAL_CLOCK
 	ld [rSC], a
 .skipStartingTransfer
+	; Keep the retail selection timing and only acknowledge wire slot 0.
+	; A retail partner can still select slot 1 (Colosseum); decline it here.
 	ld b, $7f
-	ld c, $7f
-	ld d, $ec
 	ld a, [wLinkMenuSelectionSendBuffer]
-	and (B_BUTTON << 2) ; was B button pressed?
-	jr nz, .updateCursorPosition
-; A button was pressed
-	ld a, [wCurrentMenuItem]
-	cp $2
-	jr z, .updateCursorPosition
-	ld c, d
-	ld d, b
-	dec a
-	jr z, .updateCursorPosition
-	ld b, c
-	ld c, d
-.updateCursorPosition
+	and (B_BUTTON << 2) | $3
+	jr nz, .drawSelection
+	ld b, $ec
+.drawSelection
 	ld a, b
 	Coorda 6, 7
-	ld a, c
+	ld a, $7f
 	Coorda 6, 9
-	ld a, d
-	Coorda 6, 11
 	ld c, 40
 	call DelayFrames
 	call LoadScreenTilesFromBuffer1
 	ld a, [wLinkMenuSelectionSendBuffer]
-	and (B_BUTTON << 2) ; was B button pressed?
-	jr nz, .choseCancel ; cancel if B pressed
-	ld a, [wCurrentMenuItem]
-	cp $2
-	jr z, .choseCancel
+	and (B_BUTTON << 2) | $3
+	jr nz, .choseCancel
 	xor a
 	ld [wWalkBikeSurfState], a ; start walking
-	ld a, [wCurrentMenuItem]
-	and a
-	ld a, COLOSSEUM
-	;jr nz, .next
-	jp nz, ShinPokemonHandshake	;joenote - do a version control check before going to the colosseum
 	ld a, TRADE_CENTER
 .next
 	ld [wd72d], a
@@ -497,8 +478,8 @@ HandshakeList:
 	db $a
 	db $ff
 
-WhereWouldYouLikeText:
-	TX_FAR _WhereWouldYouLikeText
+ReadyToTradeText:
+	TX_FAR _ReadyToTradeText
 	db "@"
 
 PleaseWaitText:
@@ -545,8 +526,7 @@ NewGameText:
 	next "Options@"
 
 CableClubOptionsText:
-	db   "Trade Center"
-	next "Colosseum"
+	db   "Ready!"
 	next "Cancel@"
 
 DisplayContinueGameInfo:

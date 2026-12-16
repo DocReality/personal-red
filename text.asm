@@ -1886,9 +1886,9 @@ _AccessedOaksPCText::
 	line "Rating System."
 	prompt
 
-_WhereWouldYouLikeText::
-	text "Where would you"
-	line "like to go?"
+_ReadyToTradeText::
+	text "Are you both ready"
+	line "to trade?"
 	done
 
 _PleaseWaitText::
