@@ -22,9 +22,6 @@ ReadSuperRodData:
 	ld a, [hl]
 	cp ROUTE_25
 	jr nz, .normalGroup
-	ld a, [wObtainedBadges]
-	bit 7, a ; Earth Badge
-	jr nz, .normalGroup
 	ld a, d
 	cp KINGLER
 	jr nz, .checkForBite
@@ -42,7 +39,14 @@ ReadSuperRodData:
 	and $0f
 	ret nz ; 1 in 16 bites
 	lb bc, 15, KINGLER
-	ld d, 1 ; use the listed level exactly
+	ld d, 1 ; the rod handler should use the level in b exactly
+	ld a, [wObtainedBadges]
+	bit 7, a ; Earth Badge
+	ret z
+	call Random
+	and $0f
+	add b ; level 15 through 30
+	ld b, a
 	ret
 
 .normalGroup
