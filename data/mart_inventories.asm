@@ -43,7 +43,7 @@ CeladonMart5Clerk1Text::
 
 ; Celadon Dept. Store 5F (2)
 CeladonMart5Clerk2Text::
-	TX_MART HP_UP, PP_UP, PROTEIN, IRON, CARBOS, CALCIUM, TM_08, TM_20, TM_36
+	TX_MART HP_UP, PROTEIN, IRON, CARBOS, CALCIUM, TM_08, TM_20, TM_36
 
 ; Fuchsia
 FuchsiaCashierText::
