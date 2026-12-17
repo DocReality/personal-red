@@ -18,6 +18,20 @@ LoadWildData:
 	ld de, wGrassMons ; otherwise, load grass data
 	ld bc, $0014
 	call CopyData
+	; Keep the cave Snorlax slot locked until both Poké Flute battles resolve.
+	ld a, [wCurMap]
+	cp DIGLETTS_CAVE
+	jr nz, .GrassDataReady
+	CheckEvent EVENT_BEAT_ROUTE12_SNORLAX
+	jr z, .LockCaveSnorlax
+	CheckEvent EVENT_BEAT_ROUTE16_SNORLAX
+	jr nz, .GrassDataReady
+.LockCaveSnorlax
+	ld hl, wGrassMons + 7 * 2 ; slot 7 (zero-based), level/species
+	ld a, 21
+	ld [hli], a
+	ld [hl], DIGLETT
+.GrassDataReady
 	pop hl
 	ld bc, $0014
 	add hl, bc
