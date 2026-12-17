@@ -2234,7 +2234,7 @@ ItemUseSuperRod:
 	ld d, 0	;joenote - specify super rod function since ReadSuperRodData has been enhanced a bit
 	predef ReadSuperRodData
 	ld a, e
-	ld d, 1 ; Super Rod
+	inc d ; 1 = normal Super Rod, 2 = fixed-level Super Rod encounter
 	jr HandleRodResponse
 RodResponse:
 	ld d, 0 ; Old Rod or Good Rod
@@ -2259,6 +2259,9 @@ HandleRodResponse:
 	ld a, d
 	and a
 	jr z, .normalLevel
+	dec a
+	ld a, b
+	jr nz, .storeLevel ; fixed-level Super Rod encounter
 	ld a, [wObtainedBadges]
 	bit 7, a ; Earth Badge
 	jr z, .normalLevel
