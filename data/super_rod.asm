@@ -6,7 +6,7 @@ ReadSuperRodData:
 ;D = 'mon hex ID as argument --> If the 'mon in D is fishable with the super rod on this map, return D = 0
 	
 ; return e = 2 if no fish on this map
-; return e = 1 if a bite, bc = level,species
+; return e = 1 if a bite, bc = level,species; d = 1 for a fixed level
 ; return e = 0 if no bite
 	ld a, [wCurMap]
 	push de
@@ -19,6 +19,33 @@ ReadSuperRodData:
 	ret
 
 .ReadFishingGroup
+	ld a, [hl]
+	cp ROUTE_25
+	jr nz, .normalGroup
+	ld a, [wObtainedBadges]
+	bit 7, a ; Earth Badge
+	jr nz, .normalGroup
+	ld a, d
+	cp KINGLER
+	jr nz, .checkForBite
+	ld d, 0 ; include Kingler in fishing area searches
+	ret
+.checkForBite
+	and a
+	jr nz, .normalGroup
+
+	call .normalGroup
+	ld a, e
+	dec a
+	ret nz ; only replace a successful bite
+	call Random
+	and $0f
+	ret nz ; 1 in 16 bites
+	lb bc, 15, KINGLER
+	ld d, 1 ; use the listed level exactly
+	ret
+
+.normalGroup
 ; hl points to the fishing group entry in the index
 
 	;joenote - if wild pokemon are randomized, then don't do the joke dittos
