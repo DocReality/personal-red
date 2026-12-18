@@ -4424,12 +4424,13 @@ ReloadMapSpriteTilePatterns::
 	ld [wSpriteSetID], a
 	call DisableLCD
 	callba InitMapSprites
-	call EnableLCD
 	pop hl
 	pop af
 	ld [hl], a
 	call LoadPlayerSpriteGraphics
 	call LoadFontTilePatterns
+	; Map sprite reloads overwrite font tiles. Do not show them mid-copy.
+	call EnableLCD
 	jp UpdateSprites
 
 

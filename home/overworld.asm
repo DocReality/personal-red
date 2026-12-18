@@ -2012,7 +2012,7 @@ LoadPlayerSpriteGraphicsCommon::
 	push de
 	push hl
 	call .isfemaletrainer
-	call CopyVideoData
+	call .copyPatterns
 	pop hl
 	pop de
 	ld a, $c0
@@ -2023,7 +2023,20 @@ LoadPlayerSpriteGraphicsCommon::
 .noCarry
 	set 3, h
 	call .isfemaletrainer
-	jp CopyVideoData
+	jr .copyPatterns
+.copyPatterns
+	ld a, [rLCDC]
+	bit rLCDC_ENABLE, a
+	jp nz, CopyVideoData
+	; With LCD off, write the tile data directly instead of waiting for VBlank.
+	push hl
+	push de
+	pop hl
+	pop de
+	ld a, b
+	ld b, 0
+	swap c ; player sprites are $0c tiles, each 16 bytes
+	jp FarCopyData2
 .isfemaletrainer
 IF DEF(_FPLAYER)
 	lb bc, BANK(RedFSprite), $0c
