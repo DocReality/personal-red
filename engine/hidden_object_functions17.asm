@@ -73,7 +73,10 @@ DisplayMonFrontSpriteInBox:
 	ld a, [wcf91]
 	ld [wd0b5], a
 	call GetMonHeader
-	ld de, vChars1 + $310
+	; Keep the 49 picture tiles at $80-$b0, below the font's rounded
+	; frame edges ($d2-$d5). The old picture range overwrote the edges.
+	call LoadFontTilePatterns
+	ld de, vChars1
 	call LoadMonFrontSprite
 
 	ld a, 1
@@ -81,8 +84,8 @@ DisplayMonFrontSpriteInBox:
 
 	ld a, $80
 	ld [hStartTileID], a
-	coord hl, 10, 11
-	predef AnimateSendingOutMon
+	coord hl, 7, 5
+	predef CopyUncompressedPicToTilemap
 
 ;GBCNote - for enhanced GBC color
 	;The Map View tiles for the text display are now in vBGMap1
