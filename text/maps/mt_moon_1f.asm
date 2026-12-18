@@ -11,8 +11,7 @@ _MtMoon1EndBattleText2::
 
 _MtMoon1AfterBattleText2::
 	text "Kids like you"
-	line "shouldn't be"
-	cont "here!"
+	line "shouldn't be here!"
 	done
 
 _MtMoon1BattleText3::

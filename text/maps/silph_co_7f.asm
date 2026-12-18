@@ -169,9 +169,8 @@ _SilphCo7Text_51ec8::
 	prompt
 
 _SilphCo7Text_51ecd::
-	text "Uh,"
-	line "how can I put"
-	cont "this?"
+	text "Uh, how can I"
+	line "put this?"
 
 	para "You're not good"
 	line "enough to play"

@@ -18,10 +18,8 @@ _SaffronGymText_5d162::
 	done
 
 _SaffronGymText_5d167::
-	text "I'm"
-	line "shocked!"
-	cont "But, a loss is a"
-	cont "loss."
+	text "I'm shocked! But,"
+	line "a loss is a loss."
 
 	para "I admit I didn't"
 	line "work hard enough"

@@ -32,9 +32,8 @@ _Route22RivalAfterBattleText1::
 	done
 
 _Route22RivalDefeatedText1::
-	text "Awww!"
-	line "You just lucked"
-	cont "out!"
+	text "Awww! You just"
+	line "lucked out!"
 	prompt
 
 _Route22Text_511bc::
