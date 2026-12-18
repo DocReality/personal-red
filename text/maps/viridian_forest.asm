@@ -14,7 +14,7 @@ _ViridianForestBattleText1::
 
 _ViridianForestEndBattleText1::
 	text "No! Caterpie can't"
-	cont "cut it!"
+	line "cut it!"
 	prompt
 
 _ViridianFrstAfterBattleText1::
@@ -30,7 +30,7 @@ _ViridianForestBattleText2::
 
 _ViridianForestEndBattleText2::
 	text "Huh? I ran out of"
-	cont "#mon!"
+	line "#mon!"
 	prompt
 
 _ViridianFrstAfterBattleText2::
@@ -46,7 +46,7 @@ _ViridianForestBattleText3::
 
 _ViridianForestEndBattleText3::
 	text "I give! You're good"
-	cont "at this!"
+	line "at this!"
 	prompt
 
 _ViridianFrstAfterBattleText3::

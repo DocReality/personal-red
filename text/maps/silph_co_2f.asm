@@ -35,7 +35,7 @@ _SilphCo2BattleText1::
 
 _SilphCo2EndBattleText1::
 	text "How did you know I"
-	cont "was a Rocket?"
+	line "was a Rocket?"
 	prompt
 
 _SilphCo2AfterBattleText1::

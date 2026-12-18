@@ -37,7 +37,7 @@ _GaryChampionIntroText::
 
 _GaryDefeatedText::
 	text "No! That can't be!"
-	cont "You beat my best!"
+	line "You beat my best!"
 
 	para "After all that"
 	line "work to become"
