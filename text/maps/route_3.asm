@@ -62,9 +62,8 @@ _Route3BattleText4::
 	done
 
 _Route3EndBattleText4::
-	text "If I"
-	line "had new #mon I"
-	cont "would've won!"
+	text "With new #mon,"
+	line "I would've won!"
 	prompt
 
 _Route3AfterBattleText4::

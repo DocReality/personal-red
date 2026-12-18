@@ -1751,24 +1751,24 @@ EnemySendOutFirstMon:
 	call GBPalNormal
 	ld hl, TrainerSentOutText
 	call PrintText
-	; Keep the link battle sequence unchanged.
-	ld a, [wLinkState]
-	cp LINK_STATE_BATTLING
-	jr z, .loadEnemyPic
-	ld a, [wOptions]
-	bit BIT_BATTLE_ANIMATION, a
-	jr nz, .loadEnemyPic
-	; The poof is drawn on the side opposite the acting Pokemon.
-	ld d, 0
-	ld e, POOF_ANIM
-	call PlaySelectedAnimation
-.loadEnemyPic
 	ld a, [wEnemyMonSpecies2]
 	ld [wcf91], a
 	ld [wd0b5], a
 	call GetMonHeader
 	ld de, vFrontPic
 	call LoadMonFrontSprite
+	; Keep the link battle sequence unchanged.
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	jr z, .growEnemyPic
+	ld a, [wOptions]
+	bit BIT_BATTLE_ANIMATION, a
+	jr nz, .growEnemyPic
+	; The poof is drawn on the side opposite the acting Pokemon.
+	ld d, 0
+	ld e, POOF_ANIM
+	call PlaySelectedAnimation
+.growEnemyPic
 	ld a, -$31
 	ld [hStartTileID], a
 	coord hl, 15, 6
