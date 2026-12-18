@@ -10,10 +10,11 @@ _SaffronGymText_5d162::
 	line "to bend spoons"
 	cont "with my mind."
 
-	para "I dislike fight-"
-	line "ing, but if you"
-	cont "wish, I will show"
-	cont "you my powers!"
+	para "I dislike"
+	line "fighting, but if"
+	cont "you wish,"
+	cont "I will show you"
+	cont "my powers!"
 	done
 
 _SaffronGymText_5d167::

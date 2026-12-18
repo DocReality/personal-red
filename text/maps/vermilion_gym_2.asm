@@ -6,8 +6,9 @@ _VermilionGymText_5cb72::
 	line "sure powerful!"
 
 	para "But, it's useless"
-	line "against Ground-"
-	cont "type #mon!"
+	line "against"
+	cont "Ground-type"
+	cont "#mon!"
 	done
 
 _VermilionGymText_5cb77::

@@ -23,9 +23,8 @@ _Route17EndBattleText2::
 	prompt
 
 _Route17AfterBattleText2::
-	text "I could belly-"
-	line "bump you outta"
-	cont "here!"
+	text "I could belly-bump"
+	line "you outta here!"
 	done
 
 _Route17BattleText3::

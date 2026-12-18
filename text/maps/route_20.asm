@@ -143,7 +143,7 @@ _Route20EndBattleText10::
 	prompt
 
 _Route20AfterBattleText10::
-	text "Cinnabar is a "
+	text "Cinnabar is a"
 	line "volcanic island!"
 	done
 

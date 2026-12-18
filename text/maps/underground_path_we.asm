@@ -3,10 +3,11 @@
 _RandTrainerNotReady::
 	text "I'm gonna sneak"
 	line "into the Cerulean"
-	cont "Cave while every-"
-	cont "one is occupied"
-	cont "with the #mon"
-	cont "League finals."
+	cont "Cave while"
+	cont "everyone is"
+	cont "occupied with the"
+	cont "#mon League"
+	cont "finals."
 	
 	para "There has to be"
 	line "some good loot"

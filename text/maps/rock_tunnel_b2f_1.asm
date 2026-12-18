@@ -9,8 +9,7 @@ _RockTunnel2EndBattleText2::
 	prompt
 
 _RockTunnel2AfterBattleText2::
-	text "I want to go "
-	line "home!"
+	text "I want to go home!"
 	done
 
 _RockTunnel2BattleText3::

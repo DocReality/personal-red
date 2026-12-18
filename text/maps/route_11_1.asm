@@ -60,8 +60,8 @@ _Route11AfterBattleText4::
 
 _Route11BattleText5::
 	text "Sandshrew and I"
-	line "are going for"
-	cont "100 wins in a row."
+	line "are going for 100"
+	cont "wins in a row."
 	cont "Ready to battle?"
 	done
 

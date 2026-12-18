@@ -51,10 +51,9 @@ _VermilionDockSeigaDefeat::
 	prompt
 
 _VermilionDockSeigaVictory::
-	text "A"
-	line "#mon was well-"
-	cont "hidden under the"
-	cont "truck."
+	text "A #mon was"
+	line "well-hidden under"
+	cont "the truck."
 	
 	para "It cried mew!"
 	line "and flew towards"

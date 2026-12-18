@@ -106,7 +106,7 @@ _FujiText_prebattle::
 	
 	para "All was cast into"
 	line "the waters of an"
-	cont "unknown dungeon"
+	cont "unknown dungeon."
 	
 	para "I'd advise you to"
 	line "stay away from"

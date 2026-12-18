@@ -145,8 +145,9 @@ _CeladonGymEndBattleText5::
 	prompt
 
 _CeladonGymAfterBattleText5::
-	text "We only use Grass-"
-	line "type #mon at"
+	text "We only use"
+	line "Grass-type"
+	cont "#mon at"
 	cont "our gym!"
 
 	para "We also use them"
