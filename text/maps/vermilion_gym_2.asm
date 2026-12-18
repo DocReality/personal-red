@@ -155,7 +155,7 @@ _VermilionGymAfterBattleText2AfterLeader::
 	done
 
 _VermilionGymAfterBattleText3AfterLeader::
-	text "Lt. Surge won't be"
+	text "Lt.Surge won't be"
 	line "pleased about his"
 	cont "loss!"
 	para "Sorry, sir!"

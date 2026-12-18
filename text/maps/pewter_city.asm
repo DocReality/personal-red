@@ -5,7 +5,7 @@ _PewterCityText1::
 
 	para "They appeared "
 	line "after Moon Stone"
-	cont "fell on Mt. Moon."
+	cont "fell on Mt.Moon."
 	done
 
 _PewterCityText2::
@@ -27,8 +27,8 @@ _PewterCityText_193f1::
 
 _PewterCityText_193f6::
 	text "Weren't those"
-	line "fossils from Mt."
-	cont "Moon amazing?"
+	line "fossils from"
+	cont "Mt.Moon amazing?"
 	done
 
 _PewterCityText_193fb::
@@ -90,10 +90,11 @@ _PewterCityText7::
 
 	para "Thieves have been"
 	line "stealing #mon"
-	cont "fossils at Mt."
-	cont "Moon! Please call"
-	cont "Pewter police"
-	cont "with any info!"
+	cont "fossils at"
+	cont "Mt.Moon! Please"
+	cont "call Pewter"
+	cont "police with"
+	cont "any info!"
 	done
 
 _PewterCityText10::

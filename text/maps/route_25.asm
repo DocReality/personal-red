@@ -90,14 +90,14 @@ _Route25EndBattleText6::
 	prompt
 
 _Route25AfterBattleText6::
-	text "You came from Mt."
-	line "Moon? May I have"
-	cont "a Clefairy?"
+	text "You came from"
+	line "Mt.Moon? May I"
+	cont "have a Clefairy?"
 	done
 
 _Route25BattleText7::
 	text "I just got down"
-	line "from Mt. Moon,"
+	line "from Mt.Moon,"
 	cont "but I'm ready!"
 	done
 

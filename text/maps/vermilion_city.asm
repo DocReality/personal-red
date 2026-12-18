@@ -8,9 +8,9 @@ _VermilionCityText1::
 	done
 
 _VermilionCityText_198a7::
-	text "Did you see S.S."
-	line "Anne moored in"
-	cont "the harbor?"
+	text "Did you see"
+	line "S.S.Anne moored"
+	cont "in the harbor?"
 	done
 
 _VermilionCityText_198ac::	
@@ -22,9 +22,9 @@ _VermilionCityText_198ac::
 	done
 
 _VermilionCityText_annereturns::	;joenote - added text
-	text "Did you see S.S."
-	line "Anne moored in"
-	cont "the harbor?"
+	text "Did you see"
+	line "S.S.Anne moored"
+	cont "in the harbor?"
 
 	para "She came back due"
 	line "to massive blooms"
@@ -32,13 +32,13 @@ _VermilionCityText_annereturns::	;joenote - added text
 	done
 	
 _SSAnneWelcomeText4::
-	text "Welcome to S.S."
-	line "Anne!"
+	text "Welcome to"
+	line "S.S.Anne!"
 	done
 
 _SSAnneWelcomeText9::
-	text "Welcome to S.S."
-	line "Anne!"
+	text "Welcome to"
+	line "S.S.Anne!"
 
 	para "Excuse me, do you"
 	line "have a ticket?"

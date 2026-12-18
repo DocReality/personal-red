@@ -1,7 +1,7 @@
 _CeladonMart1Text1::
 	text "Hello! Welcome to"
-	line "Celadon Dept."
-	cont "Store."
+	line "Celadon"
+	cont "Dept.Store."
 
 	para "The board on the"
 	line "right describes"

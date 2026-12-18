@@ -9,8 +9,8 @@ _ViridianMartText4::
 	done
 
 ViridianMartParcelQuestText::
-	text "You know Prof."
-	line "Oak, right?"
+	text "You know"
+	line "Prof.Oak, right?"
 
 	para "His order came in."
 	line "Will you take it"

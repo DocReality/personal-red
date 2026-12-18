@@ -1879,8 +1879,8 @@ _ClosedOaksPCText::
 	line "Prof.Oak's PC.@@"
 
 _AccessedOaksPCText::
-	text "Accessed Prof."
-	line "Oak's PC."
+	text "Accessed"
+	line "Prof.Oak's PC."
 
 	para "Accessed #dex"
 	line "Rating System."

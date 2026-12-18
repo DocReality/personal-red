@@ -112,8 +112,9 @@ CeladonCityText8_alternate:
 	line "Silph Co. for the"
 	cont "Masterball tech,"
 	cont "and I supply to a"
-	cont "guy at the dept."
-	cont "Store on the sly."
+	cont "guy at the"
+	cont "dept.store on"
+	cont "the sly."
 	
 	para "Who needs Team"
 	line "Rocket for money?"

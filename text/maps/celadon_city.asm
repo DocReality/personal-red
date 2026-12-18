@@ -94,9 +94,9 @@ _CeladonCityText10::
 	line "the likelihood of"
 	cont "critical hits!"
 
-	para "Get your items at"
-	line "Celadon Dept."
-	cont "Store!"
+	para "Get your items"
+	line "at Celadon"
+	cont "Dept.Store!"
 	done
 
 _CeladonCityText11::
@@ -121,7 +121,7 @@ _CeladonCityText14::
 _CeladonCityText15::
 	text "Find what you"
 	line "need at Celadon"
-	cont "Dept. Store!"
+	cont "Dept.Store!"
 	done
 
 _CeladonCityText16::
@@ -139,9 +139,9 @@ _CeladonCityText16::
 	cont "attacks such as"
 	cont "Leer and Growl!"
 
-	para "Get your items at"
-	line "Celadon Dept."
-	cont "Store!"
+	para "Get your items"
+	line "at Celadon"
+	cont "Dept.Store!"
 	done
 
 _CeladonCityText17::
