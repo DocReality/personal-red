@@ -2,7 +2,7 @@ _Route12HouseText_564c0::
 	text "I'm the fishing"
 	line "guru's brother!"
 
-	para "I simply Looove"
+	para "I simply looove"
 	line "fishing!"
 
 	para "Do you like to"

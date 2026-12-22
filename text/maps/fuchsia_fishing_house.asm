@@ -3,7 +3,7 @@ _FuchsiaHouse3Text_561bd::
 	line "guru's older"
 	cont "brother!"
 
-	para "I simply Looove"
+	para "I simply looove"
 	line "fishing!"
 
 	para "Do you like to"
