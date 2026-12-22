@@ -39,8 +39,8 @@ _SSAnne5BattleText2::
 	done
 
 _SSAnne5EndBattleText2::
-	text "I was"
-	line "just careless!"
+	text "I was just"
+	line "careless!"
 	prompt
 
 _SSAnne5AfterBattleText2::
