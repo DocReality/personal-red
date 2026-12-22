@@ -1,6 +1,6 @@
 _VermilionHouse2Text_560b1::
-	text "I'm the fishing"
-	line "guru!"
+	text "I'm the Fishing"
+	line "Guru!"
 
 	para "I simply looove"
 	line "fishing!"

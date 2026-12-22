@@ -30,7 +30,7 @@ _SSAnne10EndBattleText2::
 
 _SSAnne10AfterBattleText2::
 	text "Did you see the"
-	line "fishing guru in"
+	line "Fishing Guru in"
 	cont "Vermilion City?"
 	done
 
