@@ -121,8 +121,8 @@ _Route20BattleText9::
 	done
 
 _Route20EndBattleText9::
-	text "I'm"
-	line "so disappointed!"
+	text "I'm so"
+	line "disappointed!"
 	prompt
 
 _Route20AfterBattleText9::

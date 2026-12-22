@@ -44,9 +44,8 @@ _TM06NoRoomText::
 	done
 
 _FuchsiaGymBattleText1::
-	text "Strength isn't"
-	line "the key for"
-	cont "#mon!"
+	text "Strength isn't the"
+	line "key for #mon!"
 
 	para "It's strategy!"
 

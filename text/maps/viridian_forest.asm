@@ -54,9 +54,8 @@ _ViridianFrstAfterBattleText3::
 	line "can find stuff on"
 	cont "the ground!"
 
-	para "I'm looking for"
-	line "the stuff I"
-	cont "dropped!"
+	para "I'm looking for the"
+	line "stuff I dropped!"
 	done
 
 _ViridianForestText8::

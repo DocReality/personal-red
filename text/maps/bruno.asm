@@ -7,9 +7,8 @@ _BrunoBeforeBattleText::
 	cont "and #mon can"
 	cont "become stronger!"
 
-	para "I've weight"
-	line "trained with"
-	cont "my #mon!"
+	para "I've weight trained"
+	line "with my #mon!"
 
 	para "<PLAYER>!"
 

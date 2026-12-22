@@ -65,7 +65,7 @@ ENDC
 _Route24EndBattleText4::
 IF DEF(_JPTXT)	;joenote - dirty joke lost in translation
 	text "Ugh! I can't last"
-	cont "any longer."
+	line "any longer."
 ELSE
 	text "Ow! Stomped flat!"
 ENDC
@@ -91,8 +91,7 @@ IF DEF(_JPTXT)	;joenote - dirty joke lost in translation
 	text "That was"
 	line "unbelievable."
 ELSE
-	text "How could I"
-	line "lose?"
+	text "How could I lose?"
 ENDC
 	prompt
 
