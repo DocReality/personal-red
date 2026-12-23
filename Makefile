@@ -18,7 +18,7 @@ clean tidy:
 ifeq ($(BUILD_IN_TEMP),1)
 .SUFFIXES:
 objects := audio.o main.o text.o wram.o
-RGBASMFLAGS := -Weverything -h -l -D _RED -D _ENCRED -D _SWBACKS -D _FPLAYER -D _MOVENPCS -D _RUNSHOES -D _EXPBAR
+RGBASMFLAGS := -Weverything -h -l -D _RED -D _ENCRED -D _SWBACKS -D _FPLAYER -D _MOVENPCS -D _RUNSHOES -D _EXPBAR -D _METRIC
 
 $(shell $(MAKE) -C tools >&2)
 ifeq ($(wildcard tools/scan_includes tools/gfx tools/pkmncompress),tools/scan_includes tools/gfx tools/pkmncompress)
