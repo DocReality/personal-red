@@ -123,8 +123,8 @@ _Route21BattleText9::
 	done
 
 _Route21EndBattleText9::
-	text "That burned"
-	line "some time."
+	text "That burned some"
+	line "time."
 	prompt
 
 _Route21AfterBattleText9::

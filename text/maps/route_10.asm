@@ -86,8 +86,8 @@ _Route10BattleText5::
 	done
 
 _Route10EndBattleText5::
-	text "That cleared"
-	line "my head!"
+	text "That cleared my"
+	line "head!"
 	prompt
 
 _Route10AfterBattleText5::

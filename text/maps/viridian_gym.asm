@@ -119,8 +119,8 @@ _ViridianGymBattleText3::
 	done
 
 _ViridianGymEndBattleText3::
-	text "You are in"
-	line "perfect harmony!"
+	text "You are in perfect"
+	line "harmony!"
 	prompt
 
 _ViridianGymAfterBattleText3::

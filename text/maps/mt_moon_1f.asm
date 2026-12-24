@@ -50,8 +50,8 @@ _MtMoon1BattleText5::
 	done
 
 _MtMoon1EndBattleText5::
-	text "My #mon"
-	line "won't do!"
+	text "My #mon won't"
+	line "do!"
 	prompt
 
 _MtMoon1AfterBattleText5::

@@ -4,8 +4,8 @@ _VictoryRoad3BattleText2::
 	done
 
 _VictoryRoad3EndBattleText2::
-	text "The rumors"
-	line "were true!"
+	text "The rumors were"
+	line "true!"
 	prompt
 
 _VictoryRoad3AfterBattleText2::

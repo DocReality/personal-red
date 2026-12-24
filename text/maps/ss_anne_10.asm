@@ -24,8 +24,8 @@ _SSAnne10BattleText2::
 	done
 
 _SSAnne10EndBattleText2::
-	text "Your spirit"
-	line "sank me!"
+	text "Your spirit sank"
+	line "me!"
 	prompt
 
 _SSAnne10AfterBattleText2::
@@ -40,8 +40,8 @@ _SSAnne10BattleText3::
 	done
 
 _SSAnne10EndBattleText3::
-	text "Okay, you're"
-	line "not bad."
+	text "Okay, you're not"
+	line "bad."
 	prompt
 
 _SSAnne10AfterBattleText3::

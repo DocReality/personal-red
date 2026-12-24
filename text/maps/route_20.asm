@@ -105,8 +105,8 @@ _Route20BattleText8::
 	done
 
 _Route20EndBattleText8::
-	text "Don't touch"
-	line "my pearls!"
+	text "Don't touch my"
+	line "pearls!"
 	prompt
 
 _Route20AfterBattleText8::
