@@ -257,8 +257,8 @@ _OaksLabRivalChallengeText::
 _OaksLabText_1d3be::
 	text "What?"
 	line "Unbelievable!"
-	cont "I picked the"
-	cont "wrong #mon!"
+	cont "I picked the wrong"
+	cont "#mon!"
 	prompt
 
 _OaksLabText_1d3c3::

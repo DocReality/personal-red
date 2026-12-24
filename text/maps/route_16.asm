@@ -3,8 +3,8 @@ _Route16BattleText1::
 	done
 
 _Route16EndBattleText1::
-	text "Don't you"
-	line "dare laugh!"
+	text "Don't you dare"
+	line "laugh!"
 	prompt
 
 _Route16AfterBattleText1::

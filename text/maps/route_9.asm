@@ -104,8 +104,8 @@ _Route9BattleText7::
 _Route9EndBattleText7::
 	text "What?"
 
-	para "What a total"
-	line "waste of time!"
+	para "What a total waste"
+	line "of time!"
 	prompt
 
 _Route9AfterBattleText7::

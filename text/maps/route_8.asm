@@ -114,8 +114,8 @@ _Route8BattleText8::
 	done
 
 _Route8EndBattleText8::
-	text "Missed the"
-	line "big score!"
+	text "Missed the big"
+	line "score!"
 	prompt
 
 _Route8AfterBattleText8::

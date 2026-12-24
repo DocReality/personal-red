@@ -66,8 +66,8 @@ _Route11BattleText5::
 	done
 
 _Route11EndBattleText5::
-	text "There goes"
-	line "our streak!"
+	text "There goes our"
+	line "streak!"
 	prompt
 
 _Route11AfterBattleText5::
@@ -97,8 +97,8 @@ _Route11BattleText7::
 	done
 
 _Route11EndBattleText7::
-	text "I saw"
-	line "this coming..."
+	text "I saw this"
+	line "coming..."
 	prompt
 
 _Route11AfterBattleText7::

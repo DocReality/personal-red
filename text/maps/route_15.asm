@@ -149,8 +149,8 @@ _Route15BattleText10::
 	done
 
 _Route15EndBattleText10::
-	text "I was"
-	line "too impatient!"
+	text "I was too"
+	line "impatient!"
 	prompt
 
 _Route15AfterBattleText10::

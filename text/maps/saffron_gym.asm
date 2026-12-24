@@ -123,8 +123,8 @@ _SaffronGymBattleText2::
 	done
 
 _SaffronGymEndBattleText2::
-	text "I never"
-	line "foresaw this!"
+	text "I never foresaw"
+	line "this!"
 	prompt
 
 _SaffronGymAfterBattleText2::
@@ -159,8 +159,8 @@ _SaffronGymBattleText4::
 	done
 
 _SaffronGymEndBattleText4::
-	text "I don't"
-	line "believe this!"
+	text "I don't believe"
+	line "this!"
 	prompt
 
 _SaffronGymAfterBattleText4::
@@ -195,8 +195,8 @@ _SaffronGymBattleText6::
 	done
 
 _SaffronGymEndBattleText6::
-	text "I lost"
-	line "my concentration!"
+	text "I lost my"
+	line "concentration!"
 	prompt
 
 _SaffronGymAfterBattleText6::

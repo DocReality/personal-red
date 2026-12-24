@@ -4,8 +4,8 @@ _PokemonTower4BattleText1::
 	done
 
 _PokemonTower4EndBattleText1::
-	text "Where is"
-	line "the ghost?"
+	text "Where is the"
+	line "ghost?"
 	prompt
 
 _PokemonTower4AfterBattleText1::

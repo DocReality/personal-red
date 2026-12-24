@@ -72,8 +72,8 @@ _CeruleanGymBattleText1::
 	done
 
 _CeruleanGymEndBattleText1::
-	text "You"
-	line "overwhelmed me!"
+	text "You overwhelmed"
+	line "me!"
 	prompt
 
 _CeruleanGymAfterBattleText1::
