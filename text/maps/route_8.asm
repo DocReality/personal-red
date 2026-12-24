@@ -66,8 +66,8 @@ _Route8BattleText5::
 	done
 
 _Route8EndBattleText5::
-	text "I'll stay"
-	line "with school."
+	text "I'll stay with"
+	line "school."
 	prompt
 
 _Route8AfterBattleText5::
