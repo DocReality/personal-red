@@ -50,8 +50,8 @@ _TM34NoRoomText::
 	done
 
 _PewterGymText_5c4bc::
-	text "I took"
-	line "you for granted."
+	text "I took you"
+	line "for granted."
 
 	para "As proof of your"
 	line "victory, take the"

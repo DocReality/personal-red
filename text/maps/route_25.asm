@@ -68,8 +68,8 @@ _Route25BattleText5::
 	done
 
 _Route25EndBattleText5::
-	text "I knew"
-	line "I'd lose too!"
+	text "I knew I'd"
+	line "lose too!"
 	prompt
 
 _Route25AfterBattleText5::

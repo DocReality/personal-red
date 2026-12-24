@@ -89,8 +89,7 @@ _CinnabarGymText_75994::
 	done
 
 _CinnabarGymText_75999::
-	text "I"
-	line "surrender!"
+	text "I surrender!"
 	prompt
 
 _CinnabarGymText_7599e::
@@ -122,8 +121,7 @@ _CinnabarGymText_759fe::
 	done
 
 _CinnabarGymText_75a03::
-	text "Too hot"
-	line "to handle!"
+	text "Too hot to handle!"
 	prompt
 
 _CinnabarGymText_75a08::

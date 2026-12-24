@@ -515,8 +515,7 @@ _OaksLabText_prebattle::
 	done
 
 _OakVictorySpeech::
-	text "Ah! Such"
-	line "a rush!"
+	text "Ah! Such a rush!"
 	
 	para "I forgot how much"
 	line "fun battling is."

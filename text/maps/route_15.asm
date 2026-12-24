@@ -72,8 +72,8 @@ _Route15BattleText5::
 	done
 
 _Route15EndBattleText5::
-	text "You looked"
-	line "so cute too!"
+	text "You looked so"
+	line "cute too!"
 	prompt
 
 _Route15AfterBattleText5::
@@ -88,8 +88,8 @@ _Route15BattleText6::
 	done
 
 _Route15EndBattleText6::
-	text "I didn't"
-	line "ask for this!"
+	text "I didn't ask"
+	line "for this!"
 	prompt
 
 _Route15AfterBattleText6::
